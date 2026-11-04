@@ -1,6 +1,6 @@
 # Results: four phones in the paper's Table 5 layout
 
-Generated 2026-10-27T13:07 by `Benchmark-Harness/paper_table5/results_all_md.py` from `results/slm_pool_<phone>_*`. Reference: arXiv 2607.05475, Table 5: 256-token prefill and 256-token decode; throughput in tokens/s, energy in µJ/token (tables) or mJ/token (figures; 1 mJ = 1000 µJ).
+Generated 2026-11-02T21:29 by `Benchmark-Harness/paper_table5/results_all_md.py` from `results/slm_pool_<phone>_*`. Reference: arXiv 2607.05475, Table 5: 256-token prefill and 256-token decode; throughput in tokens/s, energy in µJ/token (tables) or mJ/token (figures; 1 mJ = 1000 µJ).
 
 ## Phones and status
 
@@ -224,7 +224,7 @@ Snapdragon 8 Elite Gen 5 (SM8850), 16 GB (14.8 GiB usable), Android 16. 104 conf
 | SmolLM2-135M | CPU | llama.cpp | Q4_0 | 92 | 220 | 1032.0 ± 1.8 | 1.3e3 | 260.9 ± 0.2 | 1.2e4 |
 |  | CPU | MNN | Q4 | 87 | 170 | 1027.0 ± 3.5 | 1.2e3 | 205.6 ± 0.3 | 9.9e3 |
 |  | GPU | llama.cpp | Q4_0 | 92 | 791 (694 GPU) | 3634.0 ± 11.1 | 1.1e3 | 93.2 ± 2.9 | 3.2e4 |
-|  | GPU | MNN | Q4 | 87 | 274 (125 GPU) | 3666.1 ± 12.2 | 9.0e2 | 42.2 ± 0.1 | 3.6e4 |
+|  | GPU | MNN | Q4 | 87 | 274 (125 GPU) | 3666.1 ± 12.2 | 8.5e2 | 42.2 ± 0.1 | 3.5e4 |
 |  | CPU | llama.cpp | Q8_0 | 145 | 326 | 1045.1 ± 0.5 | 1.4e3 | 226.1 ± 0.6 | 1.3e4 |
 |  | CPU | MNN | Q8 | 154 | 238 | 1087.3 ± 8.3 | 1.6e3 | 184.9 ± 0.1 | 1.6e4 |
 |  | GPU | llama.cpp | Q8_0 | 145 | 846 (748 GPU) | 1895.8 ± 11.2 | 1.4e3 | 99.3 ± 0.5 | 3.4e4 |
@@ -236,7 +236,7 @@ Snapdragon 8 Elite Gen 5 (SM8850), 16 GB (14.8 GiB usable), Android 16. 104 conf
 | Gemma-3-270M | CPU | llama.cpp | Q4_0 | 241 | 535 | 1090.2 ± 1.2 | 1.8e3 | 185.6 ± 0.8 | 1.6e4 |
 |  | CPU | MNN | Q4 | 176 | 285 | 1278.4 ± 302.1 | 1.4e3 | 116.0 ± 0.2 | 2.0e4 |
 |  | GPU | llama.cpp | Q4_0 | 241 | 1,538 (1,272 GPU) | 2874.9 ± 4.4 | 1.3e3 | 73.2 ± 2.8 | 3.6e4 |
-|  | GPU | MNN | Q4 | 176 | 391 (204 GPU) | 3888.8 ± 4.1 | 9.0e2 | 27.4 ± 0.2 | 4.4e4 |
+|  | GPU | MNN | Q4 | 176 | 391 (204 GPU) | 3888.8 ± 4.1 | 8.6e2 | 27.4 ± 0.2 | 4.4e4 |
 |  | CPU | llama.cpp | Q8_0 | 292 | 634 | 1105.3 ± 1.5 | 1.9e3 | 169.2 ± 0.1 | 2.1e4 |
 |  | CPU | MNN | Q8 | 310 | 694 | 1329.3 ± 288.5 | 1.7e3 | 101.3 ± 0.3 | 2.7e4 |
 |  | GPU | llama.cpp | Q8_0 | 292 | 1,591 (1,323 GPU) | 1551.0 ± 1.8 | 1.6e3 | 84.6 ± 1.1 | 3.8e4 |
@@ -522,13 +522,13 @@ Helio G25 (MT6762), 8x Cortex-A53, no OpenCL, 4 GB (3.7 GiB usable), 32-bit Andr
 
 | Backend | Framework | S23 prefill | S23 decode | OP15 prefill | OP15 decode | OP8P prefill | OP8P decode | R9A prefill | R9A decode |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| CPU | llama.cpp | 6.3 (4.6–7.1) | 8.2 (6.2–9.5) | 2.3 (1.3–2.8) | 4.1 (2.9–5.4) | 6.4 (5.5–8.6) | 6.8 (6.4–7.6) | 0.9 (0.7–1.4) | 1.0 (0.8–1.5) |
-| CPU | MNN | 6.3 (5.7–7.5) | 8.9 (8.0–10.1) | 2.3 (1.2–4.6) | 3.3 (2.0–4.6) | 5.5 (4.4–6.3) | 6.3 (5.8–6.8) | 1.0 (0.9–1.2) | 1.3 (1.0–1.6) |
+| CPU | llama.cpp | 6.3 (4.6–7.1) | 8.2 (6.2–9.5) | 2.3 (1.4–2.8) | 4.1 (2.9–5.4) | 6.4 (5.5–8.6) | 6.8 (6.4–7.6) | 0.9 (0.7–1.4) | 1.0 (0.8–1.5) |
+| CPU | MNN | 6.3 (5.7–7.5) | 8.9 (8.0–10.1) | 2.3 (1.3–4.6) | 3.3 (2.0–4.6) | 5.5 (4.4–6.3) | 6.3 (5.8–6.8) | 1.0 (0.9–1.2) | 1.3 (1.0–1.6) |
 | GPU | llama.cpp | 3.5 (3.0–4.4) | 4.7 (2.8–6.9) | 3.3 (2.1–6.0) | 4.4 (2.6–5.4) | 1.8 (1.6–2.2) | 1.5 (1.2–1.9) | – | – |
 | GPU | MNN | 3.9 (3.1–6.1) | 2.1 (0.9–8.6) | 4.0 (3.0–6.0) | 3.2 (1.2–5.7) | 2.5 (2.0–3.3) | 2.4 (0.9–4.5) | – | – |
 
 - **Galaxy S23, cheapest 4-bit configuration per model:** SmolLM2-135M: prefill MNN GPU (1.8e3), decode MNN CPU (4.0e4); Gemma-3-270M: prefill MNN GPU (1.9e3), decode llama.cpp CPU (7.0e4); SmolLM2-360M: prefill MNN GPU (5.2e3), decode MNN CPU (7.9e4); Qwen3-0.6B: prefill MNN GPU (8.0e3), decode MNN CPU (1.3e5); Qwen3.5-0.8B: prefill MNN GPU (7.5e3), decode MNN GPU (1.1e5); Qwen3-1.7B: prefill MNN GPU (2.5e4), decode MNN CPU (3.0e5); Qwen3.5-2B: prefill MNN GPU (1.5e4), decode MNN GPU (2.3e5); Qwen3-4B: prefill MNN GPU (6.9e4), decode MNN CPU (6.0e5); Qwen3.5-4B: prefill MNN GPU (4.0e4), decode MNN GPU (5.6e5) (µJ/token).
-- **OnePlus 15, cheapest 4-bit configuration per model:** SmolLM2-135M: prefill MNN GPU (9.0e2), decode MNN CPU (9.9e3); Gemma-3-270M: prefill MNN GPU (9.0e2), decode llama.cpp CPU (1.6e4); SmolLM2-360M: prefill llama.cpp GPU (2.5e3), decode MNN CPU (2.3e4); Qwen3-0.6B: prefill llama.cpp GPU (2.3e3), decode MNN CPU (3.7e4); Qwen3.5-0.8B: prefill MNN GPU (3.0e3), decode MNN CPU (3.6e4); Qwen3-1.7B: prefill llama.cpp GPU (8.2e3), decode MNN CPU (8.6e4); Qwen3.5-2B: prefill MNN GPU (5.3e3), decode MNN CPU (9.6e4); Qwen3-4B: prefill llama.cpp GPU (1.9e4), decode MNN CPU (2.0e5); Qwen3.5-4B: prefill MNN GPU (1.5e4), decode MNN CPU (1.8e5) (µJ/token).
+- **OnePlus 15, cheapest 4-bit configuration per model:** SmolLM2-135M: prefill MNN GPU (8.5e2), decode MNN CPU (9.9e3); Gemma-3-270M: prefill MNN GPU (8.6e2), decode llama.cpp CPU (1.6e4); SmolLM2-360M: prefill llama.cpp GPU (2.5e3), decode MNN CPU (2.3e4); Qwen3-0.6B: prefill llama.cpp GPU (2.3e3), decode MNN CPU (3.7e4); Qwen3.5-0.8B: prefill MNN GPU (3.0e3), decode MNN CPU (3.6e4); Qwen3-1.7B: prefill llama.cpp GPU (8.2e3), decode MNN CPU (8.6e4); Qwen3.5-2B: prefill MNN GPU (5.3e3), decode MNN CPU (9.6e4); Qwen3-4B: prefill llama.cpp GPU (1.9e4), decode MNN CPU (2.0e5); Qwen3.5-4B: prefill MNN GPU (1.5e4), decode MNN CPU (1.8e5) (µJ/token).
 - **OnePlus 8 Pro, cheapest 4-bit configuration per model:** SmolLM2-135M: prefill MNN GPU (3.0e3), decode MNN CPU (4.2e4); Gemma-3-270M: prefill MNN GPU (3.1e3), decode llama.cpp CPU (8.1e4); SmolLM2-360M: prefill MNN GPU (8.4e3), decode MNN CPU (9.4e4); Qwen3-0.6B: prefill MNN GPU (1.2e4), decode MNN CPU (1.4e5); Qwen3.5-0.8B: prefill MNN GPU (9.8e3), decode MNN GPU (1.2e5); Qwen3-1.7B: prefill MNN GPU (3.7e4), decode MNN GPU (3.2e5); Qwen3.5-2B: prefill MNN GPU (2.2e4), decode MNN GPU (2.7e5); Qwen3-4B: prefill MNN GPU (1.0e5), decode MNN GPU (6.9e5); Qwen3.5-4B: prefill MNN GPU (6.1e4), decode MNN GPU (6.3e5) (µJ/token).
 - **Redmi 9A, cheapest 4-bit configuration per model:** SmolLM2-135M: prefill MNN CPU (2.4e4), decode MNN CPU (6.5e4); Gemma-3-270M: prefill MNN CPU (2.5e4), decode MNN CPU (1.4e5); SmolLM2-360M: prefill MNN CPU (6.1e4), decode MNN CPU (1.2e5); Qwen3-0.6B: prefill MNN CPU (8.2e4), decode MNN CPU (1.9e5); Qwen3.5-0.8B: prefill MNN CPU (1.2e5), decode MNN CPU (2.4e5); Qwen3-1.7B: prefill MNN CPU (2.2e5), decode MNN CPU (4.1e5); Qwen3.5-2B: prefill MNN CPU (2.5e5), decode MNN CPU (4.6e5) (µJ/token).
 

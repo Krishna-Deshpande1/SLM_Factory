@@ -162,18 +162,22 @@ logs to `models\queue.log`. It is gitignored, so copy it from Evan if useful.
 - Use `dumpsys meminfo`, not just resident memory: a GPU run's weights and KV cache live in GPU buffers that
   resident memory doesn't count.
 - It takes about 1 minute per small configuration and needs no cool-down. Results go to `<results-dir>/memory/`,
-  and `results_md.py` adds them to the pool table.
+  and `results_all_md.py` adds them to the pool tables.
 
 ## Reports
 
 ```
 .venv_pb\Scripts\python report.py results\slm_pool_<phone>_pinned results\slm_pool_<phone>_head --out results\slm_pool_<phone>_report
-.venv_pb\Scripts\python results_md.py
+.venv_pb\Scripts\python results_all_md.py
 ```
 
 - `report.py` writes `TABLE5.md`, `.html` and `.csv` in the paper's layout.
-- `results_md.py` writes `docs/RESULTS.md` and `docs/figures/`. Edit its `T5_DIR` / `POOL_DIRS` to point at the
-  new phone's folders.
+- `results_all_md.py` writes `docs/RESULTS.md` and `docs/figures/all_*.png` for every phone. To add a phone, add
+  an entry to its `PHONES` list: the phone's label and hardware, `"gpu": False` if it has no usable OpenCL, its
+  `results\slm_pool_<phone>_*` folders under `"pool"` (later folders override earlier ones for the configurations
+  they ran) and any paper Table 5 run folders under `"t5"`.
+- Don't run `results_md.py`: it is the older Galaxy S23-only version and would overwrite the four-phone
+  `RESULTS.md`. `results_all_md.py` still imports its plotting constants, so keep the file.
 
 ## Expected failures (not problems with your setup)
 

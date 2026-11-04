@@ -1,6 +1,6 @@
 # Why each phone needs its own measurements: requirement difficulty
 
-Generated 2026-10-27T13:07 by `Benchmark-Harness/paper_table5/requirements_md.py` from the four measured phones ([RESULTS.md](RESULTS.md)).
+Generated 2026-11-02T21:29 by `Benchmark-Harness/paper_table5/requirements_md.py` from the four measured phones ([RESULTS.md](RESULTS.md)).
 
 ## The question
 
