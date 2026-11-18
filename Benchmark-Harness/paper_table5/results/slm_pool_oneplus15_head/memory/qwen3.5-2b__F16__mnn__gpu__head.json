@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "qwen3.5-2b__F16__mnn__gpu__head",
+  "model": "qwen3.5-2b",
+  "quant": "F16",
+  "framework": "mnn",
+  "backend": "gpu"
+ },
+ "storage_bytes": 3780119751,
+ "measured": "2026-10-22T16:07:57.444954",
+ "exit": 139,
+ "seconds": 87.1,
+ "samples": 77,
+ "peak_rss_mib": 6557.4,
+ "peak_swap_mib": 48.8,
+ "peak_gpu_mib": 3678.8,
+ "peak_total_mib": 9232.4,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 156.7,
+ "mem_available_before_mib": 11302.3,
+ "mem_available_drop_mib": 5457.5,
+ "stderr_tail": "[llm_bench] -kv true is deprecated: use `-pg <pp>,<tg>` instead (`-p A -n B -kv true` == `-pg A,B`).\nPB_MARK mnn mode=kv rep=0 begin=49442385907854 end=49478398133934 prefill_us=14880064 decode_us=20793539 prompt=256 gen=256\nSegmentation fault \n"
+}

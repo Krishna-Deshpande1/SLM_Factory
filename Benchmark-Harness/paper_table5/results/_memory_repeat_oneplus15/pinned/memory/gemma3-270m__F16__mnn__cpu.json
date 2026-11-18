@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "gemma3-270m__F16__mnn__cpu",
+  "model": "gemma3-270m",
+  "quant": "F16",
+  "framework": "mnn",
+  "backend": "cpu"
+ },
+ "storage_bytes": 544000002,
+ "measured": "2026-10-22T17:29:00.004777",
+ "exit": 0,
+ "seconds": 178.5,
+ "samples": 186,
+ "peak_rss_mib": 1562.0,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 0.0,
+ "peak_total_mib": 1432.7,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 152.6,
+ "mem_available_before_mib": 10907.0,
+ "mem_available_drop_mib": 1311.0,
+ "stderr_tail": null
+}

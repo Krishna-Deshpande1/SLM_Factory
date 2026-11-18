@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "qwen3-0.6b__Q4__mnn__cpu",
+  "model": "qwen3-0.6b",
+  "quant": "Q4",
+  "framework": "mnn",
+  "backend": "cpu"
+ },
+ "storage_bytes": 377729612,
+ "measured": "2026-10-22T13:56:37.730285",
+ "exit": 0,
+ "seconds": 255.8,
+ "samples": 268,
+ "peak_rss_mib": 677.2,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 0.0,
+ "peak_total_mib": 562.4,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 152.8,
+ "mem_available_before_mib": 10902.8,
+ "mem_available_drop_mib": 502.4,
+ "stderr_tail": null
+}

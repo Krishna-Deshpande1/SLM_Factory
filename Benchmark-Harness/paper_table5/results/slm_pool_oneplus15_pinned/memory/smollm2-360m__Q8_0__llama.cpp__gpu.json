@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "smollm2-360m__Q8_0__llama.cpp__gpu",
+  "model": "smollm2-360m",
+  "quant": "Q8_0",
+  "framework": "llama.cpp",
+  "backend": "gpu"
+ },
+ "storage_bytes": 386405376,
+ "measured": "2026-10-22T14:03:10.703851",
+ "exit": 0,
+ "seconds": 122.3,
+ "samples": 130,
+ "peak_rss_mib": 478.0,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 953.1,
+ "peak_total_mib": 1264.7,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 152.8,
+ "mem_available_before_mib": 10970.6,
+ "mem_available_drop_mib": 1022.2,
+ "stderr_tail": null
+}

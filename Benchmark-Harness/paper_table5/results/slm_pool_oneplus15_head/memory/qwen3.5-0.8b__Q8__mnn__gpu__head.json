@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "qwen3.5-0.8b__Q8__mnn__gpu__head",
+  "model": "qwen3.5-0.8b",
+  "quant": "Q8",
+  "framework": "mnn",
+  "backend": "gpu"
+ },
+ "storage_bytes": 816105413,
+ "measured": "2026-10-22T15:51:15.267200",
+ "exit": 0,
+ "seconds": 19.8,
+ "samples": 17,
+ "peak_rss_mib": 483.3,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 846.0,
+ "peak_total_mib": 1056.6,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 156.7,
+ "mem_available_before_mib": 11126.7,
+ "mem_available_drop_mib": 938.4,
+ "stderr_tail": null
+}

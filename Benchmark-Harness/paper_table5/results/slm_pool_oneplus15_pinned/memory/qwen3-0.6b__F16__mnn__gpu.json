@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "qwen3-0.6b__F16__mnn__gpu",
+  "model": "qwen3-0.6b",
+  "quant": "F16",
+  "framework": "mnn",
+  "backend": "gpu"
+ },
+ "storage_bytes": 1197202164,
+ "measured": "2026-10-22T14:50:09.793346",
+ "exit": 139,
+ "seconds": 35.4,
+ "samples": 40,
+ "peak_rss_mib": 2171.7,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 1237.9,
+ "peak_total_mib": 2854.4,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 153.2,
+ "mem_available_before_mib": 10960.2,
+ "mem_available_drop_mib": 1682.0,
+ "stderr_tail": "PB_MARK mnn mode=kv rep=0 begin=44736102573816 end=44757526519797 prefill_us=2667333 decode_us=18580988 prompt=256 gen=256\nSegmentation fault \n"
+}

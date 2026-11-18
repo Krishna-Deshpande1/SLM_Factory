@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "gemma3-270m__Q8__mnn__gpu",
+  "model": "gemma3-270m",
+  "quant": "Q8",
+  "framework": "mnn",
+  "backend": "gpu"
+ },
+ "storage_bytes": 309497218,
+ "measured": "2026-10-22T17:26:08.577460",
+ "exit": 0,
+ "seconds": 96.2,
+ "samples": 93,
+ "peak_rss_mib": 356.6,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 321.4,
+ "peak_total_mib": 504.1,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 152.6,
+ "mem_available_before_mib": 10840.2,
+ "mem_available_drop_mib": 537.0,
+ "stderr_tail": null
+}

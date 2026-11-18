@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "qwen3.5-2b__Q8_0__llama.cpp__gpu__head",
+  "model": "qwen3.5-2b",
+  "quant": "Q8_0",
+  "framework": "llama.cpp",
+  "backend": "gpu"
+ },
+ "storage_bytes": 2076675008,
+ "measured": "2026-10-22T16:01:26.433091",
+ "exit": 0,
+ "seconds": 49.0,
+ "samples": 48,
+ "peak_rss_mib": 1147.7,
+ "peak_swap_mib": 68.5,
+ "peak_gpu_mib": 2895.9,
+ "peak_total_mib": 3964.3,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 156.7,
+ "mem_available_before_mib": 11274.3,
+ "mem_available_drop_mib": 3721.0,
+ "stderr_tail": null
+}

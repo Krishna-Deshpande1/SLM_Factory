@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "smollm2-135m__Q4_0__llama.cpp__cpu",
+  "model": "smollm2-135m",
+  "quant": "Q4_0",
+  "framework": "llama.cpp",
+  "backend": "cpu"
+ },
+ "storage_bytes": 91727328,
+ "measured": "2026-10-22T11:58:47.217137",
+ "exit": 0,
+ "seconds": 10.6,
+ "samples": 4,
+ "peak_rss_mib": 212.1,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 0.0,
+ "peak_total_mib": 209.7,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 156.5,
+ "mem_available_before_mib": 10725.2,
+ "mem_available_drop_mib": 122.3,
+ "stderr_tail": null
+}

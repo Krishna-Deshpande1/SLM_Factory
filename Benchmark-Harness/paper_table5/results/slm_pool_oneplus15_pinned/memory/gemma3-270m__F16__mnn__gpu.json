@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "gemma3-270m__F16__mnn__gpu",
+  "model": "gemma3-270m",
+  "quant": "F16",
+  "framework": "mnn",
+  "backend": "gpu"
+ },
+ "storage_bytes": 544000002,
+ "measured": "2026-10-22T14:16:20.160512",
+ "exit": 139,
+ "seconds": 77.6,
+ "samples": 71,
+ "peak_rss_mib": 1608.1,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 560.5,
+ "peak_total_mib": 1797.3,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 152.8,
+ "mem_available_before_mib": 11008.3,
+ "mem_available_drop_mib": 1525.2,
+ "stderr_tail": "PB_MARK mnn mode=kv rep=0 begin=42724568837031 end=42771443002690 prefill_us=7078749 decode_us=39026035 prompt=256 gen=256\nSegmentation fault \n"
+}

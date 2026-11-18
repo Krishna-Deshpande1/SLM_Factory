@@ -1,0 +1,13 @@
+{
+ "config": {
+  "id": "qwen3-4b-instruct-2507__F16__mnn__cpu",
+  "model": "qwen3-4b-instruct-2507",
+  "quant": "F16",
+  "framework": "mnn",
+  "backend": "cpu"
+ },
+ "storage_bytes": 8051247849,
+ "measured": "2026-10-22T15:42:33.351564",
+ "exit": "skipped",
+ "reason": "does not fit in RAM: 15.00 GiB of weights in memory on a phone with 14.76 GiB RAM (limit 55%); not run"
+}

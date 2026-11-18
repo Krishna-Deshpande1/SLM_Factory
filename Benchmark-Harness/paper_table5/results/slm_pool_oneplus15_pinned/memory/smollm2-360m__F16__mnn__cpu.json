@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "smollm2-360m__F16__mnn__cpu",
+  "model": "smollm2-360m",
+  "quant": "F16",
+  "framework": "mnn",
+  "backend": "cpu"
+ },
+ "storage_bytes": 726581793,
+ "measured": "2026-10-22T14:25:36.479999",
+ "exit": 0,
+ "seconds": 26.2,
+ "samples": 26,
+ "peak_rss_mib": 1039.0,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 0.0,
+ "peak_total_mib": 987.2,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 152.8,
+ "mem_available_before_mib": 10954.4,
+ "mem_available_drop_mib": 688.1,
+ "stderr_tail": null
+}

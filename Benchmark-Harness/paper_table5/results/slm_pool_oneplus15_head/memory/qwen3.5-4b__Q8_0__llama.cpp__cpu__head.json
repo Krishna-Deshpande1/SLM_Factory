@@ -1,0 +1,13 @@
+{
+ "config": {
+  "id": "qwen3.5-4b__Q8_0__llama.cpp__cpu__head",
+  "model": "qwen3.5-4b",
+  "quant": "Q8_0",
+  "framework": "llama.cpp",
+  "backend": "cpu"
+ },
+ "storage_bytes": 4610580320,
+ "measured": "2026-10-22T16:13:48.824595",
+ "exit": "skipped",
+ "reason": "does not fit in RAM: 700 MB of the benchmark process was swapped out (stopped at > 512 MB)"
+}

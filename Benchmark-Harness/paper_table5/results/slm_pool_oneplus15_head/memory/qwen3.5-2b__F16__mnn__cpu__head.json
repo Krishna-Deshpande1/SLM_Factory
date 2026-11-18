@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "qwen3.5-2b__F16__mnn__cpu__head",
+  "model": "qwen3.5-2b",
+  "quant": "F16",
+  "framework": "mnn",
+  "backend": "cpu"
+ },
+ "storage_bytes": 3780119751,
+ "measured": "2026-10-22T16:06:46.327388",
+ "exit": 0,
+ "seconds": 60.2,
+ "samples": 80,
+ "peak_rss_mib": 6406.1,
+ "peak_swap_mib": 195.0,
+ "peak_gpu_mib": 0.0,
+ "peak_total_mib": 6174.7,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 156.7,
+ "mem_available_before_mib": 11233.7,
+ "mem_available_drop_mib": 6323.1,
+ "stderr_tail": null
+}

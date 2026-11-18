@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "gemma3-270m__F16__llama.cpp__cpu",
+  "model": "gemma3-270m",
+  "quant": "F16",
+  "framework": "llama.cpp",
+  "backend": "cpu"
+ },
+ "storage_bytes": 542835328,
+ "measured": "2026-10-22T14:12:01.675956",
+ "exit": 0,
+ "seconds": 16.8,
+ "samples": 13,
+ "peak_rss_mib": 575.9,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 0.0,
+ "peak_total_mib": 573.5,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 152.8,
+ "mem_available_before_mib": 10995.8,
+ "mem_available_drop_mib": 43.3,
+ "stderr_tail": null
+}

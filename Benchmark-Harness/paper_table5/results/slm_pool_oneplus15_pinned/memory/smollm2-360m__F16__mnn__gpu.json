@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "smollm2-360m__F16__mnn__gpu",
+  "model": "smollm2-360m",
+  "quant": "F16",
+  "framework": "mnn",
+  "backend": "gpu"
+ },
+ "storage_bytes": 726581793,
+ "measured": "2026-10-22T14:26:13.628617",
+ "exit": 139,
+ "seconds": 58.4,
+ "samples": 52,
+ "peak_rss_mib": 1084.3,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 749.6,
+ "peak_total_mib": 1683.9,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 152.8,
+ "mem_available_before_mib": 10985.2,
+ "mem_available_drop_mib": 1137.6,
+ "stderr_tail": "PB_MARK mnn mode=kv rep=0 begin=43307619579933 end=43343410126795 prefill_us=4116480 decode_us=31525330 prompt=256 gen=256\nSegmentation fault \n"
+}

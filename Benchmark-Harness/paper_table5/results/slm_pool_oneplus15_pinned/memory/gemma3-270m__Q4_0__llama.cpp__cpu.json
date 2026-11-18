@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "gemma3-270m__Q4_0__llama.cpp__cpu",
+  "model": "gemma3-270m",
+  "quant": "Q4_0",
+  "framework": "llama.cpp",
+  "backend": "cpu"
+ },
+ "storage_bytes": 241410688,
+ "measured": "2026-10-22T12:14:30.338981",
+ "exit": 0,
+ "seconds": 13.7,
+ "samples": 8,
+ "peak_rss_mib": 512.1,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 0.0,
+ "peak_total_mib": 509.6,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 156.5,
+ "mem_available_before_mib": 10859.9,
+ "mem_available_drop_mib": 254.4,
+ "stderr_tail": null
+}

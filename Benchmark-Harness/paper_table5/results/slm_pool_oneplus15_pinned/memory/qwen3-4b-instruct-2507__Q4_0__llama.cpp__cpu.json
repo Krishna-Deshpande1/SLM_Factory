@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "qwen3-4b-instruct-2507__Q4_0__llama.cpp__cpu",
+  "model": "qwen3-4b-instruct-2507",
+  "quant": "Q4_0",
+  "framework": "llama.cpp",
+  "backend": "cpu"
+ },
+ "storage_bytes": 2369545376,
+ "measured": "2026-10-22T15:06:37.019190",
+ "exit": 0,
+ "seconds": 1301.7,
+ "samples": 1984,
+ "peak_rss_mib": 4350.9,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 1.0,
+ "peak_total_mib": 4349.6,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 152.8,
+ "mem_available_before_mib": 11068.4,
+ "mem_available_drop_mib": 2401.6,
+ "stderr_tail": null
+}

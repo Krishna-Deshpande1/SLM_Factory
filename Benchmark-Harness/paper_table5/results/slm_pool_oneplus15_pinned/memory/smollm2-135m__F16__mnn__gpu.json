@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "smollm2-135m__F16__mnn__gpu",
+  "model": "smollm2-135m",
+  "quant": "F16",
+  "framework": "mnn",
+  "backend": "gpu"
+ },
+ "storage_bytes": 271701387,
+ "measured": "2026-10-22T12:34:14.663741",
+ "exit": 139,
+ "seconds": 45.4,
+ "samples": 39,
+ "peak_rss_mib": 542.3,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 301.6,
+ "peak_total_mib": 743.9,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 156.5,
+ "mem_available_before_mib": 10959.8,
+ "mem_available_drop_mib": 577.2,
+ "stderr_tail": "PB_MARK mnn mode=kv rep=0 begin=36583296782030 end=36612604392644 prefill_us=1972735 decode_us=27171945 prompt=256 gen=256\nSegmentation fault \n"
+}

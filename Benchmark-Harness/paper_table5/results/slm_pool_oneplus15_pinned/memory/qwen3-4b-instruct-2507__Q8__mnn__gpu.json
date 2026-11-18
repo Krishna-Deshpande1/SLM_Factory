@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "qwen3-4b-instruct-2507__Q8__mnn__gpu",
+  "model": "qwen3-4b-instruct-2507",
+  "quant": "Q8",
+  "framework": "mnn",
+  "backend": "gpu"
+ },
+ "storage_bytes": 4531828736,
+ "measured": "2026-10-22T15:41:12.844879",
+ "exit": 0,
+ "seconds": 69.6,
+ "samples": 96,
+ "peak_rss_mib": 846.5,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 4233.6,
+ "peak_total_mib": 4745.2,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 152.8,
+ "mem_available_before_mib": 11290.7,
+ "mem_available_drop_mib": 4389.1,
+ "stderr_tail": null
+}

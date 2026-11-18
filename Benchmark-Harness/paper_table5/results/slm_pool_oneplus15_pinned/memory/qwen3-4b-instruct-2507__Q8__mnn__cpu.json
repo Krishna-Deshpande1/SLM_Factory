@@ -1,0 +1,13 @@
+{
+ "config": {
+  "id": "qwen3-4b-instruct-2507__Q8__mnn__cpu",
+  "model": "qwen3-4b-instruct-2507",
+  "quant": "Q8",
+  "framework": "mnn",
+  "backend": "cpu"
+ },
+ "storage_bytes": 4531828736,
+ "measured": "2026-10-22T15:41:12.842347",
+ "exit": "skipped",
+ "reason": "does not fit in RAM: 2038 MB of the benchmark process was swapped out (stopped at > 512 MB)"
+}

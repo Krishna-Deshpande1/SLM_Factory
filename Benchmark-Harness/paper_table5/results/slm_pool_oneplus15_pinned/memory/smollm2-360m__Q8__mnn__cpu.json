@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "smollm2-360m__Q8__mnn__cpu",
+  "model": "smollm2-360m",
+  "quant": "Q8",
+  "framework": "mnn",
+  "backend": "cpu"
+ },
+ "storage_bytes": 410103663,
+ "measured": "2026-10-22T14:05:23.838305",
+ "exit": 0,
+ "seconds": 230.3,
+ "samples": 241,
+ "peak_rss_mib": 574.4,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 0.0,
+ "peak_total_mib": 485.0,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 152.8,
+ "mem_available_before_mib": 10952.5,
+ "mem_available_drop_mib": 487.0,
+ "stderr_tail": null
+}

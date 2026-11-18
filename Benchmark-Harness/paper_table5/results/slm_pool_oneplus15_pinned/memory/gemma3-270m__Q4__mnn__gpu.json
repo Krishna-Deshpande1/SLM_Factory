@@ -1,0 +1,23 @@
+{
+ "config": {
+  "id": "gemma3-270m__Q4__mnn__gpu",
+  "model": "gemma3-270m",
+  "quant": "Q4",
+  "framework": "mnn",
+  "backend": "gpu"
+ },
+ "storage_bytes": 175445482,
+ "measured": "2026-10-22T12:07:13.797905",
+ "exit": 0,
+ "seconds": 44.3,
+ "samples": 56,
+ "peak_rss_mib": 277.0,
+ "peak_swap_mib": 0.0,
+ "peak_gpu_mib": 194.6,
+ "peak_total_mib": 372.7,
+ "gpu_source": "GPUTotalUsed rise over baseline (/proc/meminfo)",
+ "gpu_baseline_mib": 156.8,
+ "mem_available_before_mib": 10825.0,
+ "mem_available_drop_mib": 292.0,
+ "stderr_tail": null
+}
