@@ -1,0 +1,8 @@
+# the repo-wide *.json ignore would hide our eval sets and results
+!*.json
+# regenerable / too large
+.venv_*/
+/artifacts/
+__pycache__/
+*.pyc
+*.gguf

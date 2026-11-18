@@ -1,0 +1,5021 @@
+{
+  "task": "clinc150",
+  "counts": {
+    "total": 1000
+  },
+  "difficulty_counts": {
+    "easy": 5,
+    "medium": 776,
+    "hard": 219
+  },
+  "examples": [
+    {
+      "text": "does bill's house of chop suey accept reservations",
+      "label": "accept_reservations"
+    },
+    {
+      "text": "why is my checking account not working",
+      "label": "account_blocked"
+    },
+    {
+      "text": "set an alarm for 9 tomorrow",
+      "label": "alarm"
+    },
+    {
+      "text": "has my application for my visa card gone through",
+      "label": "application_status"
+    },
+    {
+      "text": "inform me on what my credit card's apr is",
+      "label": "apr"
+    },
+    {
+      "text": "your a bot aren't you",
+      "label": "are_you_a_bot"
+    },
+    {
+      "text": "how much cash do i have in my various bank accounts",
+      "label": "balance"
+    },
+    {
+      "text": "how much do you think my rent and electric bills are",
+      "label": "bill_balance"
+    },
+    {
+      "text": "how long until my water bill is due",
+      "label": "bill_due"
+    },
+    {
+      "text": "i need to book a flight on jet blue to boston from new york",
+      "label": "book_flight"
+    },
+    {
+      "text": "i would like to book a place to stay in phoenix from the 5th to the 9th of march",
+      "label": "book_hotel"
+    },
+    {
+      "text": "tell me what 1875 plus 3459 equals",
+      "label": "calculator"
+    },
+    {
+      "text": "check my calendar for me, please",
+      "label": "calendar"
+    },
+    {
+      "text": "please take off my calendar on saturday the 6th birthday party for john",
+      "label": "calendar_update"
+    },
+    {
+      "text": "what number of calories are in a pizza",
+      "label": "calories"
+    },
+    {
+      "text": "can you turn off the process",
+      "label": "cancel"
+    },
+    {
+      "text": "i need my dinner reservation canceled",
+      "label": "cancel_reservation"
+    },
+    {
+      "text": "i need to rent a car for may 3rd to may 5th in indianapolis and i'd like a mercedes",
+      "label": "car_rental"
+    },
+    {
+      "text": "i was trying to buy food at publix but my card got declined",
+      "label": "card_declined"
+    },
+    {
+      "text": "can i bring suntan lotion in my carry on",
+      "label": "carry_on"
+    },
+    {
+      "text": "can you change to the male voice",
+      "label": "change_accent"
+    },
+    {
+      "text": "i want to start calling you owen",
+      "label": "change_ai_name"
+    },
+    {
+      "text": "i want to start talking to you in swedish",
+      "label": "change_language"
+    },
+    {
+      "text": "make slower your speech",
+      "label": "change_speed"
+    },
+    {
+      "text": "please switch my name",
+      "label": "change_user_name"
+    },
+    {
+      "text": "please make sure the volume stays at 4",
+      "label": "change_volume"
+    },
+    {
+      "text": "please confirm my reservation at brio for theodore",
+      "label": "confirm_reservation"
+    },
+    {
+      "text": "tell me how long it will take to prepare a lasagna",
+      "label": "cook_time"
+    },
+    {
+      "text": "my visa has what limit",
+      "label": "credit_limit"
+    },
+    {
+      "text": "could i perhaps increase by credit limit by 500 dollars",
+      "label": "credit_limit_change"
+    },
+    {
+      "text": "can you check my credit score for me",
+      "label": "credit_score"
+    },
+    {
+      "text": "what could help me locate myself",
+      "label": "current_location"
+    },
+    {
+      "text": "my credit card got torn and i need a new one",
+      "label": "damaged_card"
+    },
+    {
+      "text": "please tell me what today is",
+      "label": "date"
+    },
+    {
+      "text": "what's the definition of idiosyncratic",
+      "label": "definition"
+    },
+    {
+      "text": "how do i set up a direct deposit",
+      "label": "direct_deposit"
+    },
+    {
+      "text": "where is the closest hospital to madison square garden",
+      "label": "directions"
+    },
+    {
+      "text": "how many minutes will it take to get to the empire state building in manhattan",
+      "label": "distance"
+    },
+    {
+      "text": "are you a pet owner and what kind",
+      "label": "do_you_have_pets"
+    },
+    {
+      "text": "how many dollars can i get for 20 yen",
+      "label": "exchange_rate"
+    },
+    {
+      "text": "when will my new credit card arrive",
+      "label": "expiration_date"
+    },
+    {
+      "text": "i think i lost my phone",
+      "label": "find_phone"
+    },
+    {
+      "text": "when is boarding scheduled",
+      "label": "flight_status"
+    },
+    {
+      "text": "heads, coin flip",
+      "label": "flip_coin"
+    },
+    {
+      "text": "milk will go bad in my fridge when",
+      "label": "food_last"
+    },
+    {
+      "text": "i want to freeze my bank account",
+      "label": "freeze_account"
+    },
+    {
+      "text": "give me something interesting about stars",
+      "label": "fun_fact"
+    },
+    {
+      "text": "can you tell me how much gas is in my tank",
+      "label": "gas"
+    },
+    {
+      "text": "what type of gas do i use in this car",
+      "label": "gas_type"
+    },
+    {
+      "text": "thank you goodbye",
+      "label": "goodbye"
+    },
+    {
+      "text": "is everything ok today",
+      "label": "greeting"
+    },
+    {
+      "text": "tell me mr joes pizza average wait time",
+      "label": "how_busy"
+    },
+    {
+      "text": "would you tell me how old you are",
+      "label": "how_old_are_you"
+    },
+    {
+      "text": "my credit score stinks but i don't know how to improve it",
+      "label": "improve_credit_score"
+    },
+    {
+      "text": "what is my current salary",
+      "label": "income"
+    },
+    {
+      "text": "can i use oil instead of vinegar",
+      "label": "ingredient_substitution"
+    },
+    {
+      "text": "tell me the ingredients for making tom yum",
+      "label": "ingredients_list"
+    },
+    {
+      "text": "what health coverage do i have",
+      "label": "insurance"
+    },
+    {
+      "text": "can you help me change my insurance policy",
+      "label": "insurance_change"
+    },
+    {
+      "text": "what's the interest rate on my savings account",
+      "label": "interest_rate"
+    },
+    {
+      "text": "if i'm in portland can i still use my card without getting charged extra",
+      "label": "international_fees"
+    },
+    {
+      "text": "are visas required to go to cuba",
+      "label": "international_visa"
+    },
+    {
+      "text": "what steps do i need to follow to jump start my car",
+      "label": "jump_start"
+    },
+    {
+      "text": "tell me when i got my car checked last",
+      "label": "last_maintenance"
+    },
+    {
+      "text": "where would i find my luggage",
+      "label": "lost_luggage"
+    },
+    {
+      "text": "dial her up",
+      "label": "make_call"
+    },
+    {
+      "text": "either one might be",
+      "label": "maybe"
+    },
+    {
+      "text": "what kind of indian would you recommend",
+      "label": "meal_suggestion"
+    },
+    {
+      "text": "what is the reason humans even exist",
+      "label": "meaning_of_life"
+    },
+    {
+      "text": "how many liters are in 1 gallon",
+      "label": "measurement_conversion"
+    },
+    {
+      "text": "my meeting with alice is scheduled for when",
+      "label": "meeting_schedule"
+    },
+    {
+      "text": "is there a minimum payment i can make",
+      "label": "min_payment"
+    },
+    {
+      "text": "tell me about this car's highway mpg",
+      "label": "mpg"
+    },
+    {
+      "text": "find out if there's a new credit card that suits me",
+      "label": "new_card"
+    },
+    {
+      "text": "let me know how long until the next day off",
+      "label": "next_holiday"
+    },
+    {
+      "text": "skip to the next track",
+      "label": "next_song"
+    },
+    {
+      "text": "no, that is a falsehood",
+      "label": "no"
+    },
+    {
+      "text": "what's the nutrition info for a cucumber",
+      "label": "nutrition_info"
+    },
+    {
+      "text": "how could i replace my oil and what form of oil ought to i take advantage of",
+      "label": "oil_change_how"
+    },
+    {
+      "text": "where can i find information on oil changes for my car",
+      "label": "oil_change_when"
+    },
+    {
+      "text": "make me a list of the top ten reviewed hiking boots on jetcom",
+      "label": "oos"
+    },
+    {
+      "text": "i'd like to buy a lamp online",
+      "label": "order"
+    },
+    {
+      "text": "how do i order more checkbooks for my well's fargo account",
+      "label": "order_checks"
+    },
+    {
+      "text": "what is the status of the order i placed with you yesterday",
+      "label": "order_status"
+    },
+    {
+      "text": "i have a car payment that needs to be paid",
+      "label": "pay_bill"
+    },
+    {
+      "text": "when do i next get paid",
+      "label": "payday"
+    },
+    {
+      "text": "access my checking account and update my pin to 1234",
+      "label": "pin_change"
+    },
+    {
+      "text": "turn on my tunes",
+      "label": "play_music"
+    },
+    {
+      "text": "would a socket converter be needed in france",
+      "label": "plug_type"
+    },
+    {
+      "text": "what do my pto days amount to",
+      "label": "pto_balance"
+    },
+    {
+      "text": "can i put in a pto request for monday to wednesday",
+      "label": "pto_request"
+    },
+    {
+      "text": "any new info on my vacation",
+      "label": "pto_request_status"
+    },
+    {
+      "text": "how many vacation days i have used",
+      "label": "pto_used"
+    },
+    {
+      "text": "how do i go about cooking a 10lb turkey",
+      "label": "recipe"
+    },
+    {
+      "text": "i need to redeem my visa points",
+      "label": "redeem_rewards"
+    },
+    {
+      "text": "what did i want to remember",
+      "label": "reminder"
+    },
+    {
+      "text": "please set up a reminder for me",
+      "label": "reminder_update"
+    },
+    {
+      "text": "come again",
+      "label": "repeat"
+    },
+    {
+      "text": "what is the shipping wait for my card",
+      "label": "replacement_card_duration"
+    },
+    {
+      "text": "my account shows a transaction that i didn't make from foot locker",
+      "label": "report_fraud"
+    },
+    {
+      "text": "what is the process for reporting my card as lost",
+      "label": "report_lost_card"
+    },
+    {
+      "text": "your factory settings need to be reset",
+      "label": "reset_settings"
+    },
+    {
+      "text": "could you reserve table for 3 at carlos jr under the name adam at 4",
+      "label": "restaurant_reservation"
+    },
+    {
+      "text": "my favorite, beef tacos at the buffet",
+      "label": "restaurant_reviews"
+    },
+    {
+      "text": "i need a list of good places to eat near me",
+      "label": "restaurant_suggestion"
+    },
+    {
+      "text": "i would like to know my debit card's rewards balance",
+      "label": "rewards_balance"
+    },
+    {
+      "text": "can you roll an eight sided die and tell me what it comes up as",
+      "label": "roll_dice"
+    },
+    {
+      "text": "can 401ks be moved",
+      "label": "rollover_401k"
+    },
+    {
+      "text": "what is the bank's routing number",
+      "label": "routing"
+    },
+    {
+      "text": "should i schedule a car maintenance",
+      "label": "schedule_maintenance"
+    },
+    {
+      "text": "are meeting rooms free between 8-3",
+      "label": "schedule_meeting"
+    },
+    {
+      "text": "will you make sure ann and scott know my location",
+      "label": "share_location"
+    },
+    {
+      "text": "what's on my to-buy list",
+      "label": "shopping_list"
+    },
+    {
+      "text": "i don't need toilet paper anymore; take it off my shopping list",
+      "label": "shopping_list_update"
+    },
+    {
+      "text": "turn on the tv",
+      "label": "smart_home"
+    },
+    {
+      "text": "what is the proper spelling of corporate",
+      "label": "spelling"
+    },
+    {
+      "text": "what have i spent on food this month",
+      "label": "spending_history"
+    },
+    {
+      "text": "i don't want you connected to my phone anymore",
+      "label": "sync_device"
+    },
+    {
+      "text": "do you know my state tax total",
+      "label": "taxes"
+    },
+    {
+      "text": "i want to hear something funny about politicsi",
+      "label": "tell_joke"
+    },
+    {
+      "text": "i want you to text mark",
+      "label": "text"
+    },
+    {
+      "text": "thank you for the heip",
+      "label": "thank_you"
+    },
+    {
+      "text": "what time is it right now in adelaide, australia",
+      "label": "time"
+    },
+    {
+      "text": "i need to use a timer",
+      "label": "timer"
+    },
+    {
+      "text": "what is the timezone for paris",
+      "label": "timezone"
+    },
+    {
+      "text": "on feb 3rd i changed my tires are they still good",
+      "label": "tire_change"
+    },
+    {
+      "text": "i gotta know my car;s tire pressure",
+      "label": "tire_pressure"
+    },
+    {
+      "text": "is my todo list possible today",
+      "label": "todo_list"
+    },
+    {
+      "text": "you can dusting off my todo list",
+      "label": "todo_list_update"
+    },
+    {
+      "text": "what kind of traffic is there at 9:00 on the route to detroit",
+      "label": "traffic"
+    },
+    {
+      "text": "how much have i spent on my bank card sine i last paid my bill",
+      "label": "transactions"
+    },
+    {
+      "text": "transfer $100 from my checking to saving account",
+      "label": "transfer"
+    },
+    {
+      "text": "how might i say hello if i were scottish",
+      "label": "translate"
+    },
+    {
+      "text": "find travel alerts for haiti",
+      "label": "travel_alert"
+    },
+    {
+      "text": "must call my bank about my travel plans",
+      "label": "travel_notification"
+    },
+    {
+      "text": "help me pick a new location to travel to",
+      "label": "travel_suggestion"
+    },
+    {
+      "text": "can i take an uber to the statue of liberty",
+      "label": "uber"
+    },
+    {
+      "text": "add this to my rock playlist",
+      "label": "update_playlist"
+    },
+    {
+      "text": "what do you have for my name",
+      "label": "user_name"
+    },
+    {
+      "text": "would vaccinations be needed if i go here",
+      "label": "vaccines"
+    },
+    {
+      "text": "i need a w2, so where is it",
+      "label": "w2"
+    },
+    {
+      "text": "what is the weather forecast looking like for seattle",
+      "label": "weather"
+    },
+    {
+      "text": "what kind of hobbies are you interested in",
+      "label": "what_are_your_hobbies"
+    },
+    {
+      "text": "what would you be able to do with me",
+      "label": "what_can_i_ask_you"
+    },
+    {
+      "text": "what should you be called",
+      "label": "what_is_your_name"
+    },
+    {
+      "text": "tell me the song that is currently playing",
+      "label": "what_song"
+    },
+    {
+      "text": "where is your home town",
+      "label": "where_are_you_from"
+    },
+    {
+      "text": "help to turn on whisper mode",
+      "label": "whisper_mode"
+    },
+    {
+      "text": "what is the name of the place you work at",
+      "label": "who_do_you_work_for"
+    },
+    {
+      "text": "what company made this ai",
+      "label": "who_made_you"
+    },
+    {
+      "text": "yes, this is true",
+      "label": "yes"
+    },
+    {
+      "text": "does village inn let you make reservations",
+      "label": "accept_reservations"
+    },
+    {
+      "text": "is there a problem with my account, it appears to be blocked",
+      "label": "account_blocked"
+    },
+    {
+      "text": "can you set the alarm for noon",
+      "label": "alarm"
+    },
+    {
+      "text": "has my application for american express gone through yet",
+      "label": "application_status"
+    },
+    {
+      "text": "what's my apr rate",
+      "label": "apr"
+    },
+    {
+      "text": "are you really real",
+      "label": "are_you_a_bot"
+    },
+    {
+      "text": "whats the combined total of the money inside my bank accounts",
+      "label": "balance"
+    },
+    {
+      "text": "what is the amount due on my visa",
+      "label": "bill_balance"
+    },
+    {
+      "text": "when is my cell phone due",
+      "label": "bill_due"
+    },
+    {
+      "text": "can you book me a flight to memphis from st louis on delta airlines",
+      "label": "book_flight"
+    },
+    {
+      "text": "get me a hotel in phoenix near chase field from january 4th to the 8th",
+      "label": "book_hotel"
+    },
+    {
+      "text": "add 45 to 87 plus 54 plus 43 plus 22",
+      "label": "calculator"
+    },
+    {
+      "text": "what's on my calendar for march 20th",
+      "label": "calendar"
+    },
+    {
+      "text": "clear my calendar for april 20th",
+      "label": "calendar_update"
+    },
+    {
+      "text": "number of calories in coke",
+      "label": "calories"
+    },
+    {
+      "text": "could you cancel that request, please",
+      "label": "cancel"
+    },
+    {
+      "text": "cancel my reservation for dinner this saturday, please",
+      "label": "cancel_reservation"
+    },
+    {
+      "text": "i need to rent a car for may 11thto may 13th in chicago and i'd like a coupe",
+      "label": "car_rental"
+    },
+    {
+      "text": "i could not buy food using my card when i was in vietnam",
+      "label": "card_declined"
+    },
+    {
+      "text": "i need to know the the carry-on restrictions for american airlines",
+      "label": "carry_on"
+    },
+    {
+      "text": "female voice please",
+      "label": "change_accent"
+    },
+    {
+      "text": "lets start calling you allan",
+      "label": "change_ai_name"
+    },
+    {
+      "text": "i need you to switch the language you are responding as i don't understand",
+      "label": "change_language"
+    },
+    {
+      "text": "can you adjust the speed of your voice",
+      "label": "change_speed"
+    },
+    {
+      "text": "call me bob from now on",
+      "label": "change_user_name"
+    },
+    {
+      "text": "can you speak louder",
+      "label": "change_volume"
+    },
+    {
+      "text": "let's try and confirm my reservation for bubble bar under \"franklin",
+      "label": "confirm_reservation"
+    },
+    {
+      "text": "how long should i bake a cake",
+      "label": "cook_time"
+    },
+    {
+      "text": "what's the spending limit on my lloyds card",
+      "label": "credit_limit"
+    },
+    {
+      "text": "please tell me how to increase credit limit for the chase card",
+      "label": "credit_limit_change"
+    },
+    {
+      "text": "tell me what my credit score is",
+      "label": "credit_score"
+    },
+    {
+      "text": "give me my location",
+      "label": "current_location"
+    },
+    {
+      "text": "i want to report a damaged card",
+      "label": "damaged_card"
+    },
+    {
+      "text": "what is the date in 5 days",
+      "label": "date"
+    },
+    {
+      "text": "what does circuitous mean",
+      "label": "definition"
+    },
+    {
+      "text": "bank options direct deposit",
+      "label": "direct_deposit"
+    },
+    {
+      "text": "i would love to know the closest gas station to glendale",
+      "label": "directions"
+    },
+    {
+      "text": "tell me how much longer i will have to drive to reach the destination",
+      "label": "distance"
+    },
+    {
+      "text": "which type of pets do you have",
+      "label": "do_you_have_pets"
+    },
+    {
+      "text": "what is the exchange rate between us dollars and japanese yen",
+      "label": "exchange_rate"
+    },
+    {
+      "text": "what month does my credit card expire",
+      "label": "expiration_date"
+    },
+    {
+      "text": "is my phone somewhere around here",
+      "label": "find_phone"
+    },
+    {
+      "text": "what can you tell me about flight dl123",
+      "label": "flight_status"
+    },
+    {
+      "text": "please flip a coin for me",
+      "label": "flip_coin"
+    },
+    {
+      "text": "how long can i freeze tofu before it goes bad",
+      "label": "food_last"
+    },
+    {
+      "text": "are you able to put a stop on my bank account",
+      "label": "freeze_account"
+    },
+    {
+      "text": "tell me some trivia about dolphin",
+      "label": "fun_fact"
+    },
+    {
+      "text": "will i run out of gas before i reach atlantic city",
+      "label": "gas"
+    },
+    {
+      "text": "i need gas what type do i need for this car",
+      "label": "gas_type"
+    },
+    {
+      "text": "thanks for your help, goodbye!",
+      "label": "goodbye"
+    },
+    {
+      "text": "hey, what's up",
+      "label": "greeting"
+    },
+    {
+      "text": "how busy is the cafe at 7:00",
+      "label": "how_busy"
+    },
+    {
+      "text": "can you tell me your age",
+      "label": "how_old_are_you"
+    },
+    {
+      "text": "how is it possible to get a better credit score",
+      "label": "improve_credit_score"
+    },
+    {
+      "text": "how much do i earn",
+      "label": "income"
+    },
+    {
+      "text": "can i substitute butter for oil",
+      "label": "ingredient_substitution"
+    },
+    {
+      "text": "how much flour do i need for a strawberry cake",
+      "label": "ingredients_list"
+    },
+    {
+      "text": "what are my benefits on the insurance",
+      "label": "insurance"
+    },
+    {
+      "text": "i am in the market for a new insurance plan",
+      "label": "insurance_change"
+    },
+    {
+      "text": "what interest rate am i getting from bank of america",
+      "label": "interest_rate"
+    },
+    {
+      "text": "are there transaction fees in cuba for using my discover card",
+      "label": "international_fees"
+    },
+    {
+      "text": "will i be able to visit peru without a travel visa",
+      "label": "international_visa"
+    },
+    {
+      "text": "will you guide me through the process to jump start my car, please",
+      "label": "jump_start"
+    },
+    {
+      "text": "was my car in the shop this past week",
+      "label": "last_maintenance"
+    },
+    {
+      "text": "i can't seem to track down my luggage",
+      "label": "lost_luggage"
+    },
+    {
+      "text": "i need to call my boss",
+      "label": "make_call"
+    },
+    {
+      "text": "it's definitely a maybe for that",
+      "label": "maybe"
+    },
+    {
+      "text": "what are good thai dishes",
+      "label": "meal_suggestion"
+    },
+    {
+      "text": "can you tell me what the meaning of life is",
+      "label": "meaning_of_life"
+    },
+    {
+      "text": "how many teaspoons will make one tablespoon",
+      "label": "measurement_conversion"
+    },
+    {
+      "text": "check today's calendar for meetings",
+      "label": "meeting_schedule"
+    },
+    {
+      "text": "tell me the minimum i can pay on my utilities bill",
+      "label": "min_payment"
+    },
+    {
+      "text": "whats the mpg of this car",
+      "label": "mpg"
+    },
+    {
+      "text": "how do i apply for american express",
+      "label": "new_card"
+    },
+    {
+      "text": "how long before the next holiday here",
+      "label": "next_holiday"
+    },
+    {
+      "text": "can you swipe to the next song",
+      "label": "next_song"
+    },
+    {
+      "text": "that's a negatory",
+      "label": "no"
+    },
+    {
+      "text": "tell me nutritional info for burger",
+      "label": "nutrition_info"
+    },
+    {
+      "text": "i need guidance on changing my oil",
+      "label": "oil_change_how"
+    },
+    {
+      "text": "when should i get my car's oil changed next",
+      "label": "oil_change_when"
+    },
+    {
+      "text": "what is the official language of romania",
+      "label": "oos"
+    },
+    {
+      "text": "siri, place my amazon order",
+      "label": "order"
+    },
+    {
+      "text": "i need to order some new checks, i'm all out of them",
+      "label": "order_checks"
+    },
+    {
+      "text": "locate my package",
+      "label": "order_status"
+    },
+    {
+      "text": "pay my light bill",
+      "label": "pay_bill"
+    },
+    {
+      "text": "what's the date on my last pay stub",
+      "label": "payday"
+    },
+    {
+      "text": "i would like to change the name on my first hawaiian bank account",
+      "label": "pin_change"
+    },
+    {
+      "text": "will you play the song that goes like, \"starships were meant to fly",
+      "label": "play_music"
+    },
+    {
+      "text": "z uses which type of plug",
+      "label": "plug_type"
+    },
+    {
+      "text": "so i have any vacation days left",
+      "label": "pto_balance"
+    },
+    {
+      "text": "vacation request information",
+      "label": "pto_request"
+    },
+    {
+      "text": "what is the day off request status if you could tell me",
+      "label": "pto_request_status"
+    },
+    {
+      "text": "tell me how many days off i have taken so far",
+      "label": "pto_used"
+    },
+    {
+      "text": "what is in a burrito recipe",
+      "label": "recipe"
+    },
+    {
+      "text": "how do i go about getting cash for my card points accumulated",
+      "label": "redeem_rewards"
+    },
+    {
+      "text": "what did i ask you to remind me of",
+      "label": "reminder"
+    },
+    {
+      "text": "are you able to remind me about something",
+      "label": "reminder_update"
+    },
+    {
+      "text": "i would like you to repeat it",
+      "label": "repeat"
+    },
+    {
+      "text": "when will the replaecment card arrive",
+      "label": "replacement_card_duration"
+    },
+    {
+      "text": "i have to report fraudulent activity the bank of america card",
+      "label": "report_fraud"
+    },
+    {
+      "text": "how do i report that i lost my card",
+      "label": "report_lost_card"
+    },
+    {
+      "text": "can you return to the factory fresh settings",
+      "label": "reset_settings"
+    },
+    {
+      "text": "look for me a table at carl's cabin for twelve at eight",
+      "label": "restaurant_reservation"
+    },
+    {
+      "text": "what do people think of the new burger at mcdonalds",
+      "label": "restaurant_reviews"
+    },
+    {
+      "text": "can you find any good places in cleveland that serve clams",
+      "label": "restaurant_suggestion"
+    },
+    {
+      "text": "how many rewards points do i have on my rewards points i have on my mastercard",
+      "label": "rewards_balance"
+    },
+    {
+      "text": "roll those dice once",
+      "label": "roll_dice"
+    },
+    {
+      "text": "tell me how to roll over my 401k",
+      "label": "rollover_401k"
+    },
+    {
+      "text": "i need my routing number for my checking account at bb&t bank",
+      "label": "routing"
+    },
+    {
+      "text": "can i get someone to check my check engine light",
+      "label": "schedule_maintenance"
+    },
+    {
+      "text": "please help me figure out how to set up a meeting",
+      "label": "schedule_meeting"
+    },
+    {
+      "text": "tell ann and scott where i am",
+      "label": "share_location"
+    },
+    {
+      "text": "did you put carrots on the shopping list",
+      "label": "shopping_list"
+    },
+    {
+      "text": "take paper towels off of my shopping list",
+      "label": "shopping_list_update"
+    },
+    {
+      "text": "turn on the microwave for 3 minutes",
+      "label": "smart_home"
+    },
+    {
+      "text": "do you know how to spell curiosity",
+      "label": "spelling"
+    },
+    {
+      "text": "what are my finances like lately",
+      "label": "spending_history"
+    },
+    {
+      "text": "i don't want you synced to my phone anymore",
+      "label": "sync_device"
+    },
+    {
+      "text": "whats the total of my federal taxes",
+      "label": "taxes"
+    },
+    {
+      "text": "i would like to hear a joke",
+      "label": "tell_joke"
+    },
+    {
+      "text": "text steve and tell him i am running late",
+      "label": "text"
+    },
+    {
+      "text": "thanks for all your help",
+      "label": "thank_you"
+    },
+    {
+      "text": "what time is it in the eastern timezone",
+      "label": "time"
+    },
+    {
+      "text": "set a timer",
+      "label": "timer"
+    },
+    {
+      "text": "i would like to know the timezone for britain",
+      "label": "timezone"
+    },
+    {
+      "text": "in september i changed my tires are they in need of changing",
+      "label": "tire_change"
+    },
+    {
+      "text": "are my tires filled enough",
+      "label": "tire_pressure"
+    },
+    {
+      "text": "check what is on my to-do list",
+      "label": "todo_list"
+    },
+    {
+      "text": "cross off grocery shopping from todo list",
+      "label": "todo_list_update"
+    },
+    {
+      "text": "what kind of traffic can i expect driving to newark, new jersey on i-95 from philadelphia at noon",
+      "label": "traffic"
+    },
+    {
+      "text": "what were my last 10 charges on my credit card",
+      "label": "transactions"
+    },
+    {
+      "text": "i would like help moving money from one account to another",
+      "label": "transfer"
+    },
+    {
+      "text": "how does one say wonderful in german",
+      "label": "translate"
+    },
+    {
+      "text": "is there a travel alert for france",
+      "label": "travel_alert"
+    },
+    {
+      "text": "inform my bank i'm traveling to australia between february 23rd to february 25th",
+      "label": "travel_notification"
+    },
+    {
+      "text": "i wanna know some things to do in phoenix",
+      "label": "travel_suggestion"
+    },
+    {
+      "text": "find me an uber to the liberty bell",
+      "label": "uber"
+    },
+    {
+      "text": "add what im listening to to my rock playlist",
+      "label": "update_playlist"
+    },
+    {
+      "text": "what's your designation",
+      "label": "user_name"
+    },
+    {
+      "text": "before i embark on a trip to europe should i get more shots",
+      "label": "vaccines"
+    },
+    {
+      "text": "i wanna know where to find a w2",
+      "label": "w2"
+    },
+    {
+      "text": "how does the weather feel",
+      "label": "weather"
+    },
+    {
+      "text": "would you give me examples of what some of your hobbies are",
+      "label": "what_are_your_hobbies"
+    },
+    {
+      "text": "please help me to know what type of things you can help me with",
+      "label": "what_can_i_ask_you"
+    },
+    {
+      "text": "and your name is",
+      "label": "what_is_your_name"
+    },
+    {
+      "text": "what is playing on the speaker at the moment",
+      "label": "what_song"
+    },
+    {
+      "text": "a hidden government facility",
+      "label": "where_are_you_from"
+    },
+    {
+      "text": "cancel whisper mode",
+      "label": "whisper_mode"
+    },
+    {
+      "text": "what firm do you work for",
+      "label": "who_do_you_work_for"
+    },
+    {
+      "text": "which company were you designed by",
+      "label": "who_made_you"
+    },
+    {
+      "text": "yup",
+      "label": "yes"
+    },
+    {
+      "text": "do you know if taco bell takes reservations",
+      "label": "accept_reservations"
+    },
+    {
+      "text": "are there any problems with my bank account",
+      "label": "account_blocked"
+    },
+    {
+      "text": "set an alarm to wake me up at 5:30am",
+      "label": "alarm"
+    },
+    {
+      "text": "i want to know how is my credit card application going",
+      "label": "application_status"
+    },
+    {
+      "text": "can you tell me the apr of my target credit card",
+      "label": "apr"
+    },
+    {
+      "text": "could you be a person",
+      "label": "are_you_a_bot"
+    },
+    {
+      "text": "whats my bank accounts look like",
+      "label": "balance"
+    },
+    {
+      "text": "how much do i need to pay for my electricity and water bills",
+      "label": "bill_balance"
+    },
+    {
+      "text": "when does the current billing cycle end",
+      "label": "bill_due"
+    },
+    {
+      "text": "\"i\"m headed out to lax and going to phl for a low price of $120 this weekend on the 12th",
+      "label": "book_flight"
+    },
+    {
+      "text": "book me a hotel in jacksonville near the stadium from january 1st to 3rd",
+      "label": "book_hotel"
+    },
+    {
+      "text": "what is 592 minus 124",
+      "label": "calculator"
+    },
+    {
+      "text": "retrieve events on my calendar",
+      "label": "calendar"
+    },
+    {
+      "text": "clear my calendar for september 6th",
+      "label": "calendar_update"
+    },
+    {
+      "text": "what's the calorie content of french fries",
+      "label": "calories"
+    },
+    {
+      "text": "hush",
+      "label": "cancel"
+    },
+    {
+      "text": "i need to cancel my reservation after all, please",
+      "label": "cancel_reservation"
+    },
+    {
+      "text": "schedule a rental car starting monday the 5th thru friday the 9th at rent a car in town",
+      "label": "car_rental"
+    },
+    {
+      "text": "how do i fix my card, it was declined",
+      "label": "card_declined"
+    },
+    {
+      "text": "how many carry ons can i take on a flight with panam to wales",
+      "label": "carry_on"
+    },
+    {
+      "text": "can you switch to the male voice",
+      "label": "change_accent"
+    },
+    {
+      "text": "how about lets start calling you juliette",
+      "label": "change_ai_name"
+    },
+    {
+      "text": "i want to use spanish with you",
+      "label": "change_language"
+    },
+    {
+      "text": "will you please slow down your voice",
+      "label": "change_speed"
+    },
+    {
+      "text": "i want you to call me sheldon",
+      "label": "change_user_name"
+    },
+    {
+      "text": "speak up",
+      "label": "change_volume"
+    },
+    {
+      "text": "find my reservation for steve at crucere's and confirm it, please",
+      "label": "confirm_reservation"
+    },
+    {
+      "text": "how long will it take to make an omelet",
+      "label": "cook_time"
+    },
+    {
+      "text": "tell me my hsbc card credit limit",
+      "label": "credit_limit"
+    },
+    {
+      "text": "need to increase credit limit for chase card",
+      "label": "credit_limit_change"
+    },
+    {
+      "text": "how much is my credit score",
+      "label": "credit_score"
+    },
+    {
+      "text": "open map and pin point my location",
+      "label": "current_location"
+    },
+    {
+      "text": "i can't use my card because it’s messed up",
+      "label": "damaged_card"
+    },
+    {
+      "text": "in 5 days from today, what will the date be",
+      "label": "date"
+    },
+    {
+      "text": "define antebellum",
+      "label": "definition"
+    },
+    {
+      "text": "how do i set up my direct deposit",
+      "label": "direct_deposit"
+    },
+    {
+      "text": "give me directions to phoenix",
+      "label": "directions"
+    },
+    {
+      "text": "what time will i get to the beach taking the bus",
+      "label": "distance"
+    },
+    {
+      "text": "do you currently have any pets",
+      "label": "do_you_have_pets"
+    },
+    {
+      "text": "can you please convert $30 usd to canadian dollars",
+      "label": "exchange_rate"
+    },
+    {
+      "text": "where should i look for my credit card expiration day",
+      "label": "expiration_date"
+    },
+    {
+      "text": "i think i've misplaced my phone",
+      "label": "find_phone"
+    },
+    {
+      "text": "what's up with my american airline flight will it be on time",
+      "label": "flight_status"
+    },
+    {
+      "text": "flip a coin into the air",
+      "label": "flip_coin"
+    },
+    {
+      "text": "what length of time is safe for consuming leftover meatloaf stored in the fridge",
+      "label": "food_last"
+    },
+    {
+      "text": "my account needs to be frozen",
+      "label": "freeze_account"
+    },
+    {
+      "text": "tell me fun facts of today",
+      "label": "fun_fact"
+    },
+    {
+      "text": "how many gallons do i have left in my gas tank",
+      "label": "gas"
+    },
+    {
+      "text": "i need to know the gas type for this vehicle",
+      "label": "gas_type"
+    },
+    {
+      "text": "it was nice to chat",
+      "label": "goodbye"
+    },
+    {
+      "text": "hello, how are you doing",
+      "label": "greeting"
+    },
+    {
+      "text": "is the resataurant busy at 5:00 pm",
+      "label": "how_busy"
+    },
+    {
+      "text": "when is your birthday",
+      "label": "how_old_are_you"
+    },
+    {
+      "text": "how can i up my credit score",
+      "label": "improve_credit_score"
+    },
+    {
+      "text": "what's the amount of my income",
+      "label": "income"
+    },
+    {
+      "text": "will peas work instead of carrots",
+      "label": "ingredient_substitution"
+    },
+    {
+      "text": "what's a good recipe foe tacos",
+      "label": "ingredients_list"
+    },
+    {
+      "text": "what are my health insurance benefits",
+      "label": "insurance"
+    },
+    {
+      "text": "i want a new insurance plan",
+      "label": "insurance_change"
+    },
+    {
+      "text": "what does my checking account at chase earn in interest",
+      "label": "interest_rate"
+    },
+    {
+      "text": "is there a fee to use my card in france",
+      "label": "international_fees"
+    },
+    {
+      "text": "can you travel outside of the united states without a visa",
+      "label": "international_visa"
+    },
+    {
+      "text": "what do i do now that my battery is dead",
+      "label": "jump_start"
+    },
+    {
+      "text": "give me an exact date of when i took my car to the mechanic",
+      "label": "last_maintenance"
+    },
+    {
+      "text": "i have no idea where my luggage is",
+      "label": "lost_luggage"
+    },
+    {
+      "text": "x needs to be called by me",
+      "label": "make_call"
+    },
+    {
+      "text": "not sure",
+      "label": "maybe"
+    },
+    {
+      "text": "what's a good italian meal",
+      "label": "meal_suggestion"
+    },
+    {
+      "text": "tell me what the point of life is",
+      "label": "meaning_of_life"
+    },
+    {
+      "text": "how many ounces are in 4 pounds",
+      "label": "measurement_conversion"
+    },
+    {
+      "text": "are there any meetings between 2 and 5 pm",
+      "label": "meeting_schedule"
+    },
+    {
+      "text": "what is the lowest amount i can pay for my cellphone bill",
+      "label": "min_payment"
+    },
+    {
+      "text": "i would like to know the mpg of my car",
+      "label": "mpg"
+    },
+    {
+      "text": "can i apply here for a new card",
+      "label": "new_card"
+    },
+    {
+      "text": "tell me the next holiday",
+      "label": "next_holiday"
+    },
+    {
+      "text": "next song, please!",
+      "label": "next_song"
+    },
+    {
+      "text": "that isn't right",
+      "label": "no"
+    },
+    {
+      "text": "tell me nutritional info for brocoli",
+      "label": "nutrition_info"
+    },
+    {
+      "text": "diy oil change and oil type",
+      "label": "oil_change_how"
+    },
+    {
+      "text": "when should i get the oil changed in my car",
+      "label": "oil_change_when"
+    },
+    {
+      "text": "who won the patriots game last nightu",
+      "label": "oos"
+    },
+    {
+      "text": "please buy me something",
+      "label": "order"
+    },
+    {
+      "text": "send me more checkbooks please",
+      "label": "order_checks"
+    },
+    {
+      "text": "can you help with delivery tracking",
+      "label": "order_status"
+    },
+    {
+      "text": "i need to put in a payment towards my phone bill",
+      "label": "pay_bill"
+    },
+    {
+      "text": "when is the next payday i can look forward to",
+      "label": "payday"
+    },
+    {
+      "text": "please give me the pin number for my checking account",
+      "label": "pin_change"
+    },
+    {
+      "text": "let me hear my slow songs",
+      "label": "play_music"
+    },
+    {
+      "text": "are socket converters something i need to bring if going to australia",
+      "label": "plug_type"
+    },
+    {
+      "text": "how many weeks of vacation time do i have",
+      "label": "pto_balance"
+    },
+    {
+      "text": "how do i put in a vacation request",
+      "label": "pto_request"
+    },
+    {
+      "text": "i need to know status of my day off request",
+      "label": "pto_request_status"
+    },
+    {
+      "text": "notify me how many days off i have used so far",
+      "label": "pto_used"
+    },
+    {
+      "text": "can you find me a pork recipe",
+      "label": "recipe"
+    },
+    {
+      "text": "i want to shop using credit card points",
+      "label": "redeem_rewards"
+    },
+    {
+      "text": "is grocery shopping on my reminders list",
+      "label": "reminder"
+    },
+    {
+      "text": "i need a reminder to alert me to wish my mom a happy birthday",
+      "label": "reminder_update"
+    },
+    {
+      "text": "i need you to repeat that please",
+      "label": "repeat"
+    },
+    {
+      "text": "how long does it take for a credit card to be reissued and mailed to me",
+      "label": "replacement_card_duration"
+    },
+    {
+      "text": "someone else used my account to buy stuff from mcdonald's",
+      "label": "report_fraud"
+    },
+    {
+      "text": "i have lost my card, what am i supposed to do",
+      "label": "report_lost_card"
+    },
+    {
+      "text": "i need your to reset to factory settings",
+      "label": "reset_settings"
+    },
+    {
+      "text": "get me a table for five at itta bena at three",
+      "label": "restaurant_reservation"
+    },
+    {
+      "text": "are the reviews for ned's good",
+      "label": "restaurant_reviews"
+    },
+    {
+      "text": "give me a list of places that serve the best wings in charlotte",
+      "label": "restaurant_suggestion"
+    },
+    {
+      "text": "how many points earned do i have with my american express card",
+      "label": "rewards_balance"
+    },
+    {
+      "text": "roll a 9 sided dice",
+      "label": "roll_dice"
+    },
+    {
+      "text": "i have to rollover my 401k",
+      "label": "rollover_401k"
+    },
+    {
+      "text": "i need a routing number",
+      "label": "routing"
+    },
+    {
+      "text": "can someone look at my check engine light that's on",
+      "label": "schedule_maintenance"
+    },
+    {
+      "text": "can you check if meeting rooms are available between 4 and 5",
+      "label": "schedule_meeting"
+    },
+    {
+      "text": "share my current location with kristen",
+      "label": "share_location"
+    },
+    {
+      "text": "do i have twinkies on the grocery list",
+      "label": "shopping_list"
+    },
+    {
+      "text": "make sure to put eggs on the grocery list",
+      "label": "shopping_list_update"
+    },
+    {
+      "text": "the oven be set at 350",
+      "label": "smart_home"
+    },
+    {
+      "text": "spell curiosity for me",
+      "label": "spelling"
+    },
+    {
+      "text": "have i gone over my chocolate budget lately",
+      "label": "spending_history"
+    },
+    {
+      "text": "i want my phone to be disconnected from you",
+      "label": "sync_device"
+    },
+    {
+      "text": "tell me what my federal taxes amount to",
+      "label": "taxes"
+    },
+    {
+      "text": "tell me a joke about the topic of mice",
+      "label": "tell_joke"
+    },
+    {
+      "text": "could you send a text to bill saying no",
+      "label": "text"
+    },
+    {
+      "text": "thanks for your help!",
+      "label": "thank_you"
+    },
+    {
+      "text": "what time is it in california",
+      "label": "time"
+    },
+    {
+      "text": "make a 10 minute timer",
+      "label": "timer"
+    },
+    {
+      "text": "in which time zone does denver reside",
+      "label": "timezone"
+    },
+    {
+      "text": "when should my tires be changed",
+      "label": "tire_change"
+    },
+    {
+      "text": "i need to know how low are my tires on air",
+      "label": "tire_pressure"
+    },
+    {
+      "text": "list my to-do list",
+      "label": "todo_list"
+    },
+    {
+      "text": "take grocery shopping off my todo list",
+      "label": "todo_list_update"
+    },
+    {
+      "text": "will i encounter traffic",
+      "label": "traffic"
+    },
+    {
+      "text": "show what i have spent things on",
+      "label": "transactions"
+    },
+    {
+      "text": "i would like assistance moving money from one account to another",
+      "label": "transfer"
+    },
+    {
+      "text": "how would you say fly in italian",
+      "label": "translate"
+    },
+    {
+      "text": "alerts for travel in colombia",
+      "label": "travel_alert"
+    },
+    {
+      "text": "i'm leaving for montreal tomorrow and need to let my bank know",
+      "label": "travel_notification"
+    },
+    {
+      "text": "i want some suggestions for tourist activities in dublin",
+      "label": "travel_suggestion"
+    },
+    {
+      "text": "i need to get to the staples center; can you call me an uber",
+      "label": "uber"
+    },
+    {
+      "text": "please add this song to my country music playlist",
+      "label": "update_playlist"
+    },
+    {
+      "text": "what do you think i'm called",
+      "label": "user_name"
+    },
+    {
+      "text": "vaccines for my trip to cuba",
+      "label": "vaccines"
+    },
+    {
+      "text": "i need a w2 form from",
+      "label": "w2"
+    },
+    {
+      "text": "how is the weather looking in seattle",
+      "label": "weather"
+    },
+    {
+      "text": "would you tell me the hobbies the ai has",
+      "label": "what_are_your_hobbies"
+    },
+    {
+      "text": "what are you programmed to do for me",
+      "label": "what_can_i_ask_you"
+    },
+    {
+      "text": "what do they call you, ai",
+      "label": "what_is_your_name"
+    },
+    {
+      "text": "look up the name of this song",
+      "label": "what_song"
+    },
+    {
+      "text": "what is your origin",
+      "label": "where_are_you_from"
+    },
+    {
+      "text": "please start whisper mode",
+      "label": "whisper_mode"
+    },
+    {
+      "text": "i want to know who your boss is",
+      "label": "who_do_you_work_for"
+    },
+    {
+      "text": "tell me who your maker was",
+      "label": "who_made_you"
+    },
+    {
+      "text": "sure",
+      "label": "yes"
+    },
+    {
+      "text": "do you think they'll let me reserve a table at the olive garden",
+      "label": "accept_reservations"
+    },
+    {
+      "text": "why can't i access my chase account",
+      "label": "account_blocked"
+    },
+    {
+      "text": "please set an alarm",
+      "label": "alarm"
+    },
+    {
+      "text": "how far has my application for the hsbc card gone till now",
+      "label": "application_status"
+    },
+    {
+      "text": "tell me what my wells fargo credit card apr is",
+      "label": "apr"
+    },
+    {
+      "text": "can you tell me if your a bot",
+      "label": "are_you_a_bot"
+    },
+    {
+      "text": "do i have money in my wells fargo account for nike's",
+      "label": "balance"
+    },
+    {
+      "text": "how much is my water and sewer",
+      "label": "bill_balance"
+    },
+    {
+      "text": "is the bill due today",
+      "label": "bill_due"
+    },
+    {
+      "text": "find me a flight from seattle to detroit for less than 200 dollars",
+      "label": "book_flight"
+    },
+    {
+      "text": "i wanna find a hotel with good reviews in phoenix",
+      "label": "book_hotel"
+    },
+    {
+      "text": "i need to know what 25 times 38 is",
+      "label": "calculator"
+    },
+    {
+      "text": "what day did i set on my calendar for the first day of school",
+      "label": "calendar"
+    },
+    {
+      "text": "take work from my calendar for may 7th",
+      "label": "calendar_update"
+    },
+    {
+      "text": "how many calories can i expect to be in fries",
+      "label": "calories"
+    },
+    {
+      "text": "stop, just stop",
+      "label": "cancel"
+    },
+    {
+      "text": "i need to cancel my reservation for rob at red robin",
+      "label": "cancel_reservation"
+    },
+    {
+      "text": "i want a rental car that is available tomorrow and that i can keep for four days please find me one",
+      "label": "car_rental"
+    },
+    {
+      "text": "do you know why my card got declined",
+      "label": "card_declined"
+    },
+    {
+      "text": "ist all carry-on restrictions applicable to my flight",
+      "label": "carry_on"
+    },
+    {
+      "text": "change to the females voice please",
+      "label": "change_accent"
+    },
+    {
+      "text": "what do you think about changing your name to heath",
+      "label": "change_ai_name"
+    },
+    {
+      "text": "speak to me in dutch",
+      "label": "change_language"
+    },
+    {
+      "text": "can you speak faster",
+      "label": "change_speed"
+    },
+    {
+      "text": "can you call me a different name",
+      "label": "change_user_name"
+    },
+    {
+      "text": "turn to volume 4",
+      "label": "change_volume"
+    },
+    {
+      "text": "do we know if my reservation for john at bardenay was accepted",
+      "label": "confirm_reservation"
+    },
+    {
+      "text": "when can i expect meal of salmon to be finished",
+      "label": "cook_time"
+    },
+    {
+      "text": "what's my discover credit limit",
+      "label": "credit_limit"
+    },
+    {
+      "text": "can i get my limit increased on my discover card",
+      "label": "credit_limit_change"
+    },
+    {
+      "text": "what is my credit score number",
+      "label": "credit_score"
+    },
+    {
+      "text": "tell me where i am",
+      "label": "current_location"
+    },
+    {
+      "text": "my card has become too frayed and torn to use",
+      "label": "damaged_card"
+    },
+    {
+      "text": "tell me what the date will be in 5 days",
+      "label": "date"
+    },
+    {
+      "text": "what does epicurean mean",
+      "label": "definition"
+    },
+    {
+      "text": "how does one set up direct deposit to my bank account",
+      "label": "direct_deposit"
+    },
+    {
+      "text": "i need to know where the hospital closest to me is",
+      "label": "directions"
+    },
+    {
+      "text": "is it going to be much longer until i reach the bank",
+      "label": "distance"
+    },
+    {
+      "text": "how would you categorize the pets you have",
+      "label": "do_you_have_pets"
+    },
+    {
+      "text": "in canadian dollars, what is $30",
+      "label": "exchange_rate"
+    },
+    {
+      "text": "can you tell me what the date of expiry for my visa card is",
+      "label": "expiration_date"
+    },
+    {
+      "text": "where's my phone at",
+      "label": "find_phone"
+    },
+    {
+      "text": "what's the status of my virgin airlines flight",
+      "label": "flight_status"
+    },
+    {
+      "text": "let's flip a coin i choose heads",
+      "label": "flip_coin"
+    },
+    {
+      "text": "how soon milk expires",
+      "label": "food_last"
+    },
+    {
+      "text": "please allow my account to freeze",
+      "label": "freeze_account"
+    },
+    {
+      "text": "what is the interesting trivia about human bodies",
+      "label": "fun_fact"
+    },
+    {
+      "text": "can i get to work on my fuel tank",
+      "label": "gas"
+    },
+    {
+      "text": "i need to know the type of gas for this car",
+      "label": "gas_type"
+    },
+    {
+      "text": "bye",
+      "label": "goodbye"
+    },
+    {
+      "text": "are you okay",
+      "label": "greeting"
+    },
+    {
+      "text": "how long to be seated at carrabas",
+      "label": "how_busy"
+    },
+    {
+      "text": "when's your birthday",
+      "label": "how_old_are_you"
+    },
+    {
+      "text": "can i hurt my credit rating if i open several credit cards in a short time frame",
+      "label": "improve_credit_score"
+    },
+    {
+      "text": "what do i bring in over a year",
+      "label": "income"
+    },
+    {
+      "text": "can i use pasta sauce instead of tomato paste",
+      "label": "ingredient_substitution"
+    },
+    {
+      "text": "what do i need to make pasta",
+      "label": "ingredients_list"
+    },
+    {
+      "text": "explain my health benefits",
+      "label": "insurance"
+    },
+    {
+      "text": "help me find a new insurance plan",
+      "label": "insurance_change"
+    },
+    {
+      "text": "what interest rate am i getting from sunflower bank",
+      "label": "interest_rate"
+    },
+    {
+      "text": "what are the transaction fees associated with my discover card if i am in rome",
+      "label": "international_fees"
+    },
+    {
+      "text": "if i get a visa can i travel to japan",
+      "label": "international_visa"
+    },
+    {
+      "text": "i need to know how to get my car jump started",
+      "label": "jump_start"
+    },
+    {
+      "text": "give me the date that i last got my car checked",
+      "label": "last_maintenance"
+    },
+    {
+      "text": "i'm afraid my luggage has gone missing",
+      "label": "lost_luggage"
+    },
+    {
+      "text": "call alexa at home",
+      "label": "make_call"
+    },
+    {
+      "text": "i can't say for certain either way",
+      "label": "maybe"
+    },
+    {
+      "text": "i'm looking for a meal that's from the asian cuisine",
+      "label": "meal_suggestion"
+    },
+    {
+      "text": "tell me what the meaning of life is",
+      "label": "meaning_of_life"
+    },
+    {
+      "text": "how many inches are in 36 feet",
+      "label": "measurement_conversion"
+    },
+    {
+      "text": "is there a meeting with sam today",
+      "label": "meeting_schedule"
+    },
+    {
+      "text": "what is the lowest amount i must pay on my verizon bill",
+      "label": "min_payment"
+    },
+    {
+      "text": "what is the city mpg on this car",
+      "label": "mpg"
+    },
+    {
+      "text": "tell me how to apply for a new credit card",
+      "label": "new_card"
+    },
+    {
+      "text": "how many days left until the next day out of work",
+      "label": "next_holiday"
+    },
+    {
+      "text": "let's go to the next song please",
+      "label": "next_song"
+    },
+    {
+      "text": "it is no",
+      "label": "no"
+    },
+    {
+      "text": "how healthy is a cheeseburger",
+      "label": "nutrition_info"
+    },
+    {
+      "text": "oil type and do it yourself oil change information please",
+      "label": "oil_change_how"
+    },
+    {
+      "text": "what is the recommended interval to get my oil changed",
+      "label": "oil_change_when"
+    },
+    {
+      "text": "sell three calls of of nvda",
+      "label": "oos"
+    },
+    {
+      "text": "can you place an order for the olive oil i just finished",
+      "label": "order"
+    },
+    {
+      "text": "i'd like more checkbooks mailed to me",
+      "label": "order_checks"
+    },
+    {
+      "text": "what time is my package getting here",
+      "label": "order_status"
+    },
+    {
+      "text": "help me get my gas bill paid",
+      "label": "pay_bill"
+    },
+    {
+      "text": "when's my next pay day",
+      "label": "payday"
+    },
+    {
+      "text": "i want to change my savings account pin to 1234",
+      "label": "pin_change"
+    },
+    {
+      "text": "play the song that goes, \"starships were meant to fly",
+      "label": "play_music"
+    },
+    {
+      "text": "which plug is used in japan",
+      "label": "plug_type"
+    },
+    {
+      "text": "what amount of vacation days do i have",
+      "label": "pto_balance"
+    },
+    {
+      "text": "can i put in a pto request for december 25th to january 1st",
+      "label": "pto_request"
+    },
+    {
+      "text": "am i okay to take those vacation days",
+      "label": "pto_request_status"
+    },
+    {
+      "text": "pto so far i have used is how much",
+      "label": "pto_used"
+    },
+    {
+      "text": "i need a pasta recipe",
+      "label": "recipe"
+    },
+    {
+      "text": "help me redeem my reward points",
+      "label": "redeem_rewards"
+    },
+    {
+      "text": "please go though the bullet points on my reminder list",
+      "label": "reminder"
+    },
+    {
+      "text": "tell me later to call bill",
+      "label": "reminder_update"
+    },
+    {
+      "text": "repeat please",
+      "label": "repeat"
+    },
+    {
+      "text": "what is the shipping status of my replacement card",
+      "label": "replacement_card_duration"
+    },
+    {
+      "text": "i would like to report fraudulent activity on my chase card",
+      "label": "report_fraud"
+    },
+    {
+      "text": "please help me report my lost card",
+      "label": "report_lost_card"
+    },
+    {
+      "text": "revert to original settings",
+      "label": "reset_settings"
+    },
+    {
+      "text": "can you reserve a table for 6 at red robin under the name mavrick at 5 clock",
+      "label": "restaurant_reservation"
+    },
+    {
+      "text": "how many stars does babbo have",
+      "label": "restaurant_reviews"
+    },
+    {
+      "text": "where can i go to eat",
+      "label": "restaurant_suggestion"
+    },
+    {
+      "text": "i need to know my credit card's rewards balance",
+      "label": "rewards_balance"
+    },
+    {
+      "text": "ai roll the dice",
+      "label": "roll_dice"
+    },
+    {
+      "text": "i need help to transfer my 401k",
+      "label": "rollover_401k"
+    },
+    {
+      "text": "where can i find wells fargo's routing number",
+      "label": "routing"
+    },
+    {
+      "text": "do you have time today for someone to look at my car because the check engine light is on",
+      "label": "schedule_maintenance"
+    },
+    {
+      "text": "check meeting rooms available between one and three pm",
+      "label": "schedule_meeting"
+    },
+    {
+      "text": "share my location with this person",
+      "label": "share_location"
+    },
+    {
+      "text": "let me know what's on my shopping list",
+      "label": "shopping_list"
+    },
+    {
+      "text": "i need hot dogs added to my shopping list please",
+      "label": "shopping_list_update"
+    },
+    {
+      "text": "turn up the oven temperature to 350",
+      "label": "smart_home"
+    },
+    {
+      "text": "can you spell out \"annulment",
+      "label": "spelling"
+    },
+    {
+      "text": "how much money have i spent recently",
+      "label": "spending_history"
+    },
+    {
+      "text": "i would like for my phone to be synced with you",
+      "label": "sync_device"
+    },
+    {
+      "text": "what do my state taxes look like",
+      "label": "taxes"
+    },
+    {
+      "text": "can you tell me something funny about science",
+      "label": "tell_joke"
+    },
+    {
+      "text": "i'd like to send a text to jack, say \"hi",
+      "label": "text"
+    },
+    {
+      "text": "thank you for that reply",
+      "label": "thank_you"
+    },
+    {
+      "text": "what's the current time",
+      "label": "time"
+    },
+    {
+      "text": "start the timer",
+      "label": "timer"
+    },
+    {
+      "text": "i need the time zone for la",
+      "label": "timezone"
+    },
+    {
+      "text": "how often should i change the tires on my car",
+      "label": "tire_change"
+    },
+    {
+      "text": "i wanna know my car's tire pressure",
+      "label": "tire_pressure"
+    },
+    {
+      "text": "what things are on my todo list",
+      "label": "todo_list"
+    },
+    {
+      "text": "remove all items from my to do list",
+      "label": "todo_list_update"
+    },
+    {
+      "text": "what kind of traffic can i expect at 9:00 on the route to detroit",
+      "label": "traffic"
+    },
+    {
+      "text": "what is the largest transaction i have made on video games this month",
+      "label": "transactions"
+    },
+    {
+      "text": "i would like to distribute some money between my accounts",
+      "label": "transfer"
+    },
+    {
+      "text": "how do you say please in french",
+      "label": "translate"
+    },
+    {
+      "text": "is it safe to go to north korea",
+      "label": "travel_alert"
+    },
+    {
+      "text": "assure my bank i really am going to california",
+      "label": "travel_notification"
+    },
+    {
+      "text": "tell me some fun activities to do in oklahoma city",
+      "label": "travel_suggestion"
+    },
+    {
+      "text": "i'm going to need an uber for 4 people to go to patty's bar",
+      "label": "uber"
+    },
+    {
+      "text": "add the song rap god to the motivational playlist",
+      "label": "update_playlist"
+    },
+    {
+      "text": "what do you call me",
+      "label": "user_name"
+    },
+    {
+      "text": "if i travel abroad, do i need vaccinations",
+      "label": "vaccines"
+    },
+    {
+      "text": "how do i get that tax form from my employer",
+      "label": "w2"
+    },
+    {
+      "text": "give weather update now",
+      "label": "weather"
+    },
+    {
+      "text": "any hobbies you like to do",
+      "label": "what_are_your_hobbies"
+    },
+    {
+      "text": "i would like to know what you can help with",
+      "label": "what_can_i_ask_you"
+    },
+    {
+      "text": "who am i speaking with",
+      "label": "what_is_your_name"
+    },
+    {
+      "text": "look up the song that's on right now",
+      "label": "what_song"
+    },
+    {
+      "text": "where is your home planet",
+      "label": "where_are_you_from"
+    },
+    {
+      "text": "change audio to whisper mode",
+      "label": "whisper_mode"
+    },
+    {
+      "text": "would you consider someone else your boss",
+      "label": "who_do_you_work_for"
+    },
+    {
+      "text": "who was your maker",
+      "label": "who_made_you"
+    },
+    {
+      "text": "definitely",
+      "label": "yes"
+    },
+    {
+      "text": "does osteria francescana take reservations",
+      "label": "accept_reservations"
+    },
+    {
+      "text": "what is up with my account, why is it blocked",
+      "label": "account_blocked"
+    },
+    {
+      "text": "i want an alarm for 6 am",
+      "label": "alarm"
+    },
+    {
+      "text": "how far has my application for the hsbc card proceeded till now",
+      "label": "application_status"
+    },
+    {
+      "text": "what's the current apr on my credit card",
+      "label": "apr"
+    },
+    {
+      "text": "is it true your a real person",
+      "label": "are_you_a_bot"
+    },
+    {
+      "text": "will you tell me my bank balance",
+      "label": "balance"
+    },
+    {
+      "text": "how much is due for my water bill",
+      "label": "bill_balance"
+    },
+    {
+      "text": "when is my car insurance bill due",
+      "label": "bill_due"
+    },
+    {
+      "text": "book me a place to chicago from atlanta united airlines",
+      "label": "book_flight"
+    },
+    {
+      "text": "i really need you to find me a hotel with good reviews in phoenix",
+      "label": "book_hotel"
+    },
+    {
+      "text": "divide 100 by 12",
+      "label": "calculator"
+    },
+    {
+      "text": "do i have any items on my calendar for march 21st",
+      "label": "calendar"
+    },
+    {
+      "text": "delete dentist from my calendar",
+      "label": "calendar_update"
+    },
+    {
+      "text": "what is the calorie content in french fries",
+      "label": "calories"
+    },
+    {
+      "text": "this process needs to stop",
+      "label": "cancel"
+    },
+    {
+      "text": "i would like you to cancel the dinner reservation for williams at the palace tonight",
+      "label": "cancel_reservation"
+    },
+    {
+      "text": "book a rental car to rhode island for friday, tomorrow",
+      "label": "car_rental"
+    },
+    {
+      "text": "i need to know why my card got declined",
+      "label": "card_declined"
+    },
+    {
+      "text": "tell me the carry-on rules for my flight",
+      "label": "carry_on"
+    },
+    {
+      "text": "change voice to female",
+      "label": "change_accent"
+    },
+    {
+      "text": "i'd rather call you gloria",
+      "label": "change_ai_name"
+    },
+    {
+      "text": "please let's speak in spanish",
+      "label": "change_language"
+    },
+    {
+      "text": "slow down your voice",
+      "label": "change_speed"
+    },
+    {
+      "text": "can you call me a different name, please",
+      "label": "change_user_name"
+    },
+    {
+      "text": "please lower the sound",
+      "label": "change_volume"
+    },
+    {
+      "text": "i'd like to confirm the josh reservation at moe's",
+      "label": "confirm_reservation"
+    },
+    {
+      "text": "how long should i boil eggs",
+      "label": "cook_time"
+    },
+    {
+      "text": "how much of a credit limit does visa allow",
+      "label": "credit_limit"
+    },
+    {
+      "text": "how can i increase the credit limit on my discover card",
+      "label": "credit_limit_change"
+    },
+    {
+      "text": "where do i go for my credit score",
+      "label": "credit_score"
+    },
+    {
+      "text": "please tell me the current location",
+      "label": "current_location"
+    },
+    {
+      "text": "i can't use my card because i damaged it",
+      "label": "damaged_card"
+    },
+    {
+      "text": "what is the date of tomorrow",
+      "label": "date"
+    },
+    {
+      "text": "what's the meaning of naff",
+      "label": "definition"
+    },
+    {
+      "text": "i'm not sure how to set up direct deposit",
+      "label": "direct_deposit"
+    },
+    {
+      "text": "how do i get to the airport by foot",
+      "label": "directions"
+    },
+    {
+      "text": "so, does it take long to get to dodger stadium in anaheim",
+      "label": "distance"
+    },
+    {
+      "text": "do you have any pets and what kind",
+      "label": "do_you_have_pets"
+    },
+    {
+      "text": "what is the exchange rate between euros and pesos",
+      "label": "exchange_rate"
+    },
+    {
+      "text": "tell me the expiration date for my visa card",
+      "label": "expiration_date"
+    },
+    {
+      "text": "i seem to have lost my phone",
+      "label": "find_phone"
+    },
+    {
+      "text": "what's the status of my jetblue flight",
+      "label": "flight_status"
+    },
+    {
+      "text": "can you flip a coin i call heads",
+      "label": "flip_coin"
+    },
+    {
+      "text": "what is the expiration date for honey",
+      "label": "food_last"
+    },
+    {
+      "text": "could you please put a stop on my bank account",
+      "label": "freeze_account"
+    },
+    {
+      "text": "give me a fun fact about dolphin",
+      "label": "fun_fact"
+    },
+    {
+      "text": "how many more miles can i drive on my current tank",
+      "label": "gas"
+    },
+    {
+      "text": "can you tell me what gas this car takes",
+      "label": "gas_type"
+    },
+    {
+      "text": "bye bye then",
+      "label": "goodbye"
+    },
+    {
+      "text": "will you tell me how the ai is doing",
+      "label": "greeting"
+    },
+    {
+      "text": "is mr joes pizza available for a seating",
+      "label": "how_busy"
+    },
+    {
+      "text": "can i ask your age",
+      "label": "how_old_are_you"
+    },
+    {
+      "text": "i have a revolving store card and defaulted so will my fico score be affected",
+      "label": "improve_credit_score"
+    },
+    {
+      "text": "how much money do i make from work",
+      "label": "income"
+    },
+    {
+      "text": "is it ok to use bananas instead of oranges in the recipe",
+      "label": "ingredient_substitution"
+    },
+    {
+      "text": "i want to know the ingredients for making pizza",
+      "label": "ingredients_list"
+    },
+    {
+      "text": "which health plan do i have, again",
+      "label": "insurance"
+    },
+    {
+      "text": "how to i change the policy on my insurace",
+      "label": "insurance_change"
+    },
+    {
+      "text": "what interest rate am i getting from nfcu",
+      "label": "interest_rate"
+    },
+    {
+      "text": "are there transaction fees using my discover if i'm in cuba",
+      "label": "international_fees"
+    },
+    {
+      "text": "do i need a visa to travel outside of the us",
+      "label": "international_visa"
+    },
+    {
+      "text": "what do i do if i suspect my car battery is dead",
+      "label": "jump_start"
+    },
+    {
+      "text": "what was the date of my last car appointment",
+      "label": "last_maintenance"
+    },
+    {
+      "text": "i need help finding my luggage",
+      "label": "lost_luggage"
+    },
+    {
+      "text": "can you call alexa",
+      "label": "make_call"
+    },
+    {
+      "text": "either or",
+      "label": "maybe"
+    },
+    {
+      "text": "i need a good meal idea from italy",
+      "label": "meal_suggestion"
+    },
+    {
+      "text": "what is the answer to life",
+      "label": "meaning_of_life"
+    },
+    {
+      "text": "how many teaspoons is one tablespoon",
+      "label": "measurement_conversion"
+    },
+    {
+      "text": "exactly what time is my meeting with robin scheduled for on",
+      "label": "meeting_schedule"
+    },
+    {
+      "text": "look up the lowest amount i can pay on my electricity bill",
+      "label": "min_payment"
+    },
+    {
+      "text": "what is the miles per gallon",
+      "label": "mpg"
+    },
+    {
+      "text": "how do i apply do get myself a visa",
+      "label": "new_card"
+    },
+    {
+      "text": "find the next holiday",
+      "label": "next_holiday"
+    },
+    {
+      "text": "i dont want to listen to this song",
+      "label": "next_song"
+    },
+    {
+      "text": "you got that wrong",
+      "label": "no"
+    },
+    {
+      "text": "find the nutrition info for cucumbers for me",
+      "label": "nutrition_info"
+    },
+    {
+      "text": "how to do an oil change",
+      "label": "oil_change_how"
+    },
+    {
+      "text": "when is my car due for its next oil change",
+      "label": "oil_change_when"
+    },
+    {
+      "text": "is the earth flat",
+      "label": "oos"
+    },
+    {
+      "text": "alexa, buy a new television",
+      "label": "order"
+    },
+    {
+      "text": "may i order more checks for my well's fargo account",
+      "label": "order_checks"
+    },
+    {
+      "text": "can you tell me where my item is",
+      "label": "order_status"
+    },
+    {
+      "text": "today is the day i should pay my electric bill",
+      "label": "pay_bill"
+    },
+    {
+      "text": "what was the date when i last go paid",
+      "label": "payday"
+    },
+    {
+      "text": "what's the pin number for my checking account",
+      "label": "pin_change"
+    },
+    {
+      "text": "play the song called dancing on the ceiling",
+      "label": "play_music"
+    },
+    {
+      "text": "is a socket converter necessary if i'm travelling to london",
+      "label": "plug_type"
+    },
+    {
+      "text": "i would like to know my vacation days balance",
+      "label": "pto_balance"
+    },
+    {
+      "text": "can i put in a pto request for december 3rd to december 10th",
+      "label": "pto_request"
+    },
+    {
+      "text": "what is the day off request status",
+      "label": "pto_request_status"
+    },
+    {
+      "text": "how much of my pto is gone",
+      "label": "pto_used"
+    },
+    {
+      "text": "how do you cooked eggs",
+      "label": "recipe"
+    },
+    {
+      "text": "how many points do i have to cash",
+      "label": "redeem_rewards"
+    },
+    {
+      "text": "what were the things that i wanted to remember",
+      "label": "reminder"
+    },
+    {
+      "text": "don't forget to tell me to call my mother",
+      "label": "reminder_update"
+    },
+    {
+      "text": "what did you just say",
+      "label": "repeat"
+    },
+    {
+      "text": "is my replacement card due to arrive in the mail today",
+      "label": "replacement_card_duration"
+    },
+    {
+      "text": "there's a messed up transaction on my account from mcdonald's",
+      "label": "report_fraud"
+    },
+    {
+      "text": "how do i report my very lost card",
+      "label": "report_lost_card"
+    },
+    {
+      "text": "revert back to factory settings",
+      "label": "reset_settings"
+    },
+    {
+      "text": "the table should be reserved at 8pm at tropicana using martins name and it should be for 5 people",
+      "label": "restaurant_reservation"
+    },
+    {
+      "text": "how many stars does brasserie les halles have",
+      "label": "restaurant_reviews"
+    },
+    {
+      "text": "in cleveland, are there any good places that serve clams",
+      "label": "restaurant_suggestion"
+    },
+    {
+      "text": "i would like to check my rewards for my credit card",
+      "label": "rewards_balance"
+    },
+    {
+      "text": "roll a six sided die for me and tell me the result",
+      "label": "roll_dice"
+    },
+    {
+      "text": "how do i roll over my 401k",
+      "label": "rollover_401k"
+    },
+    {
+      "text": "what's my routing number",
+      "label": "routing"
+    },
+    {
+      "text": "where can i go to have my tires checked out",
+      "label": "schedule_maintenance"
+    },
+    {
+      "text": "reserve a meeting room for 5pm on friday",
+      "label": "schedule_meeting"
+    },
+    {
+      "text": "tell david where i am",
+      "label": "share_location"
+    },
+    {
+      "text": "are carrots added to the grocery list",
+      "label": "shopping_list"
+    },
+    {
+      "text": "i'd like to get soda while i'm out; add it to my shopping list",
+      "label": "shopping_list_update"
+    },
+    {
+      "text": "what is it like the temperature at ac",
+      "label": "smart_home"
+    },
+    {
+      "text": "can you tell me the correct spelling of liaison",
+      "label": "spelling"
+    },
+    {
+      "text": "looking at the past month, what did i spend total",
+      "label": "spending_history"
+    },
+    {
+      "text": "can you link up with my phone",
+      "label": "sync_device"
+    },
+    {
+      "text": "how much do i pay the irs",
+      "label": "taxes"
+    },
+    {
+      "text": "let's hear a joke from you please",
+      "label": "tell_joke"
+    },
+    {
+      "text": "text courtney and inform her about the detour",
+      "label": "text"
+    },
+    {
+      "text": "thanks for that answer",
+      "label": "thank_you"
+    },
+    {
+      "text": "what is the time in the usa",
+      "label": "time"
+    },
+    {
+      "text": "set a 2 minute timer",
+      "label": "timer"
+    },
+    {
+      "text": "what's the timezone for britain",
+      "label": "timezone"
+    },
+    {
+      "text": "how do i know if it is time to replace my tires",
+      "label": "tire_change"
+    },
+    {
+      "text": "give me the pressure for the tires on my car",
+      "label": "tire_pressure"
+    },
+    {
+      "text": "what items are on my list of to-dos",
+      "label": "todo_list"
+    },
+    {
+      "text": "you can take laundry off my todo list",
+      "label": "todo_list_update"
+    },
+    {
+      "text": "i need to know traffic patterns heading to the george washington bridge from manhattan",
+      "label": "traffic"
+    },
+    {
+      "text": "state recent transaction",
+      "label": "transactions"
+    },
+    {
+      "text": "i need $360 transfered from savings to checking account",
+      "label": "transfer"
+    },
+    {
+      "text": "how do i say bathroom in italian",
+      "label": "translate"
+    },
+    {
+      "text": "what are the travel alerts for the us",
+      "label": "travel_alert"
+    },
+    {
+      "text": "let my bank know i'll be in ireland from may 01, 2019 to august 02, 2019",
+      "label": "travel_notification"
+    },
+    {
+      "text": "tell me some things to do in phoenix",
+      "label": "travel_suggestion"
+    },
+    {
+      "text": "is there an uber that drives to the bank on 5th that can hold 3 people",
+      "label": "uber"
+    },
+    {
+      "text": "this song needs to be added to my country music playlist",
+      "label": "update_playlist"
+    },
+    {
+      "text": "how do you address my name",
+      "label": "user_name"
+    },
+    {
+      "text": "do i need to get any shots before i travel to zimbabwe",
+      "label": "vaccines"
+    },
+    {
+      "text": "what site can i get my w2",
+      "label": "w2"
+    },
+    {
+      "text": "how is that weather",
+      "label": "weather"
+    },
+    {
+      "text": "what do you do after work",
+      "label": "what_are_your_hobbies"
+    },
+    {
+      "text": "what kid of subjects do you excel in",
+      "label": "what_can_i_ask_you"
+    },
+    {
+      "text": "what can i call you",
+      "label": "what_is_your_name"
+    },
+    {
+      "text": "find out what song is currently on the speakers",
+      "label": "what_song"
+    },
+    {
+      "text": "where did you live before you moved here",
+      "label": "where_are_you_from"
+    },
+    {
+      "text": "whisper mode, please",
+      "label": "whisper_mode"
+    },
+    {
+      "text": "who's your boss",
+      "label": "who_do_you_work_for"
+    },
+    {
+      "text": "what was the company that designed you",
+      "label": "who_made_you"
+    },
+    {
+      "text": "okay",
+      "label": "yes"
+    },
+    {
+      "text": "can i reserve tables at the new york restaurant",
+      "label": "accept_reservations"
+    },
+    {
+      "text": "did someone who is unauthorized try to get into my bank account",
+      "label": "account_blocked"
+    },
+    {
+      "text": "i'd love to set an alarm",
+      "label": "alarm"
+    },
+    {
+      "text": "has my application for discover card gone through yet",
+      "label": "application_status"
+    },
+    {
+      "text": "what is my apr rate",
+      "label": "apr"
+    },
+    {
+      "text": "are you real or a computer",
+      "label": "are_you_a_bot"
+    },
+    {
+      "text": "how much do i have in my bank accounts",
+      "label": "balance"
+    },
+    {
+      "text": "what does my cable bill look like",
+      "label": "bill_balance"
+    },
+    {
+      "text": "when is next month's cable bill due",
+      "label": "bill_due"
+    },
+    {
+      "text": "\"i'm going on a flight from lax and going to phl, which is only $120 on june 15th",
+      "label": "book_flight"
+    },
+    {
+      "text": "i need your help to find a good reviewed hotel in washington",
+      "label": "book_hotel"
+    },
+    {
+      "text": "what is 400 times 2",
+      "label": "calculator"
+    },
+    {
+      "text": "you have yo go to school on calendar",
+      "label": "calendar"
+    },
+    {
+      "text": "delete all calendar entries on march 3",
+      "label": "calendar_update"
+    },
+    {
+      "text": "how much is alorie intake",
+      "label": "calories"
+    },
+    {
+      "text": "can you cancel that, please",
+      "label": "cancel"
+    },
+    {
+      "text": "i want you to cancel my reservation for 5 at red robin",
+      "label": "cancel_reservation"
+    },
+    {
+      "text": "where can i rent a car in singapore",
+      "label": "car_rental"
+    },
+    {
+      "text": "why did my card get declined at public when i was trying to buy food",
+      "label": "card_declined"
+    },
+    {
+      "text": "what are the rules for traveling with toothpaste",
+      "label": "carry_on"
+    },
+    {
+      "text": "start using a different accent",
+      "label": "change_accent"
+    },
+    {
+      "text": "i'd like to start calling you jake",
+      "label": "change_ai_name"
+    },
+    {
+      "text": "can you make the default language swedish",
+      "label": "change_language"
+    },
+    {
+      "text": "speak more quickly",
+      "label": "change_speed"
+    },
+    {
+      "text": "please go ahead and change my name",
+      "label": "change_user_name"
+    },
+    {
+      "text": "louder please",
+      "label": "change_volume"
+    },
+    {
+      "text": "will you call and check on my reservation for john at bardenay",
+      "label": "confirm_reservation"
+    },
+    {
+      "text": "what's the preparation time for this dish",
+      "label": "cook_time"
+    },
+    {
+      "text": "how much can i use on my visa",
+      "label": "credit_limit"
+    },
+    {
+      "text": "how do i ask for a limit increase on my discover card",
+      "label": "credit_limit_change"
+    },
+    {
+      "text": "give me my credit score please",
+      "label": "credit_score"
+    },
+    {
+      "text": "show my position on the map",
+      "label": "current_location"
+    },
+    {
+      "text": "my visa has been damaged",
+      "label": "damaged_card"
+    },
+    {
+      "text": "let me know the date tomorrow",
+      "label": "date"
+    },
+    {
+      "text": "what does ferrari mean",
+      "label": "definition"
+    },
+    {
+      "text": "can you tell me how to set up direct deposit",
+      "label": "direct_deposit"
+    },
+    {
+      "text": "where is the nearest wal mart",
+      "label": "directions"
+    },
+    {
+      "text": "how much farther is orlando from my location",
+      "label": "distance"
+    },
+    {
+      "text": "do you have a pet",
+      "label": "do_you_have_pets"
+    },
+    {
+      "text": "how many mexican pesos is a us dollar worth",
+      "label": "exchange_rate"
+    },
+    {
+      "text": "when is my card expired",
+      "label": "expiration_date"
+    },
+    {
+      "text": "can you help me locate my phone, please",
+      "label": "find_phone"
+    },
+    {
+      "text": "is flight dl123 delayed",
+      "label": "flight_status"
+    },
+    {
+      "text": "flip a coin i'm calling heads",
+      "label": "flip_coin"
+    },
+    {
+      "text": "tell me how long milk stays good in the fridge",
+      "label": "food_last"
+    },
+    {
+      "text": "i need to put a stop on my bank account",
+      "label": "freeze_account"
+    },
+    {
+      "text": "i want today's fun fact please",
+      "label": "fun_fact"
+    },
+    {
+      "text": "do i have enough gas in my tank to make it to washington dc",
+      "label": "gas"
+    },
+    {
+      "text": "what kind of gas goes in",
+      "label": "gas_type"
+    },
+    {
+      "text": "good speaking to you",
+      "label": "goodbye"
+    },
+    {
+      "text": "i want to know how you are doing",
+      "label": "greeting"
+    },
+    {
+      "text": "would tio's be crowded at 7",
+      "label": "how_busy"
+    },
+    {
+      "text": "how old will you be",
+      "label": "how_old_are_you"
+    },
+    {
+      "text": "\"where is improve the credit score",
+      "label": "improve_credit_score"
+    },
+    {
+      "text": "what's my salary for this year",
+      "label": "income"
+    },
+    {
+      "text": "if i use applesauce instead of oil, will that mess it up",
+      "label": "ingredient_substitution"
+    },
+    {
+      "text": "what ingredients are needed to make lasgana",
+      "label": "ingredients_list"
+    },
+    {
+      "text": "which health plan am i currently enrolled in",
+      "label": "insurance"
+    },
+    {
+      "text": "do you know how i get new insurance",
+      "label": "insurance_change"
+    },
+    {
+      "text": "what interest rate is bofi giving me on my cd",
+      "label": "interest_rate"
+    },
+    {
+      "text": "will i get charged for using my credit card in portland",
+      "label": "international_fees"
+    },
+    {
+      "text": "if i go to indonesia would i need a visa",
+      "label": "international_visa"
+    },
+    {
+      "text": "i wanna know how to jump start my car",
+      "label": "jump_start"
+    },
+    {
+      "text": "i cannot remember when i last took my car to the shop",
+      "label": "last_maintenance"
+    },
+    {
+      "text": "i am a bit panicked because my luggage seems to have gone missing",
+      "label": "lost_luggage"
+    },
+    {
+      "text": "can i make a phone call",
+      "label": "make_call"
+    },
+    {
+      "text": "that might be the case",
+      "label": "maybe"
+    },
+    {
+      "text": "i want a meal from vietnam to be suggested to me",
+      "label": "meal_suggestion"
+    },
+    {
+      "text": "what's life mean to you",
+      "label": "meaning_of_life"
+    },
+    {
+      "text": "can you assist me to convert kilos to pounds",
+      "label": "measurement_conversion"
+    },
+    {
+      "text": "check the start time of the meeting scheduled for today",
+      "label": "meeting_schedule"
+    },
+    {
+      "text": "what is the minimum i can pay on my insurance bill",
+      "label": "min_payment"
+    },
+    {
+      "text": "what kind of mileage does this car get",
+      "label": "mpg"
+    },
+    {
+      "text": "what's it take to get a mastercard",
+      "label": "new_card"
+    },
+    {
+      "text": "i must know the next holiday",
+      "label": "next_holiday"
+    },
+    {
+      "text": "skip ahead one song",
+      "label": "next_song"
+    },
+    {
+      "text": "i'd say no",
+      "label": "no"
+    },
+    {
+      "text": "what are the nutrition facts for peanut butter",
+      "label": "nutrition_info"
+    },
+    {
+      "text": "walk me through the steps involved in changing my oil",
+      "label": "oil_change_how"
+    },
+    {
+      "text": "when does this car need oil changes",
+      "label": "oil_change_when"
+    },
+    {
+      "text": "should i run every day",
+      "label": "oos"
+    },
+    {
+      "text": "purchase grass seed from the store",
+      "label": "order"
+    },
+    {
+      "text": "please mail me more checkbooks",
+      "label": "order_checks"
+    },
+    {
+      "text": "i need to track my order",
+      "label": "order_status"
+    },
+    {
+      "text": "can you help me pay my bill",
+      "label": "pay_bill"
+    },
+    {
+      "text": "what day's my pay coming next",
+      "label": "payday"
+    },
+    {
+      "text": "i would like to change the name on my credit card account",
+      "label": "pin_change"
+    },
+    {
+      "text": "turn on top 20 country hits",
+      "label": "play_music"
+    },
+    {
+      "text": "what do i need for a plug in wales",
+      "label": "plug_type"
+    },
+    {
+      "text": "what number of days do i have for vacation",
+      "label": "pto_balance"
+    },
+    {
+      "text": "how do i request a vacation",
+      "label": "pto_request"
+    },
+    {
+      "text": "please let me know the status of my vacation request",
+      "label": "pto_request_status"
+    },
+    {
+      "text": "how many hours of pto have i used",
+      "label": "pto_used"
+    },
+    {
+      "text": "can you find me a brisket recipe",
+      "label": "recipe"
+    },
+    {
+      "text": "can i use my points to pay my credit card",
+      "label": "redeem_rewards"
+    },
+    {
+      "text": "my list of reminders contains what",
+      "label": "reminder"
+    },
+    {
+      "text": "make a reminder to pay the mortgage",
+      "label": "reminder_update"
+    },
+    {
+      "text": "could you repeat that",
+      "label": "repeat"
+    },
+    {
+      "text": "how long does it take to get a new credit card",
+      "label": "replacement_card_duration"
+    },
+    {
+      "text": "this charge is bs",
+      "label": "report_fraud"
+    },
+    {
+      "text": "i need to to know how to report a lost card",
+      "label": "report_lost_card"
+    },
+    {
+      "text": "change all setting to original ones",
+      "label": "reset_settings"
+    },
+    {
+      "text": "i want to eat at seven in the restaurant for two people",
+      "label": "restaurant_reservation"
+    },
+    {
+      "text": "what are the reviews like for l'auberge aubergine",
+      "label": "restaurant_reviews"
+    },
+    {
+      "text": "where should i eat",
+      "label": "restaurant_suggestion"
+    },
+    {
+      "text": "i would like to know how many points have i earned with my credit card",
+      "label": "rewards_balance"
+    },
+    {
+      "text": "i need a dice roll for a six sided die",
+      "label": "roll_dice"
+    },
+    {
+      "text": "i want to rollover my 401k , can i",
+      "label": "rollover_401k"
+    },
+    {
+      "text": "is my routing number on my account page",
+      "label": "routing"
+    },
+    {
+      "text": "i need to bring my car in because the check engine light is staying lit",
+      "label": "schedule_maintenance"
+    },
+    {
+      "text": "would you please schedule a meeting room for 4:00 on thursday",
+      "label": "schedule_meeting"
+    },
+    {
+      "text": "could you inform ann and scott of my location",
+      "label": "share_location"
+    },
+    {
+      "text": "iterate over the items on my grocery list",
+      "label": "shopping_list"
+    },
+    {
+      "text": "can you add eggs to my shopping list",
+      "label": "shopping_list_update"
+    },
+    {
+      "text": "turn on the tv on channel 6",
+      "label": "smart_home"
+    },
+    {
+      "text": "how do you spell \"exactly",
+      "label": "spelling"
+    },
+    {
+      "text": "what did i spend on beer last month",
+      "label": "spending_history"
+    },
+    {
+      "text": "can you connect to my phone",
+      "label": "sync_device"
+    },
+    {
+      "text": "do you know the total for taxes for my income",
+      "label": "taxes"
+    },
+    {
+      "text": "can you share a humorous joke with me",
+      "label": "tell_joke"
+    },
+    {
+      "text": "send a text that says hi to abby",
+      "label": "text"
+    },
+    {
+      "text": "i appeciate it",
+      "label": "thank_you"
+    },
+    {
+      "text": "tell time for another city: dallas",
+      "label": "time"
+    },
+    {
+      "text": "set a timer to go off in 1 hour",
+      "label": "timer"
+    },
+    {
+      "text": "what is texas's timezone",
+      "label": "timezone"
+    },
+    {
+      "text": "what is the time for a tire change",
+      "label": "tire_change"
+    },
+    {
+      "text": "are my tires filled properly",
+      "label": "tire_pressure"
+    },
+    {
+      "text": "what's on my todo list",
+      "label": "todo_list"
+    },
+    {
+      "text": "insert mowing on the chore list",
+      "label": "todo_list_update"
+    },
+    {
+      "text": "is there traffic right now on my route to work",
+      "label": "traffic"
+    },
+    {
+      "text": "what have i spent things on",
+      "label": "transactions"
+    },
+    {
+      "text": "would you move 100 dollars from the checking and put it into savings",
+      "label": "transfer"
+    },
+    {
+      "text": "how do you say fast in spanish",
+      "label": "translate"
+    },
+    {
+      "text": "would i be safe if i traveled to japan",
+      "label": "travel_alert"
+    },
+    {
+      "text": "please tell my bank i'll be in anchorage this week",
+      "label": "travel_notification"
+    },
+    {
+      "text": "tell me some fun tourist attractions in london",
+      "label": "travel_suggestion"
+    },
+    {
+      "text": "is it possible to take an uber to burger king",
+      "label": "uber"
+    },
+    {
+      "text": "please add the song i'm listening to right now to my relaxation playlist",
+      "label": "update_playlist"
+    },
+    {
+      "text": "what do you know me by",
+      "label": "user_name"
+    },
+    {
+      "text": "are there any required shots in indonesia",
+      "label": "vaccines"
+    },
+    {
+      "text": "what steps do i need to take to obtain my w2 for taxes",
+      "label": "w2"
+    },
+    {
+      "text": "what is the current weather like",
+      "label": "weather"
+    },
+    {
+      "text": "what do you enjoy doing in your off time",
+      "label": "what_are_your_hobbies"
+    },
+    {
+      "text": "what things do you know how to do",
+      "label": "what_can_i_ask_you"
+    },
+    {
+      "text": "what's your name anyway",
+      "label": "what_is_your_name"
+    },
+    {
+      "text": "can you identify this song playing through the speaker right now",
+      "label": "what_song"
+    },
+    {
+      "text": "are you from around here",
+      "label": "where_are_you_from"
+    },
+    {
+      "text": "get out of whisper mode",
+      "label": "whisper_mode"
+    },
+    {
+      "text": "who can i talk to above you",
+      "label": "who_do_you_work_for"
+    },
+    {
+      "text": "can you tell me who made you",
+      "label": "who_made_you"
+    },
+    {
+      "text": "affirmative",
+      "label": "yes"
+    },
+    {
+      "text": "does applebees do reservations",
+      "label": "accept_reservations"
+    },
+    {
+      "text": "there seems to be an issue with my account",
+      "label": "account_blocked"
+    },
+    {
+      "text": "set alarm for noon",
+      "label": "alarm"
+    },
+    {
+      "text": "has my mastercard application gone through the process",
+      "label": "application_status"
+    },
+    {
+      "text": "does my apr rate suck",
+      "label": "apr"
+    },
+    {
+      "text": "would you tell me if you are a human or are a computer",
+      "label": "are_you_a_bot"
+    },
+    {
+      "text": "how much does my bank account have",
+      "label": "balance"
+    },
+    {
+      "text": "whens my insurance due and how much does it cost",
+      "label": "bill_balance"
+    },
+    {
+      "text": "i need to know the next billing date of my american express card",
+      "label": "bill_due"
+    },
+    {
+      "text": "are there any roundtrip flights from shanghai to seatac that depart on wednesday and return on the thirty first",
+      "label": "book_flight"
+    },
+    {
+      "text": "please book me a place to stay in phoenix from the 5th to the 9th of march",
+      "label": "book_hotel"
+    },
+    {
+      "text": "what is 1243 times 45",
+      "label": "calculator"
+    },
+    {
+      "text": "what do i have going on on my calendar for march 18th",
+      "label": "calendar"
+    },
+    {
+      "text": "erase meeting with jeff from my calendar",
+      "label": "calendar_update"
+    },
+    {
+      "text": "what is the number of calories in a steak",
+      "label": "calories"
+    },
+    {
+      "text": "can you end the current process",
+      "label": "cancel"
+    },
+    {
+      "text": "i need you to cancel my reservation for 5 at red robin",
+      "label": "cancel_reservation"
+    },
+    {
+      "text": "in tampa, i'd like to rent a sedan from 4/1 until 4/5",
+      "label": "car_rental"
+    },
+    {
+      "text": "i was trying to get food at publix, why was my card declined",
+      "label": "card_declined"
+    },
+    {
+      "text": "how many carry ons can i take on a flight with southwestern to tampa",
+      "label": "carry_on"
+    },
+    {
+      "text": "i want to hear the female voice from now on",
+      "label": "change_accent"
+    },
+    {
+      "text": "can i rename you bob",
+      "label": "change_ai_name"
+    },
+    {
+      "text": "i can't understand the language you are responding in; i need you to switch it",
+      "label": "change_language"
+    },
+    {
+      "text": "change speaking speed to 50 percent faster",
+      "label": "change_speed"
+    },
+    {
+      "text": "call me shane",
+      "label": "change_user_name"
+    },
+    {
+      "text": "please lower your volume",
+      "label": "change_volume"
+    },
+    {
+      "text": "verify my reservation for smith and wollensky at 6:45",
+      "label": "confirm_reservation"
+    },
+    {
+      "text": "what are the minutes needed to cook the meal",
+      "label": "cook_time"
+    },
+    {
+      "text": "how much do i have available on my visa card",
+      "label": "credit_limit"
+    },
+    {
+      "text": "how do i adjust my credit limit",
+      "label": "credit_limit_change"
+    },
+    {
+      "text": "please give me my current credit score",
+      "label": "credit_score"
+    },
+    {
+      "text": "show me my location",
+      "label": "current_location"
+    },
+    {
+      "text": "i accidentally deactivated the magnetic stripe on my visa debit card and i need to report it",
+      "label": "damaged_card"
+    },
+    {
+      "text": "what date will it be tomorrow",
+      "label": "date"
+    },
+    {
+      "text": "what does confrontation mean",
+      "label": "definition"
+    },
+    {
+      "text": "i'd like my checks to be deposited into my account directly, how do i do that",
+      "label": "direct_deposit"
+    },
+    {
+      "text": "let me know the nearest gas station to glendale",
+      "label": "directions"
+    },
+    {
+      "text": "how long does it take to get downtown by bus",
+      "label": "distance"
+    },
+    {
+      "text": "what is the total number of pets that you have",
+      "label": "do_you_have_pets"
+    },
+    {
+      "text": "how much is $30 usd in canadian dollar",
+      "label": "exchange_rate"
+    },
+    {
+      "text": "what is the expiration date of my credit card",
+      "label": "expiration_date"
+    },
+    {
+      "text": "what's my phone's location",
+      "label": "find_phone"
+    },
+    {
+      "text": "how far out is flight dl123",
+      "label": "flight_status"
+    },
+    {
+      "text": "flip coin, heads!",
+      "label": "flip_coin"
+    },
+    {
+      "text": "how long will tofu last in the freezer before it expires",
+      "label": "food_last"
+    },
+    {
+      "text": "please put a freeze on my banking account",
+      "label": "freeze_account"
+    },
+    {
+      "text": "tell me fun science facts",
+      "label": "fun_fact"
+    },
+    {
+      "text": "do i have enough gas to get home",
+      "label": "gas"
+    },
+    {
+      "text": "which type of gas does my car use",
+      "label": "gas_type"
+    },
+    {
+      "text": "it was a pleasure talking to you",
+      "label": "goodbye"
+    },
+    {
+      "text": "hey there",
+      "label": "greeting"
+    },
+    {
+      "text": "can i get a table for four at 8:00",
+      "label": "how_busy"
+    },
+    {
+      "text": "how old",
+      "label": "how_old_are_you"
+    },
+    {
+      "text": "what steps can i take to build my credit score",
+      "label": "improve_credit_score"
+    },
+    {
+      "text": "what is my payment going to be",
+      "label": "income"
+    },
+    {
+      "text": "can i use apples instead of oranges in this recipe",
+      "label": "ingredient_substitution"
+    },
+    {
+      "text": "what do i need to make brownies",
+      "label": "ingredients_list"
+    },
+    {
+      "text": "do you know which insurance plan i have",
+      "label": "insurance"
+    },
+    {
+      "text": "can i update my insurance policy",
+      "label": "insurance_change"
+    },
+    {
+      "text": "what does chase pay in interest per year",
+      "label": "interest_rate"
+    },
+    {
+      "text": "will using a discover card in rome cause transaction fees",
+      "label": "international_fees"
+    },
+    {
+      "text": "can i get to cuba with this visa",
+      "label": "international_visa"
+    },
+    {
+      "text": "i have to jump start my car",
+      "label": "jump_start"
+    },
+    {
+      "text": "give me the date of my last oil change",
+      "label": "last_maintenance"
+    },
+    {
+      "text": "what step should i take next if i lost my luggage",
+      "label": "lost_luggage"
+    },
+    {
+      "text": "i need to call sal",
+      "label": "make_call"
+    },
+    {
+      "text": "i do not know",
+      "label": "maybe"
+    },
+    {
+      "text": "what would you suggest for japanese",
+      "label": "meal_suggestion"
+    },
+    {
+      "text": "what do you know about the meaning of life",
+      "label": "meaning_of_life"
+    },
+    {
+      "text": "i wanna know how many pounds are in 10 kilos",
+      "label": "measurement_conversion"
+    },
+    {
+      "text": "when is my meeting with infrastructure",
+      "label": "meeting_schedule"
+    },
+    {
+      "text": "what is the minimum payable amount for my rent bill this month",
+      "label": "min_payment"
+    },
+    {
+      "text": "how is the car's fuel economy",
+      "label": "mpg"
+    },
+    {
+      "text": "i need to get a new credit card application",
+      "label": "new_card"
+    },
+    {
+      "text": "when is the soonest holiday",
+      "label": "next_holiday"
+    },
+    {
+      "text": "next track",
+      "label": "next_song"
+    },
+    {
+      "text": "there is no way in heck that is true",
+      "label": "no"
+    },
+    {
+      "text": "find the nutrition info for bell peppers for me",
+      "label": "nutrition_info"
+    },
+    {
+      "text": "please let me know how to change the oil",
+      "label": "oil_change_how"
+    },
+    {
+      "text": "is my oil change coming up soon",
+      "label": "oil_change_when"
+    },
+    {
+      "text": "what is the best way for dealing with the airport",
+      "label": "oos"
+    },
+    {
+      "text": "can you order me some nacho chips",
+      "label": "order"
+    },
+    {
+      "text": "where do i go to order more checks for my well's fargo account",
+      "label": "order_checks"
+    },
+    {
+      "text": "tell me all updates about my order's status",
+      "label": "order_status"
+    },
+    {
+      "text": "please pay my sprint bill using my bank of america checking account",
+      "label": "pay_bill"
+    },
+    {
+      "text": "when will my next paycheck be coming",
+      "label": "payday"
+    },
+    {
+      "text": "i would like to change the name on my first bankcard account",
+      "label": "pin_change"
+    },
+    {
+      "text": "pull up the songs under slow",
+      "label": "play_music"
+    },
+    {
+      "text": "what kind of electrical outlet does that country use",
+      "label": "plug_type"
+    },
+    {
+      "text": "how many days of vacation are left now",
+      "label": "pto_balance"
+    },
+    {
+      "text": "i'd like to request a vacation",
+      "label": "pto_request"
+    },
+    {
+      "text": "what is the day off request status if you would tell me",
+      "label": "pto_request_status"
+    },
+    {
+      "text": "i need to know how many days off i have used so far",
+      "label": "pto_used"
+    },
+    {
+      "text": "how do you prepare taco",
+      "label": "recipe"
+    }
+  ],
+  "difficulty": {
+    "easy": [
+      "has my application for my visa card gone through",
+      "has my application for american express gone through yet",
+      "in 5 days from today, what will the date be",
+      "has my application for discover card gone through yet",
+      "has my mastercard application gone through the process"
+    ],
+    "medium": [
+      "why is my checking account not working",
+      "set an alarm for 9 tomorrow",
+      "inform me on what my credit card's apr is",
+      "your a bot aren't you",
+      "how much cash do i have in my various bank accounts",
+      "how much do you think my rent and electric bills are",
+      "how long until my water bill is due",
+      "i need to book a flight on jet blue to boston from new york",
+      "i would like to book a place to stay in phoenix from the 5th to the 9th of march",
+      "tell me what 1875 plus 3459 equals",
+      "check my calendar for me, please",
+      "please take off my calendar on saturday the 6th birthday party for john",
+      "what number of calories are in a pizza",
+      "i need my dinner reservation canceled",
+      "i need to rent a car for may 3rd to may 5th in indianapolis and i'd like a mercedes",
+      "i was trying to buy food at publix but my card got declined",
+      "can i bring suntan lotion in my carry on",
+      "can you change to the male voice",
+      "i want to start calling you owen",
+      "i want to start talking to you in swedish",
+      "make slower your speech",
+      "please switch my name",
+      "please make sure the volume stays at 4",
+      "please confirm my reservation at brio for theodore",
+      "tell me how long it will take to prepare a lasagna",
+      "my visa has what limit",
+      "could i perhaps increase by credit limit by 500 dollars",
+      "can you check my credit score for me",
+      "what could help me locate myself",
+      "please tell me what today is",
+      "what's the definition of idiosyncratic",
+      "how do i set up a direct deposit",
+      "where is the closest hospital to madison square garden",
+      "are you a pet owner and what kind",
+      "how many dollars can i get for 20 yen",
+      "i think i lost my phone",
+      "heads, coin flip",
+      "i want to freeze my bank account",
+      "give me something interesting about stars",
+      "can you tell me how much gas is in my tank",
+      "what type of gas do i use in this car",
+      "is everything ok today",
+      "would you tell me how old you are",
+      "my credit score stinks but i don't know how to improve it",
+      "what is my current salary",
+      "can i use oil instead of vinegar",
+      "tell me the ingredients for making tom yum",
+      "what health coverage do i have",
+      "can you help me change my insurance policy",
+      "what's the interest rate on my savings account",
+      "if i'm in portland can i still use my card without getting charged extra",
+      "what steps do i need to follow to jump start my car",
+      "tell me when i got my car checked last",
+      "where would i find my luggage",
+      "dial her up",
+      "what is the reason humans even exist",
+      "how many liters are in 1 gallon",
+      "my meeting with alice is scheduled for when",
+      "is there a minimum payment i can make",
+      "tell me about this car's highway mpg",
+      "find out if there's a new credit card that suits me",
+      "skip to the next track",
+      "no, that is a falsehood",
+      "what's the nutrition info for a cucumber",
+      "how could i replace my oil and what form of oil ought to i take advantage of",
+      "i'd like to buy a lamp online",
+      "how do i order more checkbooks for my well's fargo account",
+      "what is the status of the order i placed with you yesterday",
+      "i have a car payment that needs to be paid",
+      "when do i next get paid",
+      "access my checking account and update my pin to 1234",
+      "turn on my tunes",
+      "what do my pto days amount to",
+      "can i put in a pto request for monday to wednesday",
+      "how do i go about cooking a 10lb turkey",
+      "i need to redeem my visa points",
+      "what did i want to remember",
+      "what is the process for reporting my card as lost",
+      "your factory settings need to be reset",
+      "could you reserve table for 3 at carlos jr under the name adam at 4",
+      "i need a list of good places to eat near me",
+      "i would like to know my debit card's rewards balance",
+      "can you roll an eight sided die and tell me what it comes up as",
+      "can 401ks be moved",
+      "what is the bank's routing number",
+      "should i schedule a car maintenance",
+      "will you make sure ann and scott know my location",
+      "what's on my to-buy list",
+      "turn on the tv",
+      "what is the proper spelling of corporate",
+      "what have i spent on food this month",
+      "do you know my state tax total",
+      "i want to hear something funny about politicsi",
+      "i want you to text mark",
+      "thank you for the heip",
+      "what time is it right now in adelaide, australia",
+      "i need to use a timer",
+      "what is the timezone for paris",
+      "on feb 3rd i changed my tires are they still good",
+      "i gotta know my car;s tire pressure",
+      "is my todo list possible today",
+      "what kind of traffic is there at 9:00 on the route to detroit",
+      "transfer $100 from my checking to saving account",
+      "find travel alerts for haiti",
+      "help me pick a new location to travel to",
+      "can i take an uber to the statue of liberty",
+      "add this to my rock playlist",
+      "what do you have for my name",
+      "would vaccinations be needed if i go here",
+      "i need a w2, so where is it",
+      "what is the weather forecast looking like for seattle",
+      "what kind of hobbies are you interested in",
+      "what would you be able to do with me",
+      "what should you be called",
+      "tell me the song that is currently playing",
+      "where is your home town",
+      "help to turn on whisper mode",
+      "what is the name of the place you work at",
+      "what company made this ai",
+      "yes, this is true",
+      "is there a problem with my account, it appears to be blocked",
+      "can you set the alarm for noon",
+      "what's my apr rate",
+      "are you really real",
+      "whats the combined total of the money inside my bank accounts",
+      "when is my cell phone due",
+      "can you book me a flight to memphis from st louis on delta airlines",
+      "get me a hotel in phoenix near chase field from january 4th to the 8th",
+      "add 45 to 87 plus 54 plus 43 plus 22",
+      "what's on my calendar for march 20th",
+      "clear my calendar for april 20th",
+      "number of calories in coke",
+      "cancel my reservation for dinner this saturday, please",
+      "i need to rent a car for may 11thto may 13th in chicago and i'd like a coupe",
+      "i could not buy food using my card when i was in vietnam",
+      "i need to know the the carry-on restrictions for american airlines",
+      "female voice please",
+      "i need you to switch the language you are responding as i don't understand",
+      "can you adjust the speed of your voice",
+      "call me bob from now on",
+      "can you speak louder",
+      "let's try and confirm my reservation for bubble bar under \"franklin",
+      "how long should i bake a cake",
+      "what's the spending limit on my lloyds card",
+      "please tell me how to increase credit limit for the chase card",
+      "tell me what my credit score is",
+      "give me my location",
+      "what is the date in 5 days",
+      "what does circuitous mean",
+      "bank options direct deposit",
+      "tell me how much longer i will have to drive to reach the destination",
+      "which type of pets do you have",
+      "what is the exchange rate between us dollars and japanese yen",
+      "what month does my credit card expire",
+      "is my phone somewhere around here",
+      "what can you tell me about flight dl123",
+      "please flip a coin for me",
+      "are you able to put a stop on my bank account",
+      "tell me some trivia about dolphin",
+      "will i run out of gas before i reach atlantic city",
+      "i need gas what type do i need for this car",
+      "thanks for your help, goodbye!",
+      "hey, what's up",
+      "how busy is the cafe at 7:00",
+      "can you tell me your age",
+      "how much do i earn",
+      "can i substitute butter for oil",
+      "what are my benefits on the insurance",
+      "what interest rate am i getting from bank of america",
+      "are there transaction fees in cuba for using my discover card",
+      "will i be able to visit peru without a travel visa",
+      "will you guide me through the process to jump start my car, please",
+      "was my car in the shop this past week",
+      "i can't seem to track down my luggage",
+      "i need to call my boss",
+      "it's definitely a maybe for that",
+      "what are good thai dishes",
+      "can you tell me what the meaning of life is",
+      "how many teaspoons will make one tablespoon",
+      "tell me the minimum i can pay on my utilities bill",
+      "whats the mpg of this car",
+      "how long before the next holiday here",
+      "can you swipe to the next song",
+      "that's a negatory",
+      "tell me nutritional info for burger",
+      "i need guidance on changing my oil",
+      "when should i get my car's oil changed next",
+      "siri, place my amazon order",
+      "i need to order some new checks, i'm all out of them",
+      "locate my package",
+      "pay my light bill",
+      "z uses which type of plug",
+      "what is the day off request status if you could tell me",
+      "what is in a burrito recipe",
+      "how do i go about getting cash for my card points accumulated",
+      "what did i ask you to remind me of",
+      "i would like you to repeat it",
+      "when will the replaecment card arrive",
+      "i have to report fraudulent activity the bank of america card",
+      "how do i report that i lost my card",
+      "can you return to the factory fresh settings",
+      "look for me a table at carl's cabin for twelve at eight",
+      "what do people think of the new burger at mcdonalds",
+      "can you find any good places in cleveland that serve clams",
+      "how many rewards points do i have on my rewards points i have on my mastercard",
+      "roll those dice once",
+      "tell me how to roll over my 401k",
+      "i need my routing number for my checking account at bb&t bank",
+      "tell ann and scott where i am",
+      "did you put carrots on the shopping list",
+      "take paper towels off of my shopping list",
+      "do you know how to spell curiosity",
+      "what are my finances like lately",
+      "i don't want you synced to my phone anymore",
+      "whats the total of my federal taxes",
+      "i would like to hear a joke",
+      "text steve and tell him i am running late",
+      "thanks for all your help",
+      "what time is it in the eastern timezone",
+      "set a timer",
+      "i would like to know the timezone for britain",
+      "in september i changed my tires are they in need of changing",
+      "are my tires filled enough",
+      "check what is on my to-do list",
+      "cross off grocery shopping from todo list",
+      "what kind of traffic can i expect driving to newark, new jersey on i-95 from philadelphia at noon",
+      "what were my last 10 charges on my credit card",
+      "i would like help moving money from one account to another",
+      "how does one say wonderful in german",
+      "is there a travel alert for france",
+      "i wanna know some things to do in phoenix",
+      "find me an uber to the liberty bell",
+      "add what im listening to to my rock playlist",
+      "i wanna know where to find a w2",
+      "how does the weather feel",
+      "would you give me examples of what some of your hobbies are",
+      "please help me to know what type of things you can help me with",
+      "and your name is",
+      "what is playing on the speaker at the moment",
+      "what firm do you work for",
+      "which company were you designed by",
+      "yup",
+      "are there any problems with my bank account",
+      "set an alarm to wake me up at 5:30am",
+      "i want to know how is my credit card application going",
+      "can you tell me the apr of my target credit card",
+      "could you be a person",
+      "whats my bank accounts look like",
+      "how much do i need to pay for my electricity and water bills",
+      "when does the current billing cycle end",
+      "\"i\"m headed out to lax and going to phl for a low price of $120 this weekend on the 12th",
+      "book me a hotel in jacksonville near the stadium from january 1st to 3rd",
+      "what is 592 minus 124",
+      "retrieve events on my calendar",
+      "clear my calendar for september 6th",
+      "what's the calorie content of french fries",
+      "i need to cancel my reservation after all, please",
+      "schedule a rental car starting monday the 5th thru friday the 9th at rent a car in town",
+      "how do i fix my card, it was declined",
+      "how many carry ons can i take on a flight with panam to wales",
+      "can you switch to the male voice",
+      "how about lets start calling you juliette",
+      "i want to use spanish with you",
+      "will you please slow down your voice",
+      "i want you to call me sheldon",
+      "find my reservation for steve at crucere's and confirm it, please",
+      "how long will it take to make an omelet",
+      "tell me my hsbc card credit limit",
+      "need to increase credit limit for chase card",
+      "how much is my credit score",
+      "open map and pin point my location",
+      "i can't use my card because it’s messed up",
+      "define antebellum",
+      "how do i set up my direct deposit",
+      "give me directions to phoenix",
+      "do you currently have any pets",
+      "where should i look for my credit card expiration day",
+      "i think i've misplaced my phone",
+      "what's up with my american airline flight will it be on time",
+      "flip a coin into the air",
+      "what length of time is safe for consuming leftover meatloaf stored in the fridge",
+      "my account needs to be frozen",
+      "tell me fun facts of today",
+      "how many gallons do i have left in my gas tank",
+      "i need to know the gas type for this vehicle",
+      "hello, how are you doing",
+      "is the resataurant busy at 5:00 pm",
+      "how can i up my credit score",
+      "what's the amount of my income",
+      "will peas work instead of carrots",
+      "what are my health insurance benefits",
+      "what does my checking account at chase earn in interest",
+      "is there a fee to use my card in france",
+      "what do i do now that my battery is dead",
+      "i have no idea where my luggage is",
+      "x needs to be called by me",
+      "not sure",
+      "what's a good italian meal",
+      "tell me what the point of life is",
+      "how many ounces are in 4 pounds",
+      "are there any meetings between 2 and 5 pm",
+      "i would like to know the mpg of my car",
+      "can i apply here for a new card",
+      "tell me the next holiday",
+      "next song, please!",
+      "that isn't right",
+      "tell me nutritional info for brocoli",
+      "diy oil change and oil type",
+      "when should i get the oil changed in my car",
+      "please buy me something",
+      "send me more checkbooks please",
+      "i need to put in a payment towards my phone bill",
+      "when is the next payday i can look forward to",
+      "please give me the pin number for my checking account",
+      "how do i put in a vacation request",
+      "can you find me a pork recipe",
+      "i want to shop using credit card points",
+      "i need you to repeat that please",
+      "how long does it take for a credit card to be reissued and mailed to me",
+      "someone else used my account to buy stuff from mcdonald's",
+      "i have lost my card, what am i supposed to do",
+      "i need your to reset to factory settings",
+      "get me a table for five at itta bena at three",
+      "are the reviews for ned's good",
+      "give me a list of places that serve the best wings in charlotte",
+      "roll a 9 sided dice",
+      "i have to rollover my 401k",
+      "i need a routing number",
+      "share my current location with kristen",
+      "do i have twinkies on the grocery list",
+      "spell curiosity for me",
+      "have i gone over my chocolate budget lately",
+      "tell me what my federal taxes amount to",
+      "tell me a joke about the topic of mice",
+      "could you send a text to bill saying no",
+      "thanks for your help!",
+      "what time is it in california",
+      "make a 10 minute timer",
+      "in which time zone does denver reside",
+      "when should my tires be changed",
+      "i need to know how low are my tires on air",
+      "list my to-do list",
+      "take grocery shopping off my todo list",
+      "will i encounter traffic",
+      "i would like assistance moving money from one account to another",
+      "how would you say fly in italian",
+      "alerts for travel in colombia",
+      "i want some suggestions for tourist activities in dublin",
+      "i need to get to the staples center; can you call me an uber",
+      "please add this song to my country music playlist",
+      "vaccines for my trip to cuba",
+      "i need a w2 form from",
+      "how is the weather looking in seattle",
+      "would you tell me the hobbies the ai has",
+      "look up the name of this song",
+      "what is your origin",
+      "please start whisper mode",
+      "i want to know who your boss is",
+      "tell me who your maker was",
+      "why can't i access my chase account",
+      "please set an alarm",
+      "how far has my application for the hsbc card gone till now",
+      "tell me what my wells fargo credit card apr is",
+      "can you tell me if your a bot",
+      "do i have money in my wells fargo account for nike's",
+      "how much is my water and sewer",
+      "is the bill due today",
+      "find me a flight from seattle to detroit for less than 200 dollars",
+      "i wanna find a hotel with good reviews in phoenix",
+      "i need to know what 25 times 38 is",
+      "what day did i set on my calendar for the first day of school",
+      "take work from my calendar for may 7th",
+      "how many calories can i expect to be in fries",
+      "i need to cancel my reservation for rob at red robin",
+      "i want a rental car that is available tomorrow and that i can keep for four days please find me one",
+      "do you know why my card got declined",
+      "ist all carry-on restrictions applicable to my flight",
+      "change to the females voice please",
+      "speak to me in dutch",
+      "can you speak faster",
+      "can you call me a different name",
+      "turn to volume 4",
+      "do we know if my reservation for john at bardenay was accepted",
+      "when can i expect meal of salmon to be finished",
+      "what's my discover credit limit",
+      "can i get my limit increased on my discover card",
+      "what is my credit score number",
+      "tell me where i am",
+      "my card has become too frayed and torn to use",
+      "tell me what the date will be in 5 days",
+      "what does epicurean mean",
+      "how does one set up direct deposit to my bank account",
+      "how would you categorize the pets you have",
+      "can you tell me what the date of expiry for my visa card is",
+      "where's my phone at",
+      "what's the status of my virgin airlines flight",
+      "let's flip a coin i choose heads",
+      "please allow my account to freeze",
+      "what is the interesting trivia about human bodies",
+      "can i get to work on my fuel tank",
+      "i need to know the type of gas for this car",
+      "bye",
+      "are you okay",
+      "can i use pasta sauce instead of tomato paste",
+      "what interest rate am i getting from sunflower bank",
+      "i need to know how to get my car jump started",
+      "i'm afraid my luggage has gone missing",
+      "call alexa at home",
+      "i can't say for certain either way",
+      "i'm looking for a meal that's from the asian cuisine",
+      "tell me what the meaning of life is",
+      "how many inches are in 36 feet",
+      "is there a meeting with sam today",
+      "what is the lowest amount i must pay on my verizon bill",
+      "what is the city mpg on this car",
+      "tell me how to apply for a new credit card",
+      "let's go to the next song please",
+      "it is no",
+      "how healthy is a cheeseburger",
+      "oil type and do it yourself oil change information please",
+      "can you place an order for the olive oil i just finished",
+      "i'd like more checkbooks mailed to me",
+      "help me get my gas bill paid",
+      "when's my next pay day",
+      "i want to change my savings account pin to 1234",
+      "play the song that goes, \"starships were meant to fly",
+      "which plug is used in japan",
+      "can i put in a pto request for december 25th to january 1st",
+      "pto so far i have used is how much",
+      "i need a pasta recipe",
+      "help me redeem my reward points",
+      "please go though the bullet points on my reminder list",
+      "repeat please",
+      "i would like to report fraudulent activity on my chase card",
+      "please help me report my lost card",
+      "revert to original settings",
+      "can you reserve a table for 6 at red robin under the name mavrick at 5 clock",
+      "where can i go to eat",
+      "i need to know my credit card's rewards balance",
+      "ai roll the dice",
+      "i need help to transfer my 401k",
+      "where can i find wells fargo's routing number",
+      "do you have time today for someone to look at my car because the check engine light is on",
+      "share my location with this person",
+      "let me know what's on my shopping list",
+      "can you spell out \"annulment",
+      "how much money have i spent recently",
+      "i would like for my phone to be synced with you",
+      "what do my state taxes look like",
+      "can you tell me something funny about science",
+      "i'd like to send a text to jack, say \"hi",
+      "thank you for that reply",
+      "what's the current time",
+      "start the timer",
+      "i need the time zone for la",
+      "how often should i change the tires on my car",
+      "i wanna know my car's tire pressure",
+      "what things are on my todo list",
+      "remove all items from my to do list",
+      "what kind of traffic can i expect at 9:00 on the route to detroit",
+      "what is the largest transaction i have made on video games this month",
+      "i would like to distribute some money between my accounts",
+      "how do you say please in french",
+      "is it safe to go to north korea",
+      "tell me some fun activities to do in oklahoma city",
+      "i'm going to need an uber for 4 people to go to patty's bar",
+      "add the song rap god to the motivational playlist",
+      "if i travel abroad, do i need vaccinations",
+      "give weather update now",
+      "any hobbies you like to do",
+      "i would like to know what you can help with",
+      "look up the song that's on right now",
+      "where is your home planet",
+      "change audio to whisper mode",
+      "would you consider someone else your boss",
+      "who was your maker",
+      "what is up with my account, why is it blocked",
+      "i want an alarm for 6 am",
+      "how far has my application for the hsbc card proceeded till now",
+      "what's the current apr on my credit card",
+      "is it true your a real person",
+      "will you tell me my bank balance",
+      "when is my car insurance bill due",
+      "book me a place to chicago from atlanta united airlines",
+      "i really need you to find me a hotel with good reviews in phoenix",
+      "divide 100 by 12",
+      "do i have any items on my calendar for march 21st",
+      "what is the calorie content in french fries",
+      "this process needs to stop",
+      "i would like you to cancel the dinner reservation for williams at the palace tonight",
+      "book a rental car to rhode island for friday, tomorrow",
+      "i need to know why my card got declined",
+      "tell me the carry-on rules for my flight",
+      "change voice to female",
+      "please let's speak in spanish",
+      "can you call me a different name, please",
+      "please lower the sound",
+      "i'd like to confirm the josh reservation at moe's",
+      "how long should i boil eggs",
+      "how much of a credit limit does visa allow",
+      "how can i increase the credit limit on my discover card",
+      "where do i go for my credit score",
+      "please tell me the current location",
+      "i can't use my card because i damaged it",
+      "what is the date of tomorrow",
+      "what's the meaning of naff",
+      "i'm not sure how to set up direct deposit",
+      "how do i get to the airport by foot",
+      "do you have any pets and what kind",
+      "what is the exchange rate between euros and pesos",
+      "tell me the expiration date for my visa card",
+      "what's the status of my jetblue flight",
+      "can you flip a coin i call heads",
+      "could you please put a stop on my bank account",
+      "give me a fun fact about dolphin",
+      "how many more miles can i drive on my current tank",
+      "can you tell me what gas this car takes",
+      "bye bye then",
+      "can i ask your age",
+      "how much money do i make from work",
+      "is it ok to use bananas instead of oranges in the recipe",
+      "i want to know the ingredients for making pizza",
+      "which health plan do i have, again",
+      "what interest rate am i getting from nfcu",
+      "do i need a visa to travel outside of the us",
+      "i need help finding my luggage",
+      "can you call alexa",
+      "either or",
+      "i need a good meal idea from italy",
+      "what is the answer to life",
+      "how many teaspoons is one tablespoon",
+      "exactly what time is my meeting with robin scheduled for on",
+      "what is the miles per gallon",
+      "find the next holiday",
+      "i dont want to listen to this song",
+      "you got that wrong",
+      "find the nutrition info for cucumbers for me",
+      "how to do an oil change",
+      "when is my car due for its next oil change",
+      "alexa, buy a new television",
+      "may i order more checks for my well's fargo account",
+      "what's the pin number for my checking account",
+      "play the song called dancing on the ceiling",
+      "can i put in a pto request for december 3rd to december 10th",
+      "what is the day off request status",
+      "is my replacement card due to arrive in the mail today",
+      "how do i report my very lost card",
+      "revert back to factory settings",
+      "the table should be reserved at 8pm at tropicana using martins name and it should be for 5 people",
+      "how many stars does brasserie les halles have",
+      "in cleveland, are there any good places that serve clams",
+      "i would like to check my rewards for my credit card",
+      "roll a six sided die for me and tell me the result",
+      "how do i roll over my 401k",
+      "what's my routing number",
+      "tell david where i am",
+      "are carrots added to the grocery list",
+      "can you tell me the correct spelling of liaison",
+      "looking at the past month, what did i spend total",
+      "how much do i pay the irs",
+      "let's hear a joke from you please",
+      "text courtney and inform her about the detour",
+      "thanks for that answer",
+      "what is the time in the usa",
+      "set a 2 minute timer",
+      "what's the timezone for britain",
+      "how do i know if it is time to replace my tires",
+      "give me the pressure for the tires on my car",
+      "what items are on my list of to-dos",
+      "i need to know traffic patterns heading to the george washington bridge from manhattan",
+      "state recent transaction",
+      "i need $360 transfered from savings to checking account",
+      "what are the travel alerts for the us",
+      "tell me some things to do in phoenix",
+      "is there an uber that drives to the bank on 5th that can hold 3 people",
+      "this song needs to be added to my country music playlist",
+      "how do you address my name",
+      "what site can i get my w2",
+      "how is that weather",
+      "what do you do after work",
+      "what can i call you",
+      "find out what song is currently on the speakers",
+      "where did you live before you moved here",
+      "whisper mode, please",
+      "who's your boss",
+      "what was the company that designed you",
+      "i'd love to set an alarm",
+      "what is my apr rate",
+      "are you real or a computer",
+      "how much do i have in my bank accounts",
+      "what does my cable bill look like",
+      "when is next month's cable bill due",
+      "\"i'm going on a flight from lax and going to phl, which is only $120 on june 15th",
+      "i need your help to find a good reviewed hotel in washington",
+      "what is 400 times 2",
+      "you have yo go to school on calendar",
+      "delete all calendar entries on march 3",
+      "how much is alorie intake",
+      "i want you to cancel my reservation for 5 at red robin",
+      "where can i rent a car in singapore",
+      "why did my card get declined at public when i was trying to buy food",
+      "start using a different accent",
+      "i'd like to start calling you jake",
+      "can you make the default language swedish",
+      "speak more quickly",
+      "please go ahead and change my name",
+      "louder please",
+      "what's the preparation time for this dish",
+      "how do i ask for a limit increase on my discover card",
+      "give me my credit score please",
+      "show my position on the map",
+      "my visa has been damaged",
+      "let me know the date tomorrow",
+      "what does ferrari mean",
+      "can you tell me how to set up direct deposit",
+      "where is the nearest wal mart",
+      "how much farther is orlando from my location",
+      "do you have a pet",
+      "how many mexican pesos is a us dollar worth",
+      "when is my card expired",
+      "can you help me locate my phone, please",
+      "is flight dl123 delayed",
+      "flip a coin i'm calling heads",
+      "i need to put a stop on my bank account",
+      "i want today's fun fact please",
+      "do i have enough gas in my tank to make it to washington dc",
+      "what kind of gas goes in",
+      "i want to know how you are doing",
+      "how old will you be",
+      "\"where is improve the credit score",
+      "what's my salary for this year",
+      "if i use applesauce instead of oil, will that mess it up",
+      "what ingredients are needed to make lasgana",
+      "which health plan am i currently enrolled in",
+      "what interest rate is bofi giving me on my cd",
+      "will i get charged for using my credit card in portland",
+      "if i go to indonesia would i need a visa",
+      "i wanna know how to jump start my car",
+      "i cannot remember when i last took my car to the shop",
+      "i am a bit panicked because my luggage seems to have gone missing",
+      "can i make a phone call",
+      "that might be the case",
+      "i want a meal from vietnam to be suggested to me",
+      "what's life mean to you",
+      "can you assist me to convert kilos to pounds",
+      "check the start time of the meeting scheduled for today",
+      "what kind of mileage does this car get",
+      "i must know the next holiday",
+      "skip ahead one song",
+      "i'd say no",
+      "what are the nutrition facts for peanut butter",
+      "walk me through the steps involved in changing my oil",
+      "when does this car need oil changes",
+      "purchase grass seed from the store",
+      "please mail me more checkbooks",
+      "can you help me pay my bill",
+      "what day's my pay coming next",
+      "turn on top 20 country hits",
+      "what do i need for a plug in wales",
+      "how many hours of pto have i used",
+      "can you find me a brisket recipe",
+      "can i use my points to pay my credit card",
+      "my list of reminders contains what",
+      "could you repeat that",
+      "this charge is bs",
+      "i need to to know how to report a lost card",
+      "change all setting to original ones",
+      "i want to eat at seven in the restaurant for two people",
+      "what are the reviews like for l'auberge aubergine",
+      "where should i eat",
+      "i need a dice roll for a six sided die",
+      "i want to rollover my 401k , can i",
+      "is my routing number on my account page",
+      "i need to bring my car in because the check engine light is staying lit",
+      "could you inform ann and scott of my location",
+      "iterate over the items on my grocery list",
+      "turn on the tv on channel 6",
+      "how do you spell \"exactly",
+      "what did i spend on beer last month",
+      "do you know the total for taxes for my income",
+      "can you share a humorous joke with me",
+      "send a text that says hi to abby",
+      "i appeciate it",
+      "tell time for another city: dallas",
+      "set a timer to go off in 1 hour",
+      "what is texas's timezone",
+      "what is the time for a tire change",
+      "are my tires filled properly",
+      "what's on my todo list",
+      "is there traffic right now on my route to work",
+      "would you move 100 dollars from the checking and put it into savings",
+      "how do you say fast in spanish",
+      "would i be safe if i traveled to japan",
+      "tell me some fun tourist attractions in london",
+      "is it possible to take an uber to burger king",
+      "please add the song i'm listening to right now to my relaxation playlist",
+      "are there any required shots in indonesia",
+      "what steps do i need to take to obtain my w2 for taxes",
+      "what is the current weather like",
+      "what do you enjoy doing in your off time",
+      "what things do you know how to do",
+      "what's your name anyway",
+      "can you identify this song playing through the speaker right now",
+      "are you from around here",
+      "get out of whisper mode",
+      "who can i talk to above you",
+      "can you tell me who made you",
+      "affirmative",
+      "there seems to be an issue with my account",
+      "set alarm for noon",
+      "does my apr rate suck",
+      "would you tell me if you are a human or are a computer",
+      "how much does my bank account have",
+      "i need to know the next billing date of my american express card",
+      "are there any roundtrip flights from shanghai to seatac that depart on wednesday and return on the thirty first",
+      "please book me a place to stay in phoenix from the 5th to the 9th of march",
+      "what is 1243 times 45",
+      "what do i have going on on my calendar for march 18th",
+      "erase meeting with jeff from my calendar",
+      "what is the number of calories in a steak",
+      "i need you to cancel my reservation for 5 at red robin",
+      "in tampa, i'd like to rent a sedan from 4/1 until 4/5",
+      "i was trying to get food at publix, why was my card declined",
+      "how many carry ons can i take on a flight with southwestern to tampa",
+      "can i rename you bob",
+      "i can't understand the language you are responding in; i need you to switch it",
+      "change speaking speed to 50 percent faster",
+      "please lower your volume",
+      "verify my reservation for smith and wollensky at 6:45",
+      "what are the minutes needed to cook the meal",
+      "how do i adjust my credit limit",
+      "please give me my current credit score",
+      "show me my location",
+      "what date will it be tomorrow",
+      "what does confrontation mean",
+      "i'd like my checks to be deposited into my account directly, how do i do that",
+      "what is the total number of pets that you have",
+      "how much is $30 usd in canadian dollar",
+      "what is the expiration date of my credit card",
+      "how far out is flight dl123",
+      "flip coin, heads!",
+      "how long will tofu last in the freezer before it expires",
+      "please put a freeze on my banking account",
+      "tell me fun science facts",
+      "do i have enough gas to get home",
+      "which type of gas does my car use",
+      "hey there",
+      "how old",
+      "can i use apples instead of oranges in this recipe",
+      "do you know which insurance plan i have",
+      "what does chase pay in interest per year",
+      "will using a discover card in rome cause transaction fees",
+      "i have to jump start my car",
+      "what step should i take next if i lost my luggage",
+      "i need to call sal",
+      "what would you suggest for japanese",
+      "what do you know about the meaning of life",
+      "i wanna know how many pounds are in 10 kilos",
+      "when is my meeting with infrastructure",
+      "what is the minimum payable amount for my rent bill this month",
+      "how is the car's fuel economy",
+      "i need to get a new credit card application",
+      "when is the soonest holiday",
+      "next track",
+      "there is no way in heck that is true",
+      "find the nutrition info for bell peppers for me",
+      "please let me know how to change the oil",
+      "is my oil change coming up soon",
+      "can you order me some nacho chips",
+      "where do i go to order more checks for my well's fargo account",
+      "tell me all updates about my order's status",
+      "please pay my sprint bill using my bank of america checking account",
+      "when will my next paycheck be coming",
+      "what is the day off request status if you would tell me",
+      "i need to know how many days off i have used so far",
+      "how do you prepare taco"
+    ],
+    "hard": [
+      "does bill's house of chop suey accept reservations",
+      "can you turn off the process",
+      "my credit card got torn and i need a new one",
+      "how many minutes will it take to get to the empire state building in manhattan",
+      "when will my new credit card arrive",
+      "when is boarding scheduled",
+      "milk will go bad in my fridge when",
+      "thank you goodbye",
+      "tell me mr joes pizza average wait time",
+      "are visas required to go to cuba",
+      "either one might be",
+      "what kind of indian would you recommend",
+      "let me know how long until the next day off",
+      "where can i find information on oil changes for my car",
+      "make me a list of the top ten reviewed hiking boots on jetcom",
+      "would a socket converter be needed in france",
+      "any new info on my vacation",
+      "how many vacation days i have used",
+      "please set up a reminder for me",
+      "come again",
+      "what is the shipping wait for my card",
+      "my account shows a transaction that i didn't make from foot locker",
+      "my favorite, beef tacos at the buffet",
+      "are meeting rooms free between 8-3",
+      "i don't need toilet paper anymore; take it off my shopping list",
+      "i don't want you connected to my phone anymore",
+      "you can dusting off my todo list",
+      "how much have i spent on my bank card sine i last paid my bill",
+      "how might i say hello if i were scottish",
+      "must call my bank about my travel plans",
+      "does village inn let you make reservations",
+      "what is the amount due on my visa",
+      "could you cancel that request, please",
+      "lets start calling you allan",
+      "i want to report a damaged card",
+      "i would love to know the closest gas station to glendale",
+      "how long can i freeze tofu before it goes bad",
+      "how is it possible to get a better credit score",
+      "how much flour do i need for a strawberry cake",
+      "i am in the market for a new insurance plan",
+      "check today's calendar for meetings",
+      "how do i apply for american express",
+      "what is the official language of romania",
+      "what's the date on my last pay stub",
+      "i would like to change the name on my first hawaiian bank account",
+      "will you play the song that goes like, \"starships were meant to fly",
+      "so i have any vacation days left",
+      "vacation request information",
+      "tell me how many days off i have taken so far",
+      "are you able to remind me about something",
+      "can i get someone to check my check engine light",
+      "please help me figure out how to set up a meeting",
+      "turn on the microwave for 3 minutes",
+      "inform my bank i'm traveling to australia between february 23rd to february 25th",
+      "what's your designation",
+      "before i embark on a trip to europe should i get more shots",
+      "a hidden government facility",
+      "cancel whisper mode",
+      "do you know if taco bell takes reservations",
+      "hush",
+      "speak up",
+      "what time will i get to the beach taking the bus",
+      "can you please convert $30 usd to canadian dollars",
+      "it was nice to chat",
+      "when is your birthday",
+      "what's a good recipe foe tacos",
+      "i want a new insurance plan",
+      "can you travel outside of the united states without a visa",
+      "give me an exact date of when i took my car to the mechanic",
+      "what is the lowest amount i can pay for my cellphone bill",
+      "who won the patriots game last nightu",
+      "can you help with delivery tracking",
+      "let me hear my slow songs",
+      "are socket converters something i need to bring if going to australia",
+      "how many weeks of vacation time do i have",
+      "i need to know status of my day off request",
+      "notify me how many days off i have used so far",
+      "is grocery shopping on my reminders list",
+      "i need a reminder to alert me to wish my mom a happy birthday",
+      "how many points earned do i have with my american express card",
+      "can someone look at my check engine light that's on",
+      "can you check if meeting rooms are available between 4 and 5",
+      "make sure to put eggs on the grocery list",
+      "the oven be set at 350",
+      "i want my phone to be disconnected from you",
+      "show what i have spent things on",
+      "i'm leaving for montreal tomorrow and need to let my bank know",
+      "what do you think i'm called",
+      "what are you programmed to do for me",
+      "what do they call you, ai",
+      "sure",
+      "do you think they'll let me reserve a table at the olive garden",
+      "stop, just stop",
+      "what do you think about changing your name to heath",
+      "i need to know where the hospital closest to me is",
+      "is it going to be much longer until i reach the bank",
+      "in canadian dollars, what is $30",
+      "how soon milk expires",
+      "how long to be seated at carrabas",
+      "when's your birthday",
+      "can i hurt my credit rating if i open several credit cards in a short time frame",
+      "what do i bring in over a year",
+      "what do i need to make pasta",
+      "explain my health benefits",
+      "help me find a new insurance plan",
+      "what are the transaction fees associated with my discover card if i am in rome",
+      "if i get a visa can i travel to japan",
+      "give me the date that i last got my car checked",
+      "how many days left until the next day out of work",
+      "what is the recommended interval to get my oil changed",
+      "sell three calls of of nvda",
+      "what time is my package getting here",
+      "what amount of vacation days do i have",
+      "am i okay to take those vacation days",
+      "tell me later to call bill",
+      "what is the shipping status of my replacement card",
+      "how many stars does babbo have",
+      "check meeting rooms available between one and three pm",
+      "i need hot dogs added to my shopping list please",
+      "turn up the oven temperature to 350",
+      "assure my bank i really am going to california",
+      "what do you call me",
+      "how do i get that tax form from my employer",
+      "who am i speaking with",
+      "definitely",
+      "does osteria francescana take reservations",
+      "how much is due for my water bill",
+      "delete dentist from my calendar",
+      "i'd rather call you gloria",
+      "slow down your voice",
+      "so, does it take long to get to dodger stadium in anaheim",
+      "i seem to have lost my phone",
+      "what is the expiration date for honey",
+      "will you tell me how the ai is doing",
+      "is mr joes pizza available for a seating",
+      "i have a revolving store card and defaulted so will my fico score be affected",
+      "how to i change the policy on my insurace",
+      "are there transaction fees using my discover if i'm in cuba",
+      "what do i do if i suspect my car battery is dead",
+      "what was the date of my last car appointment",
+      "look up the lowest amount i can pay on my electricity bill",
+      "how do i apply do get myself a visa",
+      "is the earth flat",
+      "can you tell me where my item is",
+      "today is the day i should pay my electric bill",
+      "what was the date when i last go paid",
+      "is a socket converter necessary if i'm travelling to london",
+      "i would like to know my vacation days balance",
+      "how much of my pto is gone",
+      "how do you cooked eggs",
+      "how many points do i have to cash",
+      "what were the things that i wanted to remember",
+      "don't forget to tell me to call my mother",
+      "what did you just say",
+      "there's a messed up transaction on my account from mcdonald's",
+      "where can i go to have my tires checked out",
+      "reserve a meeting room for 5pm on friday",
+      "i'd like to get soda while i'm out; add it to my shopping list",
+      "what is it like the temperature at ac",
+      "can you link up with my phone",
+      "you can take laundry off my todo list",
+      "how do i say bathroom in italian",
+      "let my bank know i'll be in ireland from may 01, 2019 to august 02, 2019",
+      "do i need to get any shots before i travel to zimbabwe",
+      "what kid of subjects do you excel in",
+      "okay",
+      "can i reserve tables at the new york restaurant",
+      "did someone who is unauthorized try to get into my bank account",
+      "can you cancel that, please",
+      "what are the rules for traveling with toothpaste",
+      "will you call and check on my reservation for john at bardenay",
+      "how much can i use on my visa",
+      "tell me how long milk stays good in the fridge",
+      "good speaking to you",
+      "would tio's be crowded at 7",
+      "do you know how i get new insurance",
+      "what is the minimum i can pay on my insurance bill",
+      "what's it take to get a mastercard",
+      "should i run every day",
+      "i need to track my order",
+      "i would like to change the name on my credit card account",
+      "what number of days do i have for vacation",
+      "how do i request a vacation",
+      "please let me know the status of my vacation request",
+      "make a reminder to pay the mortgage",
+      "how long does it take to get a new credit card",
+      "i would like to know how many points have i earned with my credit card",
+      "would you please schedule a meeting room for 4:00 on thursday",
+      "can you add eggs to my shopping list",
+      "can you connect to my phone",
+      "insert mowing on the chore list",
+      "what have i spent things on",
+      "please tell my bank i'll be in anchorage this week",
+      "what do you know me by",
+      "does applebees do reservations",
+      "whens my insurance due and how much does it cost",
+      "can you end the current process",
+      "i want to hear the female voice from now on",
+      "call me shane",
+      "how much do i have available on my visa card",
+      "i accidentally deactivated the magnetic stripe on my visa debit card and i need to report it",
+      "let me know the nearest gas station to glendale",
+      "how long does it take to get downtown by bus",
+      "what's my phone's location",
+      "it was a pleasure talking to you",
+      "can i get a table for four at 8:00",
+      "what steps can i take to build my credit score",
+      "what is my payment going to be",
+      "what do i need to make brownies",
+      "can i update my insurance policy",
+      "can i get to cuba with this visa",
+      "give me the date of my last oil change",
+      "i do not know",
+      "what is the best way for dealing with the airport",
+      "i would like to change the name on my first bankcard account",
+      "pull up the songs under slow",
+      "what kind of electrical outlet does that country use",
+      "how many days of vacation are left now",
+      "i'd like to request a vacation"
+    ]
+  }
+}
