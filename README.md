@@ -9,6 +9,7 @@ This repository contains the work that I've done for integrating SLM Inference o
 | `Model-Conversion/` | `convert_to_gguf.py` (Hugging Face → BF16 / Q4_K_M / Q8_0 GGUF) and `convert_to_mnn.py` (Hugging Face → MNN 16 / 4 / 8-bit) |
 | `SmolChat-Android/` | The SmolChat Android app (llama.cpp runtime) with a headless benchmark receiver, and the vendored `llama.cpp` it is built from (also used for GGUF conversion) |
 | `Benchmark-Harness/` | `run_autobench.py` (benchmarks a GGUF in SmolChat), `bench_common.py` (shared readiness gate, page-cache eviction, Perfetto energy), `run_model_sweep.sh` (unattended sweep over models × engines × backends × precisions) |
+| `Benchmark-Harness/paper_table5/` | **Phase 1**: the Table 5 replication harness; measures the model pool on each phone (prefill / decode tokens/s, energy, size, peak memory), replicates the paper on the OnePlus 15, and builds the lookup table `results/all_results.md`. Own setup and instructions in its [README](Benchmark-Harness/paper_table5/README.md) |
 | `mnn-benchmark-harness/` | `run_mnn_autobench.py` (benchmarks an MNN model in MNN Chat), `compare_engines.py` (result tables and filters) |
 | `Power-Monitor/` | Optional Monsoon HVPM power-meter reading, used by both harnesses when a meter is attached |
 | `scripts/` | `setup_mnn.sh` / `setup_mnn.ps1`: fetch and build the MNN export toolchain |
@@ -135,4 +136,4 @@ python mnn-benchmark-harness/compare_engines.py --results-dir Benchmark-Harness/
 ## Known gaps
 
 - The modified MNN Chat app's source is not in this repository (see step 5).
-- `Benchmark-Harness/run_llamacpp_table5.py` and `Benchmark-Harness/paper_table5/` are a separate work in progress and are not covered by this setup.
+- `Benchmark-Harness/paper_table5/` (Phase 1) has its own environment (`.venv_pb`) and setup, described in its README, and is not covered by the setup above. `Benchmark-Harness/run_llamacpp_table5.py` is a separate work in progress.
