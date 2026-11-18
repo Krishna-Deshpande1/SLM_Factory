@@ -1550,7 +1550,7 @@
   ]
  },
  "R2|OnePlus 15": {
-  "rate": 0.7211538461538461,
+  "rate": 0.7307692307692307,
   "pass": [
    [
     "Gemma3-270M",
@@ -1653,6 +1653,12 @@
     "llama.cpp",
     "CPU",
     4
+   ],
+   [
+    "Qwen3-0.6B",
+    "llama.cpp",
+    "CPU",
+    8
    ],
    [
     "Qwen3-0.6B",
@@ -3157,324 +3163,7 @@
   ]
  },
  "R3|Galaxy S23": {
-  "rate": 0.5,
-  "pass": [
-   [
-    "Gemma3-270M",
-    "MNN",
-    "CPU",
-    4
-   ],
-   [
-    "Gemma3-270M",
-    "MNN",
-    "CPU",
-    8
-   ],
-   [
-    "Gemma3-270M",
-    "MNN",
-    "CPU",
-    16
-   ],
-   [
-    "Gemma3-270M",
-    "MNN",
-    "GPU",
-    4
-   ],
-   [
-    "Gemma3-270M",
-    "MNN",
-    "GPU",
-    8
-   ],
-   [
-    "Gemma3-270M",
-    "MNN",
-    "GPU",
-    16
-   ],
-   [
-    "Gemma3-270M",
-    "llama.cpp",
-    "CPU",
-    4
-   ],
-   [
-    "Gemma3-270M",
-    "llama.cpp",
-    "CPU",
-    8
-   ],
-   [
-    "Gemma3-270M",
-    "llama.cpp",
-    "CPU",
-    16
-   ],
-   [
-    "Gemma3-270M",
-    "llama.cpp",
-    "GPU",
-    4
-   ],
-   [
-    "Gemma3-270M",
-    "llama.cpp",
-    "GPU",
-    8
-   ],
-   [
-    "Gemma3-270M",
-    "llama.cpp",
-    "GPU",
-    16
-   ],
-   [
-    "Qwen3-0.6B",
-    "MNN",
-    "CPU",
-    4
-   ],
-   [
-    "Qwen3-0.6B",
-    "MNN",
-    "CPU",
-    8
-   ],
-   [
-    "Qwen3-0.6B",
-    "MNN",
-    "GPU",
-    4
-   ],
-   [
-    "Qwen3-0.6B",
-    "MNN",
-    "GPU",
-    8
-   ],
-   [
-    "Qwen3-0.6B",
-    "llama.cpp",
-    "CPU",
-    4
-   ],
-   [
-    "Qwen3-0.6B",
-    "llama.cpp",
-    "CPU",
-    8
-   ],
-   [
-    "Qwen3-0.6B",
-    "llama.cpp",
-    "GPU",
-    4
-   ],
-   [
-    "Qwen3-0.6B",
-    "llama.cpp",
-    "GPU",
-    8
-   ],
-   [
-    "Qwen3.5-0.8B",
-    "MNN",
-    "CPU",
-    4
-   ],
-   [
-    "Qwen3.5-0.8B",
-    "MNN",
-    "CPU",
-    8
-   ],
-   [
-    "Qwen3.5-0.8B",
-    "MNN",
-    "GPU",
-    4
-   ],
-   [
-    "Qwen3.5-0.8B",
-    "MNN",
-    "GPU",
-    8
-   ],
-   [
-    "Qwen3.5-0.8B",
-    "llama.cpp",
-    "CPU",
-    4
-   ],
-   [
-    "Qwen3.5-0.8B",
-    "llama.cpp",
-    "CPU",
-    8
-   ],
-   [
-    "Qwen3.5-0.8B",
-    "llama.cpp",
-    "GPU",
-    4
-   ],
-   [
-    "Qwen3.5-0.8B",
-    "llama.cpp",
-    "GPU",
-    8
-   ],
-   [
-    "SmolLM2-135M",
-    "MNN",
-    "CPU",
-    4
-   ],
-   [
-    "SmolLM2-135M",
-    "MNN",
-    "CPU",
-    8
-   ],
-   [
-    "SmolLM2-135M",
-    "MNN",
-    "CPU",
-    16
-   ],
-   [
-    "SmolLM2-135M",
-    "MNN",
-    "GPU",
-    4
-   ],
-   [
-    "SmolLM2-135M",
-    "MNN",
-    "GPU",
-    8
-   ],
-   [
-    "SmolLM2-135M",
-    "MNN",
-    "GPU",
-    16
-   ],
-   [
-    "SmolLM2-135M",
-    "llama.cpp",
-    "CPU",
-    4
-   ],
-   [
-    "SmolLM2-135M",
-    "llama.cpp",
-    "CPU",
-    8
-   ],
-   [
-    "SmolLM2-135M",
-    "llama.cpp",
-    "CPU",
-    16
-   ],
-   [
-    "SmolLM2-135M",
-    "llama.cpp",
-    "GPU",
-    4
-   ],
-   [
-    "SmolLM2-135M",
-    "llama.cpp",
-    "GPU",
-    8
-   ],
-   [
-    "SmolLM2-135M",
-    "llama.cpp",
-    "GPU",
-    16
-   ],
-   [
-    "SmolLM2-360M",
-    "MNN",
-    "CPU",
-    4
-   ],
-   [
-    "SmolLM2-360M",
-    "MNN",
-    "CPU",
-    8
-   ],
-   [
-    "SmolLM2-360M",
-    "MNN",
-    "CPU",
-    16
-   ],
-   [
-    "SmolLM2-360M",
-    "MNN",
-    "GPU",
-    4
-   ],
-   [
-    "SmolLM2-360M",
-    "MNN",
-    "GPU",
-    8
-   ],
-   [
-    "SmolLM2-360M",
-    "MNN",
-    "GPU",
-    16
-   ],
-   [
-    "SmolLM2-360M",
-    "llama.cpp",
-    "CPU",
-    4
-   ],
-   [
-    "SmolLM2-360M",
-    "llama.cpp",
-    "CPU",
-    8
-   ],
-   [
-    "SmolLM2-360M",
-    "llama.cpp",
-    "CPU",
-    16
-   ],
-   [
-    "SmolLM2-360M",
-    "llama.cpp",
-    "GPU",
-    4
-   ],
-   [
-    "SmolLM2-360M",
-    "llama.cpp",
-    "GPU",
-    8
-   ],
-   [
-    "SmolLM2-360M",
-    "llama.cpp",
-    "GPU",
-    16
-   ]
-  ]
- },
- "R3|Redmi 9A": {
-  "rate": 0.5096153846153846,
+  "rate": 0.5192307692307693,
   "pass": [
    [
     "Gemma3-270M",
@@ -3648,6 +3337,341 @@
     "Qwen3.5-2B",
     "MNN",
     "CPU",
+    4
+   ],
+   [
+    "Qwen3.5-2B",
+    "MNN",
+    "GPU",
+    4
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "CPU",
+    4
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "CPU",
+    8
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "CPU",
+    16
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "GPU",
+    4
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "GPU",
+    8
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "GPU",
+    16
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "CPU",
+    4
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "CPU",
+    8
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "CPU",
+    16
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "GPU",
+    4
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "GPU",
+    8
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "GPU",
+    16
+   ],
+   [
+    "SmolLM2-360M",
+    "MNN",
+    "CPU",
+    4
+   ],
+   [
+    "SmolLM2-360M",
+    "MNN",
+    "CPU",
+    8
+   ],
+   [
+    "SmolLM2-360M",
+    "MNN",
+    "CPU",
+    16
+   ],
+   [
+    "SmolLM2-360M",
+    "MNN",
+    "GPU",
+    4
+   ],
+   [
+    "SmolLM2-360M",
+    "MNN",
+    "GPU",
+    8
+   ],
+   [
+    "SmolLM2-360M",
+    "MNN",
+    "GPU",
+    16
+   ],
+   [
+    "SmolLM2-360M",
+    "llama.cpp",
+    "CPU",
+    4
+   ],
+   [
+    "SmolLM2-360M",
+    "llama.cpp",
+    "CPU",
+    8
+   ],
+   [
+    "SmolLM2-360M",
+    "llama.cpp",
+    "CPU",
+    16
+   ],
+   [
+    "SmolLM2-360M",
+    "llama.cpp",
+    "GPU",
+    4
+   ],
+   [
+    "SmolLM2-360M",
+    "llama.cpp",
+    "GPU",
+    8
+   ],
+   [
+    "SmolLM2-360M",
+    "llama.cpp",
+    "GPU",
+    16
+   ]
+  ]
+ },
+ "R3|Redmi 9A": {
+  "rate": 0.5192307692307693,
+  "pass": [
+   [
+    "Gemma3-270M",
+    "MNN",
+    "CPU",
+    4
+   ],
+   [
+    "Gemma3-270M",
+    "MNN",
+    "CPU",
+    8
+   ],
+   [
+    "Gemma3-270M",
+    "MNN",
+    "CPU",
+    16
+   ],
+   [
+    "Gemma3-270M",
+    "MNN",
+    "GPU",
+    4
+   ],
+   [
+    "Gemma3-270M",
+    "MNN",
+    "GPU",
+    8
+   ],
+   [
+    "Gemma3-270M",
+    "MNN",
+    "GPU",
+    16
+   ],
+   [
+    "Gemma3-270M",
+    "llama.cpp",
+    "CPU",
+    4
+   ],
+   [
+    "Gemma3-270M",
+    "llama.cpp",
+    "CPU",
+    8
+   ],
+   [
+    "Gemma3-270M",
+    "llama.cpp",
+    "CPU",
+    16
+   ],
+   [
+    "Gemma3-270M",
+    "llama.cpp",
+    "GPU",
+    4
+   ],
+   [
+    "Gemma3-270M",
+    "llama.cpp",
+    "GPU",
+    8
+   ],
+   [
+    "Gemma3-270M",
+    "llama.cpp",
+    "GPU",
+    16
+   ],
+   [
+    "Qwen3-0.6B",
+    "MNN",
+    "CPU",
+    4
+   ],
+   [
+    "Qwen3-0.6B",
+    "MNN",
+    "CPU",
+    8
+   ],
+   [
+    "Qwen3-0.6B",
+    "MNN",
+    "GPU",
+    4
+   ],
+   [
+    "Qwen3-0.6B",
+    "MNN",
+    "GPU",
+    8
+   ],
+   [
+    "Qwen3-0.6B",
+    "llama.cpp",
+    "CPU",
+    4
+   ],
+   [
+    "Qwen3-0.6B",
+    "llama.cpp",
+    "CPU",
+    8
+   ],
+   [
+    "Qwen3-0.6B",
+    "llama.cpp",
+    "GPU",
+    4
+   ],
+   [
+    "Qwen3-0.6B",
+    "llama.cpp",
+    "GPU",
+    8
+   ],
+   [
+    "Qwen3.5-0.8B",
+    "MNN",
+    "CPU",
+    4
+   ],
+   [
+    "Qwen3.5-0.8B",
+    "MNN",
+    "CPU",
+    8
+   ],
+   [
+    "Qwen3.5-0.8B",
+    "MNN",
+    "GPU",
+    4
+   ],
+   [
+    "Qwen3.5-0.8B",
+    "MNN",
+    "GPU",
+    8
+   ],
+   [
+    "Qwen3.5-0.8B",
+    "llama.cpp",
+    "CPU",
+    4
+   ],
+   [
+    "Qwen3.5-0.8B",
+    "llama.cpp",
+    "CPU",
+    8
+   ],
+   [
+    "Qwen3.5-0.8B",
+    "llama.cpp",
+    "GPU",
+    4
+   ],
+   [
+    "Qwen3.5-0.8B",
+    "llama.cpp",
+    "GPU",
+    8
+   ],
+   [
+    "Qwen3.5-2B",
+    "MNN",
+    "CPU",
+    4
+   ],
+   [
+    "Qwen3.5-2B",
+    "MNN",
+    "GPU",
     4
    ],
    [
@@ -4993,7 +5017,7 @@
   ]
  },
  "R5|OnePlus 15": {
-  "rate": 0.7211538461538461,
+  "rate": 0.7307692307692307,
   "pass": [
    [
     "Gemma3-270M",
@@ -5096,6 +5120,12 @@
     "llama.cpp",
     "CPU",
     4
+   ],
+   [
+    "Qwen3-0.6B",
+    "llama.cpp",
+    "CPU",
+    8
    ],
    [
     "Qwen3-0.6B",
@@ -5840,8 +5870,14 @@
   "pass": []
  },
  "R6|OnePlus 15": {
-  "rate": 0.6346153846153846,
+  "rate": 0.6923076923076923,
   "pass": [
+   [
+    "Gemma3-270M",
+    "MNN",
+    "CPU",
+    4
+   ],
    [
     "Gemma3-270M",
     "MNN",
@@ -5853,6 +5889,12 @@
     "MNN",
     "CPU",
     16
+   ],
+   [
+    "Gemma3-270M",
+    "MNN",
+    "GPU",
+    4
    ],
    [
     "Gemma3-270M",
@@ -6134,6 +6176,12 @@
     "SmolLM2-135M",
     "MNN",
     "CPU",
+    4
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "CPU",
     8
    ],
    [
@@ -6146,7 +6194,19 @@
     "SmolLM2-135M",
     "MNN",
     "GPU",
+    4
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "GPU",
     8
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "CPU",
+    4
    ],
    [
     "SmolLM2-135M",
@@ -6159,6 +6219,12 @@
     "llama.cpp",
     "CPU",
     16
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "GPU",
+    4
    ],
    [
     "SmolLM2-135M",
@@ -6241,11 +6307,210 @@
   ]
  },
  "R6|OnePlus 8 Pro": {
-  "rate": null,
-  "pass": []
+  "rate": 0.3173076923076923,
+  "pass": [
+   [
+    "Gemma3-270M",
+    "MNN",
+    "CPU",
+    4
+   ],
+   [
+    "Gemma3-270M",
+    "MNN",
+    "CPU",
+    8
+   ],
+   [
+    "Gemma3-270M",
+    "MNN",
+    "CPU",
+    16
+   ],
+   [
+    "Gemma3-270M",
+    "MNN",
+    "GPU",
+    4
+   ],
+   [
+    "Gemma3-270M",
+    "MNN",
+    "GPU",
+    8
+   ],
+   [
+    "Gemma3-270M",
+    "llama.cpp",
+    "CPU",
+    4
+   ],
+   [
+    "Gemma3-270M",
+    "llama.cpp",
+    "CPU",
+    8
+   ],
+   [
+    "Gemma3-270M",
+    "llama.cpp",
+    "CPU",
+    16
+   ],
+   [
+    "Gemma3-270M",
+    "llama.cpp",
+    "GPU",
+    4
+   ],
+   [
+    "Qwen3-0.6B",
+    "MNN",
+    "CPU",
+    4
+   ],
+   [
+    "Qwen3-0.6B",
+    "MNN",
+    "GPU",
+    4
+   ],
+   [
+    "Qwen3-0.6B",
+    "llama.cpp",
+    "CPU",
+    4
+   ],
+   [
+    "Qwen3.5-0.8B",
+    "MNN",
+    "CPU",
+    4
+   ],
+   [
+    "Qwen3.5-0.8B",
+    "MNN",
+    "GPU",
+    4
+   ],
+   [
+    "Qwen3.5-0.8B",
+    "MNN",
+    "GPU",
+    8
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "CPU",
+    4
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "CPU",
+    8
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "CPU",
+    16
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "GPU",
+    4
+   ],
+   [
+    "SmolLM2-135M",
+    "MNN",
+    "GPU",
+    8
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "CPU",
+    4
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "CPU",
+    8
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "CPU",
+    16
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "GPU",
+    4
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "GPU",
+    8
+   ],
+   [
+    "SmolLM2-135M",
+    "llama.cpp",
+    "GPU",
+    16
+   ],
+   [
+    "SmolLM2-360M",
+    "MNN",
+    "CPU",
+    4
+   ],
+   [
+    "SmolLM2-360M",
+    "MNN",
+    "CPU",
+    8
+   ],
+   [
+    "SmolLM2-360M",
+    "MNN",
+    "GPU",
+    4
+   ],
+   [
+    "SmolLM2-360M",
+    "MNN",
+    "GPU",
+    8
+   ],
+   [
+    "SmolLM2-360M",
+    "llama.cpp",
+    "CPU",
+    4
+   ],
+   [
+    "SmolLM2-360M",
+    "llama.cpp",
+    "CPU",
+    8
+   ],
+   [
+    "SmolLM2-360M",
+    "llama.cpp",
+    "GPU",
+    4
+   ]
+  ]
  },
  "R6|Galaxy S23": {
-  "rate": 0.4326923076923077,
+  "rate": 0.41346153846153844,
   "pass": [
    [
     "Gemma3-270M",
@@ -6333,12 +6598,6 @@
    ],
    [
     "Qwen3-0.6B",
-    "MNN",
-    "GPU",
-    8
-   ],
-   [
-    "Qwen3-0.6B",
     "llama.cpp",
     "CPU",
     4
@@ -6468,12 +6727,6 @@
     "MNN",
     "CPU",
     8
-   ],
-   [
-    "SmolLM2-360M",
-    "MNN",
-    "CPU",
-    16
    ],
    [
     "SmolLM2-360M",
@@ -8585,7 +8838,7 @@
   ]
  },
  "R11|OnePlus 8 Pro": {
-  "rate": null,
+  "rate": 0.0,
   "pass": []
  },
  "R11|Galaxy S23": {
@@ -12082,7 +12335,7 @@
   ]
  },
  "R15|OnePlus 15": {
-  "rate": 0.8557692307692307,
+  "rate": 0.8653846153846154,
   "pass": [
    [
     "Gemma3-270M",
@@ -12473,6 +12726,12 @@
     "MNN",
     "GPU",
     8
+   ],
+   [
+    "Qwen3.5-4B",
+    "llama.cpp",
+    "CPU",
+    4
    ],
    [
     "Qwen3.5-4B",

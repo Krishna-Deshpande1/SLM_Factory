@@ -71,24 +71,32 @@ Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-135M,llama.cpp,4-bit,74.13
 Redmi 9A,energy prefill (mJ/token),CPU,Gemma3-270M,llama.cpp,4-bit,77.21
 Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-360M,llama.cpp,4-bit,152.23
 Redmi 9A,energy prefill (mJ/token),CPU,Qwen3-0.6B,llama.cpp,4-bit,245.41
+Redmi 9A,energy prefill (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,4-bit,253.57
 Redmi 9A,energy prefill (mJ/token),CPU,Qwen3-1.7B,llama.cpp,4-bit,524.39
+Redmi 9A,energy prefill (mJ/token),CPU,Qwen3.5-2B,llama.cpp,4-bit,557.56
 Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-135M,llama.cpp,8-bit,76.45
 Redmi 9A,energy prefill (mJ/token),CPU,Gemma3-270M,llama.cpp,8-bit,76.77
 Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-360M,llama.cpp,8-bit,179.34
 Redmi 9A,energy prefill (mJ/token),CPU,Qwen3-0.6B,llama.cpp,8-bit,282.89
+Redmi 9A,energy prefill (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,8-bit,316.86
+Redmi 9A,energy prefill (mJ/token),CPU,Qwen3.5-2B,llama.cpp,8-bit,615.2
 Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-135M,llama.cpp,16-bit,500.6
 Redmi 9A,energy prefill (mJ/token),CPU,Gemma3-270M,llama.cpp,16-bit,452.11
 Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-360M,llama.cpp,16-bit,1402.83
 Redmi 9A,energy prefill (mJ/token),CPU,Qwen3-0.6B,llama.cpp,16-bit,1970.47
+Redmi 9A,energy prefill (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,16-bit,2788.65
 Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-135M,MNN,4-bit,23.76
 Redmi 9A,energy prefill (mJ/token),CPU,Gemma3-270M,MNN,4-bit,24.86
 Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-360M,MNN,4-bit,61.27
 Redmi 9A,energy prefill (mJ/token),CPU,Qwen3-0.6B,MNN,4-bit,81.51
+Redmi 9A,energy prefill (mJ/token),CPU,Qwen3.5-0.8B,MNN,4-bit,120.23
 Redmi 9A,energy prefill (mJ/token),CPU,Qwen3-1.7B,MNN,4-bit,215.59
+Redmi 9A,energy prefill (mJ/token),CPU,Qwen3.5-2B,MNN,4-bit,254.86
 Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-135M,MNN,8-bit,28.91
 Redmi 9A,energy prefill (mJ/token),CPU,Gemma3-270M,MNN,8-bit,27.94
 Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-360M,MNN,8-bit,74.69
 Redmi 9A,energy prefill (mJ/token),CPU,Qwen3-0.6B,MNN,8-bit,98.95
+Redmi 9A,energy prefill (mJ/token),CPU,Qwen3.5-0.8B,MNN,8-bit,143.85
 Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-135M,MNN,16-bit,22.21
 Redmi 9A,energy prefill (mJ/token),CPU,Gemma3-270M,MNN,16-bit,24.33
 Redmi 9A,energy prefill (mJ/token),CPU,SmolLM2-360M,MNN,16-bit,66.85
@@ -96,24 +104,32 @@ Redmi 9A,energy decode (mJ/token),CPU,SmolLM2-135M,llama.cpp,4-bit,141.46
 Redmi 9A,energy decode (mJ/token),CPU,Gemma3-270M,llama.cpp,4-bit,211.1
 Redmi 9A,energy decode (mJ/token),CPU,SmolLM2-360M,llama.cpp,4-bit,298.98
 Redmi 9A,energy decode (mJ/token),CPU,Qwen3-0.6B,llama.cpp,4-bit,522.71
+Redmi 9A,energy decode (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,4-bit,570.14
 Redmi 9A,energy decode (mJ/token),CPU,Qwen3-1.7B,llama.cpp,4-bit,943.0
+Redmi 9A,energy decode (mJ/token),CPU,Qwen3.5-2B,llama.cpp,4-bit,1083.99
 Redmi 9A,energy decode (mJ/token),CPU,SmolLM2-135M,llama.cpp,8-bit,170.24
 Redmi 9A,energy decode (mJ/token),CPU,Gemma3-270M,llama.cpp,8-bit,242.0
 Redmi 9A,energy decode (mJ/token),CPU,SmolLM2-360M,llama.cpp,8-bit,352.16
 Redmi 9A,energy decode (mJ/token),CPU,Qwen3-0.6B,llama.cpp,8-bit,608.65
+Redmi 9A,energy decode (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,8-bit,655.4
+Redmi 9A,energy decode (mJ/token),CPU,Qwen3.5-2B,llama.cpp,8-bit,1231.78
 Redmi 9A,energy decode (mJ/token),CPU,SmolLM2-135M,llama.cpp,16-bit,734.48
 Redmi 9A,energy decode (mJ/token),CPU,Gemma3-270M,llama.cpp,16-bit,1348.11
 Redmi 9A,energy decode (mJ/token),CPU,SmolLM2-360M,llama.cpp,16-bit,1865.6
 Redmi 9A,energy decode (mJ/token),CPU,Qwen3-0.6B,llama.cpp,16-bit,3054.64
+Redmi 9A,energy decode (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,16-bit,4717.18
 Redmi 9A,energy decode (mJ/token),CPU,SmolLM2-135M,MNN,4-bit,65.16
 Redmi 9A,energy decode (mJ/token),CPU,Gemma3-270M,MNN,4-bit,143.4
 Redmi 9A,energy decode (mJ/token),CPU,SmolLM2-360M,MNN,4-bit,124.31
 Redmi 9A,energy decode (mJ/token),CPU,Qwen3-0.6B,MNN,4-bit,192.38
+Redmi 9A,energy decode (mJ/token),CPU,Qwen3.5-0.8B,MNN,4-bit,236.54
 Redmi 9A,energy decode (mJ/token),CPU,Qwen3-1.7B,MNN,4-bit,406.77
+Redmi 9A,energy decode (mJ/token),CPU,Qwen3.5-2B,MNN,4-bit,462.43
 Redmi 9A,energy decode (mJ/token),CPU,SmolLM2-135M,MNN,8-bit,78.71
 Redmi 9A,energy decode (mJ/token),CPU,Gemma3-270M,MNN,8-bit,158.58
 Redmi 9A,energy decode (mJ/token),CPU,SmolLM2-360M,MNN,8-bit,152.52
 Redmi 9A,energy decode (mJ/token),CPU,Qwen3-0.6B,MNN,8-bit,238.59
+Redmi 9A,energy decode (mJ/token),CPU,Qwen3.5-0.8B,MNN,8-bit,306.09
 Redmi 9A,energy decode (mJ/token),CPU,Qwen3-1.7B,MNN,8-bit,4949.35
 Redmi 9A,energy decode (mJ/token),CPU,SmolLM2-135M,MNN,16-bit,151.63
 Redmi 9A,energy decode (mJ/token),CPU,Gemma3-270M,MNN,16-bit,300.96
@@ -328,6 +344,154 @@ OnePlus 8 Pro,decode throughput,GPU,Qwen3-1.7B,MNN,8-bit,8.0
 OnePlus 8 Pro,decode throughput,GPU,Qwen3.5-2B,MNN,8-bit,9.39
 OnePlus 8 Pro,decode throughput,GPU,Qwen3-4B,MNN,8-bit,0.71
 OnePlus 8 Pro,decode throughput,GPU,Qwen3.5-4B,MNN,8-bit,3.99
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-135M,llama.cpp,4-bit,6.17
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Gemma3-270M,llama.cpp,4-bit,5.85
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-360M,llama.cpp,4-bit,15.02
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-0.6B,llama.cpp,4-bit,21.66
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,4-bit,28.59
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-1.7B,llama.cpp,4-bit,55.21
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-2B,llama.cpp,4-bit,57.77
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-4B,llama.cpp,4-bit,142.01
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-4B,llama.cpp,4-bit,147.51
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-135M,llama.cpp,8-bit,6.73
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Gemma3-270M,llama.cpp,8-bit,6.51
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-360M,llama.cpp,8-bit,17.71
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-0.6B,llama.cpp,8-bit,24.64
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,8-bit,33.62
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-1.7B,llama.cpp,8-bit,75.46
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-2B,llama.cpp,8-bit,77.26
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-135M,llama.cpp,16-bit,18.44
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Gemma3-270M,llama.cpp,16-bit,17.68
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-360M,llama.cpp,16-bit,50.5
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-0.6B,llama.cpp,16-bit,73.44
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,16-bit,85.35
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-1.7B,llama.cpp,16-bit,230.31
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-2B,llama.cpp,16-bit,226.1
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-135M,MNN,4-bit,5.72
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Gemma3-270M,MNN,4-bit,5.71
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-360M,MNN,4-bit,15.34
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-0.6B,MNN,4-bit,22.32
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-0.8B,MNN,4-bit,27.95
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-1.7B,MNN,4-bit,68.95
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-2B,MNN,4-bit,61.42
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-4B,MNN,4-bit,178.55
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-4B,MNN,4-bit,149.02
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-135M,MNN,8-bit,5.98
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Gemma3-270M,MNN,8-bit,6.12
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-360M,MNN,8-bit,16.1
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-0.6B,MNN,8-bit,23.77
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-0.8B,MNN,8-bit,29.69
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-1.7B,MNN,8-bit,75.25
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-2B,MNN,8-bit,66.06
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-4B,MNN,8-bit,191.07
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-135M,MNN,16-bit,7.79
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Gemma3-270M,MNN,16-bit,8.05
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,SmolLM2-360M,MNN,16-bit,22.14
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3-0.6B,MNN,16-bit,33.06
+OnePlus 8 Pro,energy prefill (mJ/token),CPU,Qwen3.5-0.8B,MNN,16-bit,37.64
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,SmolLM2-135M,llama.cpp,4-bit,16.33
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Gemma3-270M,llama.cpp,4-bit,20.3
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,SmolLM2-360M,llama.cpp,4-bit,29.88
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3-0.6B,llama.cpp,4-bit,51.23
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3-1.7B,llama.cpp,4-bit,70.52
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3-4B,llama.cpp,4-bit,202.53
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,SmolLM2-135M,llama.cpp,8-bit,161.49
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Gemma3-270M,llama.cpp,8-bit,161.18
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,SmolLM2-360M,llama.cpp,8-bit,487.3
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,SmolLM2-135M,llama.cpp,16-bit,326.44
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Gemma3-270M,llama.cpp,16-bit,290.7
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,SmolLM2-135M,MNN,4-bit,2.99
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Gemma3-270M,MNN,4-bit,3.13
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,SmolLM2-360M,MNN,4-bit,8.39
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3-0.6B,MNN,4-bit,11.85
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3.5-0.8B,MNN,4-bit,9.83
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3-1.7B,MNN,4-bit,36.52
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3.5-2B,MNN,4-bit,22.06
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3-4B,MNN,4-bit,99.91
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3.5-4B,MNN,4-bit,60.95
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,SmolLM2-135M,MNN,8-bit,3.11
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Gemma3-270M,MNN,8-bit,3.11
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,SmolLM2-360M,MNN,8-bit,8.84
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3-0.6B,MNN,8-bit,13.24
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3.5-0.8B,MNN,8-bit,13.74
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3-1.7B,MNN,8-bit,44.84
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3.5-2B,MNN,8-bit,32.43
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3-4B,MNN,8-bit,104.96
+OnePlus 8 Pro,energy prefill (mJ/token),GPU,Qwen3.5-4B,MNN,8-bit,84.24
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-135M,llama.cpp,4-bit,43.96
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Gemma3-270M,llama.cpp,4-bit,81.13
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-360M,llama.cpp,4-bit,94.69
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-0.6B,llama.cpp,4-bit,156.8
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,4-bit,205.56
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-1.7B,llama.cpp,4-bit,355.18
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-2B,llama.cpp,4-bit,408.06
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-4B,llama.cpp,4-bit,754.02
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-4B,llama.cpp,4-bit,848.76
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-135M,llama.cpp,8-bit,59.86
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Gemma3-270M,llama.cpp,8-bit,101.19
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-360M,llama.cpp,8-bit,132.38
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-0.6B,llama.cpp,8-bit,212.39
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,8-bit,291.02
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-1.7B,llama.cpp,8-bit,562.58
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-2B,llama.cpp,8-bit,629.31
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-135M,llama.cpp,16-bit,93.86
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Gemma3-270M,llama.cpp,16-bit,162.6
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-360M,llama.cpp,16-bit,226.6
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-0.6B,llama.cpp,16-bit,380.07
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-0.8B,llama.cpp,16-bit,485.96
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-1.7B,llama.cpp,16-bit,986.84
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-2B,llama.cpp,16-bit,1102.09
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-135M,MNN,4-bit,42.29
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Gemma3-270M,MNN,4-bit,91.18
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-360M,MNN,4-bit,93.58
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-0.6B,MNN,4-bit,144.59
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-0.8B,MNN,4-bit,136.47
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-1.7B,MNN,4-bit,353.94
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-2B,MNN,4-bit,324.48
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-4B,MNN,4-bit,787.5
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-4B,MNN,4-bit,718.1
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-135M,MNN,8-bit,62.81
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Gemma3-270M,MNN,8-bit,129.58
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-360M,MNN,8-bit,142.81
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-0.6B,MNN,8-bit,231.26
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-0.8B,MNN,8-bit,235.54
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-1.7B,MNN,8-bit,587.33
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-2B,MNN,8-bit,567.01
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-4B,MNN,8-bit,1345.68
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-135M,MNN,16-bit,99.21
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Gemma3-270M,MNN,16-bit,198.1
+OnePlus 8 Pro,energy decode (mJ/token),CPU,SmolLM2-360M,MNN,16-bit,238.95
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3-0.6B,MNN,16-bit,382.79
+OnePlus 8 Pro,energy decode (mJ/token),CPU,Qwen3.5-0.8B,MNN,16-bit,444.8
+OnePlus 8 Pro,energy decode (mJ/token),GPU,SmolLM2-135M,llama.cpp,4-bit,116.43
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Gemma3-270M,llama.cpp,4-bit,184.32
+OnePlus 8 Pro,energy decode (mJ/token),GPU,SmolLM2-360M,llama.cpp,4-bit,166.19
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3-0.6B,llama.cpp,4-bit,352.53
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3-1.7B,llama.cpp,4-bit,579.61
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3-4B,llama.cpp,4-bit,1172.96
+OnePlus 8 Pro,energy decode (mJ/token),GPU,SmolLM2-135M,llama.cpp,8-bit,144.32
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Gemma3-270M,llama.cpp,8-bit,219.33
+OnePlus 8 Pro,energy decode (mJ/token),GPU,SmolLM2-360M,llama.cpp,8-bit,240.81
+OnePlus 8 Pro,energy decode (mJ/token),GPU,SmolLM2-135M,llama.cpp,16-bit,168.05
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Gemma3-270M,llama.cpp,16-bit,268.39
+OnePlus 8 Pro,energy decode (mJ/token),GPU,SmolLM2-135M,MNN,4-bit,92.11
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Gemma3-270M,MNN,4-bit,120.83
+OnePlus 8 Pro,energy decode (mJ/token),GPU,SmolLM2-360M,MNN,4-bit,133.83
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3-0.6B,MNN,4-bit,162.87
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3.5-0.8B,MNN,4-bit,118.75
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3-1.7B,MNN,4-bit,324.48
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3.5-2B,MNN,4-bit,270.16
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3-4B,MNN,4-bit,690.11
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3.5-4B,MNN,4-bit,630.88
+OnePlus 8 Pro,energy decode (mJ/token),GPU,SmolLM2-135M,MNN,8-bit,100.18
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Gemma3-270M,MNN,8-bit,139.16
+OnePlus 8 Pro,energy decode (mJ/token),GPU,SmolLM2-360M,MNN,8-bit,164.25
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3-0.6B,MNN,8-bit,224.38
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3.5-0.8B,MNN,8-bit,198.74
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3-1.7B,MNN,8-bit,496.19
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3.5-2B,MNN,8-bit,462.43
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3-4B,MNN,8-bit,2123.54
+OnePlus 8 Pro,energy decode (mJ/token),GPU,Qwen3.5-4B,MNN,8-bit,1072.01
 OnePlus 8 Pro,weight size (GiB),,SmolLM2-135M,llama.cpp,4-bit,0.085
 OnePlus 8 Pro,weight size (GiB),,Gemma3-270M,llama.cpp,4-bit,0.225
 OnePlus 8 Pro,weight size (GiB),,SmolLM2-360M,llama.cpp,4-bit,0.213
