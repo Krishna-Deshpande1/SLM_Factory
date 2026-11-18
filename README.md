@@ -10,6 +10,7 @@ This repository contains the work that I've done for integrating SLM Inference o
 | `SmolChat-Android/` | The SmolChat Android app (llama.cpp runtime) with a headless benchmark receiver, and the vendored `llama.cpp` it is built from (also used for GGUF conversion) |
 | `Benchmark-Harness/` | `run_autobench.py` (benchmarks a GGUF in SmolChat), `bench_common.py` (shared readiness gate, page-cache eviction, Perfetto energy), `run_model_sweep.sh` (unattended sweep over models × engines × backends × precisions) |
 | `mnn-benchmark-harness/` | `run_mnn_autobench.py` (benchmarks an MNN model in MNN Chat), `compare_engines.py` (result tables and filters) |
+| `Benchmark-Harness/ondevice_eval/` | On-device **accuracy** of the ten fine-tuned models (llama.cpp `llama-server` on the phone, CPU and GPU, whole eval sets), with the scorers, eval sets and results; see its [README](Benchmark-Harness/ondevice_eval/README.md) |
 | `Power-Monitor/` | Optional Monsoon HVPM power-meter reading, used by both harnesses when a meter is attached |
 | `scripts/` | `setup_mnn.sh` / `setup_mnn.ps1`: fetch and build the MNN export toolchain |
 | `MNN/`, `.venv`, `.venv_mnn` | Created by setup (git-ignored) |
@@ -123,6 +124,18 @@ bash Benchmark-Harness/run_model_sweep.sh
 python mnn-benchmark-harness/compare_engines.py --results-dir Benchmark-Harness/sweep_results --list
 ```
 
+### Accuracy of the fine-tuned models on the phone
+
+Separate from the speed/energy benchmarks above: `Benchmark-Harness/ondevice_eval/` runs each of the ten fine-tuned GGUFs (clinc150, sms_spam, calendar_json, xlam_bfcl, ner_bc5cdr, goemotions, gec_bea19, multiconer, dialogsum, topv2) through `llama-server` on the phone and scores the answers with the factory's scorers. It needs the `llama-server` binaries from `Benchmark-Harness/paper_table5/third_party/out/`, the fine-tuned GGUFs on Hyak, and a connected phone; the setup in steps 1–6 above is not required for it.
+
+```bash
+cd Benchmark-Harness/ondevice_eval
+python3 -u run_full.py --cell gpu --tasks clinc150     # whole eval set; --cell cpu for CPU; omit --tasks for all ten
+python3 ondevice_task.py score --task clinc150 --cell gpu --full   # re-score saved outputs, no phone needed
+```
+
+Results (OnePlus 15, full eval sets, CPU and GPU): [`docs/ondevice_full_eval_results.md`](docs/ondevice_full_eval_results.md) and [`docs/ondevice_full_eval_gpu_vs_cpu.md`](docs/ondevice_full_eval_gpu_vs_cpu.md). Method, required files and caveats are in the folder's README. Run times there are not performance numbers.
+
 ### Environment variables
 
 | Variable | Effect |
@@ -131,8 +144,10 @@ python mnn-benchmark-harness/compare_engines.py --results-dir Benchmark-Harness/
 | `SLM_MNN_ROOT`, `SLM_MNN_LLMEXPORT`, `SLM_MNN_CONVERT_BIN`, `SLM_MNN_PYTHON` | Use an MNN toolchain other than `MNN/` + `.venv_mnn` |
 | `SLM_MNN_QUANT_BLOCK`, `SLM_MNN_HQQ`, `SLM_MNN_LM_QUANT_BIT` | Override the MNN export recipe (default: 4-bit uses block 32 + HQQ; lm_head at 8-bit) |
 | `SLM_QUANT_TIMEOUT_S` | Fixed wall-clock limit for each conversion step |
+| `ONDEVICE_SERIAL`, `ERRANT_VENV` | `ondevice_eval` only: phone serial (or `--serial`), and the venv holding ERRANT for the gec_bea19 scorer |
 
 ## Known gaps
 
 - The modified MNN Chat app's source is not in this repository (see step 5).
+- The on-device accuracy runs in `ondevice_eval/` cover llama.cpp only; MNN accuracy has not been run.
 - `Benchmark-Harness/run_llamacpp_table5.py` and `Benchmark-Harness/paper_table5/` are a separate work in progress and are not covered by this setup.
