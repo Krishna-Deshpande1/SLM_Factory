@@ -101,7 +101,7 @@ adb install -r app/build/outputs/apk/cpu/debug/app-cpu-debug.apk
 
 Gradle needs `ANDROID_HOME` set (or a `SmolChat-Android/local.properties` with `sdk.dir=...`; Android Studio writes it when you open the project).
 
-**MNN Chat (MNN).** `run_mnn_autobench.py` drives a modified MNN Chat build (`com.alibaba.mnnllm.android` with a `.benchmark.headless.BenchmarkHeadlessReceiver`). **Its source is not in this repository yet**, so the MNN half of the benchmarks needs that APK installed from elsewhere.
+**MNN Chat (MNN).** `run_mnn_autobench.py` drives a modified MNN Chat build (`com.alibaba.mnnllm.android` with a `.benchmark.headless.BenchmarkHeadlessReceiver`). **Its source is not in this repository**; it lives in my MNN fork, [`Krishna-Deshpande1/MNN`](https://github.com/Krishna-Deshpande1/MNN) (`master`, commit `3d20497a4`), under `apps/Android/MnnLlmChat/`. Five commits on top of upstream `alibaba/MNN` add the headless benchmark receiver, the warm-up/trials sweep, OpenCL record/replay switching, per-sample power sampling and wall-clock timing tags. Build it with the "Development" section of that app's README (native MNN libraries first, then Gradle; the `standard` flavor) and install it with `adb install -r`. The APK I used was built on 2026-09-29, before the last commit (`3d20497a4`, timing tags), so rebuild from that commit if you need those tags. I have not rebuilt the app from a clean clone.
 
 ### 6. Phone
 
@@ -165,7 +165,7 @@ Results (OnePlus 15, full eval sets, CPU and GPU): [`docs/ondevice_full_eval_res
 
 ## Known gaps
 
-- The modified MNN Chat app's source is not in this repository (see step 5).
+- The modified MNN Chat app's source is not in this repository but in my MNN fork (see step 5); building it from a clean clone has not been tested, and the APK used for the existing results predates the fork's last commit.
 - `Benchmark-Harness/paper_table5/` (Phase 1) has its own environment (`.venv_pb`) and setup, described in its README, and is not covered by the setup above. `Benchmark-Harness/run_llamacpp_table5.py` is a separate work in progress.
 - Phase 2 (`ondevice_eval/`) covers llama.cpp only; MNN accuracy has not been run.
 - Phase 2 cannot be re-run from the repo alone: it needs the fine-tuned GGUFs on Hyak, the untracked `llama-server` binaries (built with `build_llama_server.py` on top of Phase 1's build setup), and a connected phone. The saved outputs can be re-scored offline (`ondevice_eval/scripts/setup_ondevice_envs.sh` builds the ERRANT and `rouge_score` environments).
