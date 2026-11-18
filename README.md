@@ -168,6 +168,6 @@ Results (OnePlus 15, full eval sets, CPU and GPU): [`docs/ondevice_full_eval_res
 - The modified MNN Chat app's source is not in this repository (see step 5).
 - `Benchmark-Harness/paper_table5/` (Phase 1) has its own environment (`.venv_pb`) and setup, described in its README, and is not covered by the setup above. `Benchmark-Harness/run_llamacpp_table5.py` is a separate work in progress.
 - Phase 2 (`ondevice_eval/`) covers llama.cpp only; MNN accuracy has not been run.
-- Phase 2 cannot be re-run from the repo alone: it needs the fine-tuned GGUFs on Hyak, the untracked `llama-server` binaries (built with `build_llama_server.py` on top of Phase 1's build setup), a connected phone, and ERRANT / `rouge_score` Python environments that are not committed. The saved outputs can be re-scored offline.
-- Phase 2's `eval/`, `data/` and `agent/` are copies of the factory's code; the commit they came from was not recorded.
+- Phase 2 cannot be re-run from the repo alone: it needs the fine-tuned GGUFs on Hyak, the untracked `llama-server` binaries (built with `build_llama_server.py` on top of Phase 1's build setup), and a connected phone. The saved outputs can be re-scored offline (`ondevice_eval/scripts/setup_ondevice_envs.sh` builds the ERRANT and `rouge_score` environments).
+- Phase 2's `eval/`, `data/` and `agent/` are copies of the factory's code that match no single upstream commit exactly (65 of 68 files match the 2026-09-29 commit `1af85ff`, three come from the 2026-11-05 state); see `ondevice_eval/PROVENANCE.md`.
 - Phase 2 run times are not performance numbers, and the head llama.cpp build's server log does not print GPU offload, so offload for the three head-build tasks (ner_bc5cdr, sms_spam, calendar_json) rests on a separate probe.

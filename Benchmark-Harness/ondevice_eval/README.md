@@ -12,9 +12,10 @@ Tasks: clinc150, sms_spam, calendar_json, xlam_bfcl, ner_bc5cdr, goemotions, gec
 | `run_full.py` | Driver: whole eval set for all ten tasks on `--cell cpu` or `--cell gpu`; fetches each GGUF, runs, deletes the model. Resumable. |
 | `build_llama_server.py` | Cross-compiles the Android `llama-server` binaries (pinned `eadc418` and head, CPU and OpenCL) into `../paper_table5/third_party/out/`, using Phase 1's pinned build settings. |
 | `run_all.py` | Earlier 50-question driver; its `fetch()` (GGUF over the Hyak ssh ControlMaster) is reused by `run_full.py`. |
-| `eval/`, `data/`, `agent/` | Copies of the SLM_Factory code the scorers import (scorers, metrics, eval-set loaders). Source: the Hyak repo checkout the models were trained from; commit not recorded. `agent/` is needed only because `eval/judge_client.py` imports it (dialogsum). |
+| `eval/`, `data/`, `agent/` | Copies of the SLM_Factory code the scorers import (scorers, metrics, eval-set loaders). Source: the Hyak working tree the models were scored from; it matches no single upstream commit exactly, see [PROVENANCE.md](PROVENANCE.md) and `SOURCE_MANIFEST.txt` (per-file hashes). `agent/` is needed only because `eval/judge_client.py` imports it (dialogsum). |
 | `logs/runs/<run>/artifacts/eval_set.json` | The questions and gold answers, one per task. |
-| `scripts/setup_metric_envs.sh` | Builds `.venv_errant` (ERRANT, for gec_bea19). The venvs are not committed. |
+| `scripts/setup_ondevice_envs.sh` | Builds `.venv_errant` (ERRANT, gec_bea19) and `.venv_rouge` (`rouge_score`, dialogsum) locally with `uv`; tested: the rebuilt venvs reproduce the gec_bea19 and dialogsum scores exactly. The venvs are not committed. |
+| `scripts/setup_metric_envs.sh` | The factory's original ERRANT setup; Hyak-only (hardcoded cluster paths), kept for reference. |
 | `ondevice_full/<task>/` | Full-set results: `prompts_full.jsonl`, `out_cpu/` and `out_gpu/` (`outputs.jsonl`, `result.json`, `server.log`). |
 | `ondevice/<task>/` | Earlier 50-question seeded-sample results (CPU and GPU) and `ondevice/summary.md`. |
 | `logs_driver/` | stdout of the driver runs: task start/finish times, retries. |
@@ -23,7 +24,7 @@ Tasks: clinc150, sms_spam, calendar_json, xlam_bfcl, ner_bc5cdr, goemotions, gec
 - `llama-server` binaries in `../paper_table5/third_party/out/{pinned,head}/llama_{cpu,gpu}_server/` (untracked). Build them with `build_llama_server.py` in this folder (`--ref pinned|head`, `--targets cpu gpu`); it reuses `../paper_table5/build_binaries.py` and so needs Phase 1's build environment (NDK, CMake, the pinned and head llama.cpp checkouts).
 - The fine-tuned GGUFs on Hyak (`/gscratch/intelligentsystems/evanly/SLM_Factory/artifacts/gguf/...`, path per task in `TASKS`); fetched through an ssh ControlMaster at `~/.ssh/cm-hyak`.
 - `adb` and the phone (serial from `$ONDEVICE_SERIAL` or `--serial`), plugged in and unlocked; OpenCL from the phone's `/vendor/lib64` for GPU runs.
-- Python venvs: `.venv_errant` for ERRANT (`ERRANT_VENV` env var points the gec scorer at it), and a Python with `rouge_score` for dialogsum (I used a hand-made `.venv_rouge`; run `ondevice_task.py` with its interpreter when scoring dialogsum).
+- Python venvs, built by `bash scripts/setup_ondevice_envs.sh`: `.venv_errant` for ERRANT (set `ERRANT_VENV` to it for gec_bea19) and `.venv_rouge` for `rouge_score` (run `ondevice_task.py` with its interpreter when scoring dialogsum).
 
 ## Method
 ChatML prompt (`<|im_start|>user ... <|im_end|>\n<|im_start|>assistant\n`; hybrid Qwen3/Qwen3.5 students get an empty `<think>\n\n</think>\n\n`), `/completion` with greedy decoding (temperature 0, top_k 1, seed 0), `cache_prompt` off, stop `<|im_end|>`, `n_predict`/`n_ctx` from the task spec (clinc150 uses 2048, xlam_bfcl 4096 to fit every prompt). Server: `-ngl 0` (CPU) or `-ngl 99` (GPU), `--parallel 1 --no-warmup --cache-ram 0`.
