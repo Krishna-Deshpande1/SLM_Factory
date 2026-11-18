@@ -2,6 +2,16 @@
 
 This repository contains the work that I've done for integrating SLM Inference on various mobile devices across various inference engines (llama.cpp, MNN), gathering metrics, and storing results. This is a work in progress.
 
+## Phases
+
+| | Question it answers | Where | Results |
+|---|---|---|---|
+| Base tooling | How do I convert a model and benchmark it on a phone (speed, memory, energy)? | `Model-Conversion/`, `SmolChat-Android/`, `Benchmark-Harness/` (autobench, sweep), `mnn-benchmark-harness/` | `Benchmark-Harness/sweep_results/` |
+| **Phase 1** | Per phone, which model × quantization × engine × backend is fast, small and frugal enough? (model-pool lookup table + replication of the paper's Table 5) | `Benchmark-Harness/paper_table5/` | `Benchmark-Harness/paper_table5/results/all_results.md`, [`docs/RESULTS.md`](docs/RESULTS.md) |
+| **Phase 2** | Do the ten fine-tuned models still answer correctly when run on the phone with llama.cpp, on CPU and on GPU? | `Benchmark-Harness/ondevice_eval/` | [`docs/ondevice_full_eval_results.md`](docs/ondevice_full_eval_results.md), [`docs/ondevice_full_eval_gpu_vs_cpu.md`](docs/ondevice_full_eval_gpu_vs_cpu.md) |
+
+Phase 1 measures how fast and how large; Phase 2 measures how accurate. Phase 2 reuses Phase 1's pinned and head llama.cpp builds and its phone setup.
+
 ## Repository layout
 
 | Path | What it is |
@@ -10,8 +20,9 @@ This repository contains the work that I've done for integrating SLM Inference o
 | `SmolChat-Android/` | The SmolChat Android app (llama.cpp runtime) with a headless benchmark receiver, and the vendored `llama.cpp` it is built from (also used for GGUF conversion) |
 | `Benchmark-Harness/` | `run_autobench.py` (benchmarks a GGUF in SmolChat), `bench_common.py` (shared readiness gate, page-cache eviction, Perfetto energy), `run_model_sweep.sh` (unattended sweep over models × engines × backends × precisions) |
 | `Benchmark-Harness/paper_table5/` | **Phase 1**: the Table 5 replication harness; measures the model pool on each phone (prefill / decode tokens/s, energy, size, peak memory), replicates the paper on the OnePlus 15, and builds the lookup table `results/all_results.md`. Own setup and instructions in its [README](Benchmark-Harness/paper_table5/README.md) |
+| `Benchmark-Harness/ondevice_eval/` | **Phase 2**: on-device **accuracy** of the ten fine-tuned models (llama.cpp `llama-server` on the phone, CPU and GPU, whole eval sets), with the runner, scorers, eval sets and results. Own instructions in its [README](Benchmark-Harness/ondevice_eval/README.md) |
 | `mnn-benchmark-harness/` | `run_mnn_autobench.py` (benchmarks an MNN model in MNN Chat), `compare_engines.py` (result tables and filters) |
-| `Benchmark-Harness/ondevice_eval/` | On-device **accuracy** of the ten fine-tuned models (llama.cpp `llama-server` on the phone, CPU and GPU, whole eval sets), with the scorers, eval sets and results; see its [README](Benchmark-Harness/ondevice_eval/README.md) |
+| `docs/` | Write-ups: [`RESULTS.md`](docs/RESULTS.md) (Phase 1: four phones in the paper's Table 5 layout), `HARNESS_VALIDATION.md`, `BASELINE_COMPARISON*.md`, `SCENARIOS.md`, `REQUIREMENTS.md`, `BENCHMARKING_GUIDE.md`, `DEBUG.md` (Phase 1 and the harness); `ondevice_full_eval_results.md` and `ondevice_full_eval_gpu_vs_cpu.md` (Phase 2) |
 | `Power-Monitor/` | Optional Monsoon HVPM power-meter reading, used by both harnesses when a meter is attached |
 | `scripts/` | `setup_mnn.sh` / `setup_mnn.ps1`: fetch and build the MNN export toolchain |
 | `MNN/`, `.venv`, `.venv_mnn` | Created by setup (git-ignored) |
@@ -127,10 +138,15 @@ python mnn-benchmark-harness/compare_engines.py --results-dir Benchmark-Harness/
 
 ### Accuracy of the fine-tuned models on the phone
 
-Separate from the speed/energy benchmarks above: `Benchmark-Harness/ondevice_eval/` runs each of the ten fine-tuned GGUFs (clinc150, sms_spam, calendar_json, xlam_bfcl, ner_bc5cdr, goemotions, gec_bea19, multiconer, dialogsum, topv2) through `llama-server` on the phone and scores the answers with the factory's scorers. It needs the `llama-server` binaries from `Benchmark-Harness/paper_table5/third_party/out/`, the fine-tuned GGUFs on Hyak, and a connected phone; the setup in steps 1–6 above is not required for it.
+**Phase 2.** Separate from the speed/energy benchmarks above: `Benchmark-Harness/ondevice_eval/` runs each of the ten fine-tuned GGUFs (clinc150, sms_spam, calendar_json, xlam_bfcl, ner_bc5cdr, goemotions, gec_bea19, multiconer, dialogsum, topv2) through `llama-server` on the phone and scores the answers with the factory's scorers. It needs:
+
+- `adb` and a prepared phone (step 6), plus Python 3 for the scripts; the model-conversion and MNN setup in steps 2–5 is not needed.
+- The `llama-server` binaries in `Benchmark-Harness/paper_table5/third_party/out/` (untracked). `build_llama_server.py` builds them from Phase 1's pinned and head llama.cpp checkouts, so Phase 1's build environment (see its README) must be set up first.
+- The fine-tuned GGUFs on Hyak (not in the repo), reached over an ssh ControlMaster.
 
 ```bash
 cd Benchmark-Harness/ondevice_eval
+python3 build_llama_server.py                          # once: llama-server binaries (pinned; --ref head for the Qwen3.5 build)
 python3 -u run_full.py --cell gpu --tasks clinc150     # whole eval set; --cell cpu for CPU; omit --tasks for all ten
 python3 ondevice_task.py score --task clinc150 --cell gpu --full   # re-score saved outputs, no phone needed
 ```
@@ -151,4 +167,7 @@ Results (OnePlus 15, full eval sets, CPU and GPU): [`docs/ondevice_full_eval_res
 
 - The modified MNN Chat app's source is not in this repository (see step 5).
 - `Benchmark-Harness/paper_table5/` (Phase 1) has its own environment (`.venv_pb`) and setup, described in its README, and is not covered by the setup above. `Benchmark-Harness/run_llamacpp_table5.py` is a separate work in progress.
-- The on-device accuracy runs in `ondevice_eval/` cover llama.cpp only; MNN accuracy has not been run.
+- Phase 2 (`ondevice_eval/`) covers llama.cpp only; MNN accuracy has not been run.
+- Phase 2 cannot be re-run from the repo alone: it needs the fine-tuned GGUFs on Hyak, the untracked `llama-server` binaries (built with `build_llama_server.py` on top of Phase 1's build setup), a connected phone, and ERRANT / `rouge_score` Python environments that are not committed. The saved outputs can be re-scored offline.
+- Phase 2's `eval/`, `data/` and `agent/` are copies of the factory's code; the commit they came from was not recorded.
+- Phase 2 run times are not performance numbers, and the head llama.cpp build's server log does not print GPU offload, so offload for the three head-build tasks (ner_bc5cdr, sms_spam, calendar_json) rests on a separate probe.

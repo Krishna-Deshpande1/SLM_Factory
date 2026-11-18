@@ -10,6 +10,7 @@ Tasks: clinc150, sms_spam, calendar_json, xlam_bfcl, ner_bc5cdr, goemotions, gec
 |---|---|
 | `ondevice_task.py` | One task: `prepare` (render prompts), `run` (push model, start server, query, score), `score` (re-score saved outputs). Holds the `TASKS` table (Hyak GGUF path, n_ctx, n_predict, scorer). |
 | `run_full.py` | Driver: whole eval set for all ten tasks on `--cell cpu` or `--cell gpu`; fetches each GGUF, runs, deletes the model. Resumable. |
+| `build_llama_server.py` | Cross-compiles the Android `llama-server` binaries (pinned `eadc418` and head, CPU and OpenCL) into `../paper_table5/third_party/out/`, using Phase 1's pinned build settings. |
 | `run_all.py` | Earlier 50-question driver; its `fetch()` (GGUF over the Hyak ssh ControlMaster) is reused by `run_full.py`. |
 | `eval/`, `data/`, `agent/` | Copies of the SLM_Factory code the scorers import (scorers, metrics, eval-set loaders). Source: the Hyak repo checkout the models were trained from; commit not recorded. `agent/` is needed only because `eval/judge_client.py` imports it (dialogsum). |
 | `logs/runs/<run>/artifacts/eval_set.json` | The questions and gold answers, one per task. |
@@ -19,7 +20,7 @@ Tasks: clinc150, sms_spam, calendar_json, xlam_bfcl, ner_bc5cdr, goemotions, gec
 | `logs_driver/` | stdout of the driver runs: task start/finish times, retries. |
 
 ## Needs outside this folder
-- `llama-server` binaries from `../paper_table5/third_party/out/{pinned,head}/llama_{cpu,gpu}_server/` (build with `../paper_table5/build_binaries.py`; the folder is untracked).
+- `llama-server` binaries in `../paper_table5/third_party/out/{pinned,head}/llama_{cpu,gpu}_server/` (untracked). Build them with `build_llama_server.py` in this folder (`--ref pinned|head`, `--targets cpu gpu`); it reuses `../paper_table5/build_binaries.py` and so needs Phase 1's build environment (NDK, CMake, the pinned and head llama.cpp checkouts).
 - The fine-tuned GGUFs on Hyak (`/gscratch/intelligentsystems/evanly/SLM_Factory/artifacts/gguf/...`, path per task in `TASKS`); fetched through an ssh ControlMaster at `~/.ssh/cm-hyak`.
 - `adb` and the phone (serial from `$ONDEVICE_SERIAL` or `--serial`), plugged in and unlocked; OpenCL from the phone's `/vendor/lib64` for GPU runs.
 - Python venvs: `.venv_errant` for ERRANT (`ERRANT_VENV` env var points the gec scorer at it), and a Python with `rouge_score` for dialogsum (I used a hand-made `.venv_rouge`; run `ondevice_task.py` with its interpreter when scoring dialogsum).
