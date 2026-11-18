@@ -4,6 +4,64 @@ Measures 256-token prefill and 256-token decode throughput (tokens/s) and energy
 model x quantization x framework (llama.cpp, MNN) x backend (CPU, GPU/OpenCL) on Android phones, following
 the paper's protocol, and renders a table laid out like the paper's Table 5. Same commands on Windows and macOS.
 
+## Phase 1: model-pool lookup table and paper replication
+
+Phase 1 answers, per phone: which model x quantization x engine x backend is fast, small and frugal enough? It has two
+parts: (1) a measured table of the 9-model pool (SmolLM2-135M/360M, Gemma3-270M, Qwen3-0.6B/1.7B/4B-Instruct-2507,
+Qwen3.5-0.8B/2B/4B) at Q4_0 / Q8_0 / F16 (MNN 4 / 8 / 16-bit) on llama.cpp and MNN, CPU and GPU, on the OnePlus 15,
+OnePlus 8 Pro and Redmi 9A (the Galaxy S23 numbers are from `results/slm_pool_s23_*`); (2) a replication of the paper's
+Table 5 on the OnePlus 15 (Llama-3.2-1B/3B, Qwen2.5-1.5B/7B at GGUF Q4_0 and MNN 4-bit), only to show that this
+harness reproduces the paper's numbers. Each cell records prefill and decode tokens/s (256 + 256 tokens, 4 llama.cpp
+threads, 1 warm-up + 3 recorded repetitions), whole-device energy per token net of idle, and the model size; peak
+memory is recorded on the OnePlus 15 only.
+
+Builds: `pinned` (paper commits llama.cpp `eadc418`, MNN `510ac8f`) runs the paper models and every pool model except
+Qwen3.5; `head` (llama.cpp `9c2e0e4`, MNN `a8ec497`, the S23 head session) runs Qwen3.5. The moving `head` ref is fixed
+to those commits by `local_tools/pin_head.py <script> [args]`, which wraps any script in this folder.
+
+| Phone | Backends | Energy method | Peak memory |
+|---|---|---|---|
+| OnePlus 15 | CPU, GPU | Perfetto battery gauge | yes |
+| OnePlus 8 Pro | CPU, GPU | battery service `current_now` (`bm:current_now`) | no |
+| Redmi 9A (32-bit, no OpenCL) | CPU | sysfs `current_avg` | no |
+
+**Where things are** (`results/`):
+
+| Path | Content |
+|---|---|
+| `slm_pool_<phone>_{pinned,head}/` | per-configuration records: `configs/`, `raw/`, `sessions/`, `energy/`, `memory/` (OnePlus 15), `summary.csv` |
+| `slm_pool_<phone>_energy_{pinned,head}/summary.csv` | energy-only reruns (8 Pro, Redmi); merged into the table by `make_table.py` |
+| `paper_models_oneplus15_pinned/`, `paper_replication_oneplus15.md` | the paper replication and its comparison with the paper |
+| `_memory_repeat_oneplus15/` | repeatability check of the peak-memory measurement |
+| `all_results.md` | **the lookup table**: every model x precision x engine x backend x phone, with size, peak memory, throughput, energy, status |
+| `graphs/` | one figure per phone and metric, `compare_paper_*.png`, `plotted_data.csv`, and the scripts below |
+| `requirements_difficulty.md`, `requirements_data.json` | easy / medium / hard requirement analysis over the four phones |
+
+**Reproduce it for a phone** (run from this folder; `local_tools/` holds the Phase 1 helper scripts):
+1. Environment and Android tools as in "One-time setup". Models, `third_party/src`, `build/` and `out/` are not in git;
+   the scripts below recreate them.
+2. Binaries: `python build_binaries.py --push --serial S` (pinned), `python local_tools/pin_head.py build_binaries.py
+   --ref head --push --serial S` (head). A phone with another ABI or CPU level uses its own build root:
+   `PB_WORK=<dir> python local_tools/build_armv7.py --targets llama_cpu mnn --llama-march armv7-a --push --serial S`
+   (Redmi 9A; `build_armv7_head.py` for head; the 8 Pro uses `--llama-march armv8.2-a+dotprod+fp16` with its own `PB_WORK`).
+3. Models: `local_tools/build_host_quantize.sh pinned` (and `head`) builds a static `llama-quantize` into
+   `third_party/host_tools/<ref>/`; pass it to `prepare_models.py` as `--quantize-bin`. `local_tools/prep_paper_models.sh`
+   prepares the four paper models.
+4. Run with the commands in "Validation, then the model pool" below, always with `--llama-threads 4`; Qwen3.5 through
+   `local_tools/pin_head.py run_paper_table5.py --ref head ...`. Energy needs the phone unplugged (wireless adb, see
+   "Per phone"). The harness records no CPU/GPU clocks: if a cell's prefill is far below its siblings while decode is
+   normal (the OnePlus 15's slow-governor state), reboot the phone and rerun that cell.
+5. Peak memory (OnePlus 15 only), after the benchmarks:
+   `python memory_usage.py --serial S --ref pinned --pool-file pools/slm_factory_android_pool.py --results-dir results/slm_pool_oneplus15_pinned`
+   (and `--ref head`). It reports PSS plus GPU buffers; on the OnePlus 15 the GPU part is the rise of `GPUTotalUsed`
+   in `/proc/meminfo`, because `dumpsys meminfo` shows almost no GPU memory there.
+6. Tables and figures (`pip install matplotlib` first; it is not in `requirements.txt`):
+   `cd results/graphs && python make_table.py && python make_graphs.py && python make_requirements.py`.
+   `make_requirements.py` reads `all_results.md` by column header and the S23 from `results/slm_pool_s23_*/summary.csv`.
+
+Energy here is whole-phone battery energy net of idle, not the paper's SoC-only number, so compare throughput with the
+paper, not energy.
+
 ## One-time setup (per computer)
 
 - Android Studio with SDK Platform-Tools, **NDK** and **CMake** (SDK Manager > SDK Tools). The scripts find
@@ -21,7 +79,8 @@ the paper's protocol, and renders a table laid out like the paper's Table 5. Sam
   `--quantize-bin`. On Windows with MSYS2: configure with `-DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++
   -DCMAKE_EXE_LINKER_FLAGS="-static -static-libgcc -static-libstdc++"` (current llama.cpp, for `--ref head`, also
   needs `-DCMAKE_C_FLAGS=-D_WIN32_WINNT=0x0A00 -DCMAKE_CXX_FLAGS=-D_WIN32_WINNT=0x0A00`) and build the
-  `llama-quantize` target. Build one per ref and pass the matching one.
+  `llama-quantize` target. Build one per ref and pass the matching one. On macOS or Linux,
+  `local_tools/build_host_quantize.sh <pinned|head>` does this into `third_party/host_tools/<ref>/`.
 - Set `SLM_MNN_PYTHON` to that Python so the MNN exporter uses it and its MNN 3.4.0 converter.
 
 ## Per phone
