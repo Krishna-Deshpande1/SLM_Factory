@@ -53,6 +53,9 @@ SERIES = [(fw, bits) for fw in ("llama.cpp", "mnn") for bits in (4, 8, 16)]
 PAPER_PARAMS = {"llama3.2-1b": 1.24, "qwen2.5-1.5b": 1.54, "llama3.2-3b": 3.21, "qwen2.5-7b": 7.62}
 
 
+from make_table import energy_overlay  # noqa: E402  (shared energy-only rerun overlay)
+
+
 def load():
     """rows: phone -> list of dict(model, fw, bits, backend, status, prefill, decode, pe, de, gib, reason)"""
     data = defaultdict(list)
@@ -71,6 +74,10 @@ def load():
                     row.update(prefill=p.get("tps"), decode=d.get("tps"))
                     row["pe"] = p["uj_per_token"] / 1000 if p.get("energy_valid") and p.get("uj_per_token") else None
                     row["de"] = d["uj_per_token"] / 1000 if d.get("energy_valid") and d.get("uj_per_token") else None
+                    if row["pe"] is None and row["de"] is None:
+                        ov = energy_overlay(stem.rsplit("_", 1)[0], row["build"]).get((c["model"], c["quant"], c["framework"], c["backend"]))
+                        if ov:
+                            row["pe"], row["de"] = ov
                 data[phone].append(row)
     return data
 

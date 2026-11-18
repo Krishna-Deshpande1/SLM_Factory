@@ -2,6 +2,7 @@
 
 Reads results/slm_pool_<phone>_{pinned,head}/configs/*.json.   Usage: python make_table.py
 """
+import csv
 import glob
 import json
 import os
@@ -54,6 +55,24 @@ def fmt(v, sd=None, nd=2):
     return f"{v:.{nd}f}" + (f" ± {sd:.{nd}f}" if sd else "")
 
 
+def energy_overlay(phone, build):
+    """(model, quant, framework, backend) -> (prefill mJ/token, decode mJ/token) from the energy-only reruns
+    results/slm_pool_<phone>_energy_<build>/summary.csv (OnePlus 8 Pro: Android battery service current_now; Redmi 9A: sysfs
+    current_avg). Only values the harness marked valid are returned."""
+    path = os.path.join(RES, f"slm_pool_{phone}_energy_{build}", "summary.csv")
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for r in csv.DictReader(open(path)):
+        if r.get("status") != "ok":
+            continue
+        pe = float(r["prefill_uj_per_token"]) / 1000 if r.get("prefill_energy_valid") == "True" and r.get("prefill_uj_per_token") else None
+        de = float(r["decode_uj_per_token"]) / 1000 if r.get("decode_energy_valid") == "True" and r.get("decode_uj_per_token") else None
+        if pe or de:
+            out[(r["model"], r["quant"], r["framework"], r["backend"])] = (pe, de)
+    return out
+
+
 def load(stems):
     rows = []
     for stem in stems:
@@ -71,6 +90,10 @@ def load(stems):
                     row["pe"] = p["uj_per_token"] / 1000
                 if d.get("energy_valid") and d.get("uj_per_token"):
                     row["de"] = d["uj_per_token"] / 1000
+                if row["pe"] is None and row["de"] is None:  # no energy in the throughput run: use the energy-only rerun, if any
+                    ov = energy_overlay(stem.rsplit("_", 1)[0], row["build"]).get((c["model"], c["quant"], c["framework"], c["backend"]))
+                    if ov:
+                        row["pe"], row["de"] = ov
                 if (p.get("uj_per_token") and not p.get("energy_valid")):
                     row["status"] = "ok (energy marked invalid by harness: " + str(p.get("energy_reason")) + ")"
             rows.append(row)
@@ -122,8 +145,10 @@ def main():
                "‡ = repeat measurement used: the first reading of Gemma3-270M MNN Q4 CPU was 442 MiB, the repeat 272 MiB with the same resident memory (PSS attribution noise on memory-mapped pages); "
                "a repeat of 24 cells otherwise agreed within 10% (median 0.4%). Peak memory can exceed the phone's RAM because PSS also counts memory-mapped weight pages that are copied into GPU memory; "
                "the drop in the phone's free memory is saved in the raw records.\n"
-               "- **Energy (mJ/token)** is whole-device battery energy net of idle, measured through Perfetto (OnePlus 15) or sysfs battery current (Redmi 9A). "
-               "— means not measured or not valid. **The OnePlus 8 Pro has no energy data at all** (Perfetto v25 on Android 13 cannot read its battery counters and sysfs battery files are not readable without root). The paper's energy is SoC-only, so it is not directly comparable.\n"
+               "- **Energy (mJ/token)** is whole-device battery energy net of idle, measured through Perfetto (OnePlus 15), the Android battery service "
+               "`current_now` (OnePlus 8 Pro) or sysfs battery current (Redmi 9A). On the OnePlus 8 Pro and Redmi 9A most energy values come from separate "
+               "energy-only reruns (`results/slm_pool_<phone>_energy_<build>/summary.csv`), so they are not from the same run as the throughput columns. "
+               "— means not measured or not valid. The paper's energy is SoC-only, so it is not directly comparable.\n"
                "- **Status**: `ok` = measured. Anything else says why there is no number.\n")
     for key, label, note, stems in PHONES:
         rows = load(stems)
@@ -138,10 +163,9 @@ def main():
         rows = [r for r in rows if r["model"] in MODEL_ORDER]
         if key == "oneplus15":
             attach_memory(rows)
-        if key != "oneplus8pro":  # 8 Pro never had energy; for the others flag measured cells that lack a valid reading
-            for r in rows:
-                if r["status"] == "ok" and r["pe"] is None and r["de"] is None:
-                    r["status"] = "ok (no energy reading for this cell)"
+        for r in rows:  # flag measured cells that lack a valid energy reading
+            if r["status"] == "ok" and r["pe"] is None and r["de"] is None:
+                r["status"] = "ok (no energy reading for this cell)"
         rows.sort(key=lambda r: (MODEL_ORDER[r["model"]], FW_ORDER[r["fw"]], BACKEND_ORDER[r["backend"]], BITS_ORDER[r["bits"]]))
         ok = sum(r["status"].startswith("ok") for r in rows)
         out.append(f"\n## {label}\n")

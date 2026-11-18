@@ -4,3 +4,6 @@ __pycache__/
 *.pftrace
 .venv_pb/
 .venv_pb_head/
+
+# Peak-memory records written by memory_usage.py: the all-results table is built from them (the repo-root *.json rule would hide them)
+!results/**/memory/*.json

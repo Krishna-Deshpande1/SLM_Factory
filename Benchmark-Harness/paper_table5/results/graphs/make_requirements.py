@@ -1,9 +1,12 @@
 """How often does a blind pick of (model, precision, engine, backend) meet a user requirement, on each phone?
 
-Inputs : results/all_results.md (OnePlus 15, OnePlus 8 Pro, Redmi 9A) and ~/Downloads/RESULTS.md (Galaxy S23, section 3).
+Inputs : results/all_results.md (OnePlus 15, OnePlus 8 Pro, Redmi 9A; columns are read by header name) and the Galaxy S23 pool tables
+         results/slm_pool_s23_{pinned,head}/{summary.csv,configs_noenergy_*} (same harness).
 Output : results/requirements_difficulty.md  (+ requirements_data.json with every per-config verdict)
-Usage  : python make_requirements.py [path/to/S23/RESULTS.md]
+Usage  : python make_requirements.py
 """
+import csv
+import glob
 import itertools
 import json
 import os
@@ -12,7 +15,6 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.dirname(HERE)
-S23_MD = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/Downloads/RESULTS.md")
 
 PHONES = ["OnePlus 15", "OnePlus 8 Pro", "Galaxy S23", "Redmi 9A"]
 SHORT = {"OnePlus 15": "OP15", "OnePlus 8 Pro": "8 Pro", "Galaxy S23": "S23", "Redmi 9A": "Redmi"}
@@ -38,49 +40,66 @@ def key(model, fw, be, bits):
 
 
 def parse_ours():
-    """phone -> {key: dict(prefill, decode, de_uj, size_gib, ok)} from all_results.md"""
+    """phone -> {key: dict(prefill, decode, de_uj, size_gib, ok)} from all_results.md (columns found by header name)"""
     out = {p: {} for p in PHONES}
-    phone = None
+    phone, col = None, {}
     for line in open(os.path.join(RES, "all_results.md")):
         if line.startswith("## "):
             phone = line[3:].strip()
             continue
-        if phone in out and line.startswith("| ") and "---" not in line and not line.startswith("| Model"):
-            c = [x.strip() for x in line.strip().strip("|").split("|")]
-            model = ALIASES.get(c[0], c[0])
-            if model not in MODELS:
-                continue
-            ok = c[10].startswith("ok")
-            out[phone][key(model, c[2], c[3], PREC[c[4]])] = dict(
-                prefill=num(c[6]) if ok else None, decode=num(c[7]) if ok else None,
-                de_uj=num(c[9]) * 1000 if ok and num(c[9]) else None, size_gib=num(c[5]), ok=ok)
+        if phone not in out or not line.startswith("| ") or "---" in line:
+            continue
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if c[0] == "Model":
+            col = {name: n for n, name in enumerate(c)}
+            continue
+        model = ALIASES.get(c[0], c[0])
+        if model not in MODELS:
+            continue
+        ok = c[col["Status"]].startswith("ok")
+        pre, dec, de = (num(c[col[k]]) for k in ("Prefill (t/s)", "Decode (t/s)", "Decode energy (mJ/tok)"))
+        out[phone][key(model, c[col["Engine"]], c[col["Backend"]], PREC[c[col["Precision"]]])] = dict(
+            prefill=pre if ok else None, decode=dec if ok else None,
+            de_uj=de * 1000 if ok and de else None, size_gib=num(c[col["Size (GiB)"]]), ok=ok)
     return out
 
 
+S23_POOL = ["slm_pool_s23_pinned", "slm_pool_s23_head"]
+S23_NAME = {"smollm2-135m": "SmolLM2-135M", "gemma3-270m": "Gemma3-270M", "smollm2-360m": "SmolLM2-360M", "qwen3-0.6b": "Qwen3-0.6B",
+            "qwen3.5-0.8b": "Qwen3.5-0.8B", "qwen3-1.7b": "Qwen3-1.7B", "qwen3.5-2b": "Qwen3.5-2B",
+            "qwen3-4b-instruct-2507": "Qwen3-4B", "qwen3.5-4b": "Qwen3.5-4B"}
+
+
 def parse_s23():
-    """Section 3 of the S23 RESULTS.md: model, backend, framework, quant, storage MB, peak MB, prefill, prefill uJ, decode, decode uJ."""
-    out, model, in_sec = {}, None, False
-    for line in open(S23_MD):
-        if line.startswith("## "):
-            in_sec = line.startswith("## 3.")
-            continue
-        if not in_sec or not line.startswith("| ") or "---" in line or line.startswith("| Model"):
-            continue
-        c = [x.strip() for x in line.strip().strip("|").split("|")]
-        if c[0]:
-            model = ALIASES.get(c[0], c[0])
-        if model not in MODELS:
-            continue
-        ok = "FAIL" not in c[6]
-        out[key(model, c[2], c[1], PREC[c[3]])] = dict(
-            prefill=num(c[6]) if ok else None, decode=num(c[8]) if ok else None,
-            de_uj=num(c[9]) if ok else None, size_gib=num(c[4]) * 1e6 / 2**30 if num(c[4]) else None, ok=ok)
+    """Galaxy S23 pool tables: results/slm_pool_s23_{pinned,head}/summary.csv -> {key: dict(prefill, decode, de_uj, size_gib, ok)}.
+    (summary.csv lists every configuration, including the failed ones; the configs/ folders hold only the energy-run subset.)
+    Weights size is not in the summary; main() fills it from the other phones' records of the same model file."""
+    out = {}
+    for stem in S23_POOL:
+        for r in csv.DictReader(open(os.path.join(RES, stem, "summary.csv"))):
+            if r["model"] not in S23_NAME:
+                continue
+            ok = r["status"] == "ok"
+            out[key(S23_NAME[r["model"]], r["framework"], r["backend"], PREC[r["quant"]])] = dict(
+                prefill=num(r["prefill_tps"]) if ok else None, decode=num(r["decode_tps"]) if ok else None,
+                de_uj=num(r["decode_uj_per_token"]) if ok and r["decode_energy_valid"] == "True" else None, size_gib=None, ok=ok)
+        # An energy run that was far slower than the same configuration's run without energy recording (slow governor, e.g.
+        # Qwen3.5-0.8B llama.cpp CPU Q4_0 prefill 16.1 t/s vs 291.4 t/s) is replaced by the run without energy (configs_noenergy_*).
+        for f in glob.glob(os.path.join(RES, stem, "configs_noenergy_*", "*.json")):
+            j = json.load(open(f))
+            c = j["config"]
+            k = key(S23_NAME.get(c["model"], ""), c["framework"], c["backend"], c["bits"])
+            if j.get("status") == "ok" and k in out and out[k]["ok"]:
+                for fld, ph in (("prefill", "prefill"), ("decode", "decode")):
+                    fast = j[ph].get("tps")
+                    if fast and out[k][fld] and fast > 3 * out[k][fld]:
+                        out[k][fld] = fast
     return out
 
 
 # --------------------------------------------------------------------------------------- requirements
 def has_energy(phone):
-    return phone != "OnePlus 8 Pro"
+    return True  # every phone now has energy readings (8 Pro: battery service current_now, from the energy-only reruns)
 
 
 REQS = [  # id, plain-language requirement, predicate(config, row, phone) -> True / False / None (cannot be judged)
@@ -120,14 +139,20 @@ def main():
     data = {**ours, "Galaxy S23": s23}
     # candidate set = the pool configurations every GPU phone has (9 models x 3 precisions x 2 engines x 2 backends,
     # minus Qwen3.5-4B F16 which was never prepared for ours)
-    cands = sorted(k for k in s23 if not (k[0] == "Qwen3.5-4B" and k[3] == 16))
+    cands = sorted((m, fw, be, bits) for m in MODELS for fw in ("llama.cpp", "MNN") for be in ("CPU", "GPU") for bits in (4, 8, 16)
+                   if not (m == "Qwen3.5-4B" and bits == 16))
+    size = {}  # weights size is a property of the model file, identical on every phone
+    for p in PHONES:
+        for k, r in data[p].items():
+            if r["size_gib"] is not None:
+                size.setdefault(k, r["size_gib"])
     missing = {p: [k for k in cands if k not in data[p]] for p in PHONES}
-    for p in PHONES:  # configs a phone cannot even try (Redmi has no OpenCL) count as not satisfied
+    for p in PHONES:  # configs a phone has no record for (Redmi has no OpenCL; S23 cells that cannot run) count as not satisfied
         for k in missing[p]:
             data[p][k] = dict(prefill=None, decode=None, de_uj=None, size_gib=None, ok=False)
-        for k in cands:  # weights size is a property of the model file, identical everywhere
+        for k in cands:
             if data[p][k]["size_gib"] is None:
-                data[p][k]["size_gib"] = s23[k]["size_gib"]
+                data[p][k]["size_gib"] = size.get(k)
     rates, verdicts, rows = {}, {}, []
     for rid, text, pred in REQS:
         for p in PHONES:
@@ -163,7 +188,7 @@ def main():
     L = []
     L.append("# Why every phone needs its own profiling run: requirement difficulty without measurements\n")
     L.append("Generated by `results/graphs/make_requirements.py` from `results/all_results.md` (OnePlus 15, OnePlus 8 Pro, Redmi 9A) "
-             "and the Galaxy S23 `RESULTS.md` (section 3). Per-configuration verdicts are in `results/requirements_data.json`.\n")
+             "and the Galaxy S23 pool records (`results/slm_pool_s23_*/summary.csv`). Per-configuration verdicts are in `results/requirements_data.json`.\n")
     L.append("## What we are trying to do\n")
     L.append("A phone app (or an agent) is asked to run a small language model under a **user-specified requirement**: how fast it must answer, "
              "how quickly it must start, how much storage or energy it may use, how capable the model must be. Something must then pick one "
@@ -191,7 +216,7 @@ def main():
              "low numbers mean one phone's profile cannot be reused on a different phone.\n")
     L.append("Candidate set and thresholds: the 104 configurations every GPU phone has (Qwen3.5-4B F16 was never prepared, so it is excluded everywhere). "
              "Decode and prefill thresholds are for a 256-token prompt and 256-token decode. 'Capable' means at least 1.5B parameters (Qwen3-1.7B, Qwen3.5-2B, Qwen3-4B, Qwen3.5-4B), "
-             "used as a quality proxy because accuracy was not measured. Energy is whole-phone, net of idle (the OnePlus 8 Pro has no energy data, so energy requirements are not scored on it). "
+             "used as a quality proxy because accuracy was not measured. Energy is whole-phone, net of idle (energy comes from the energy-only reruns on the OnePlus 8 Pro and Redmi 9A). "
              "Storage is the weight-file size.\n")
     L.append("## Summary: requirements ranked from easy to hard\n")
     L.append("| ID | Requirement | Blind success (avg of phones) | Level | Profile transfer |\n|---|---|--:|---|--:|")
@@ -245,8 +270,8 @@ def main():
     L.append("- The Redmi 9A has no OpenCL, so its 52 GPU configurations count as failures; that makes it look harder than a CPU-only comparison would. "
              f"Counting only its 52 CPU configurations the blind success rates are: {redmi_cpu}.\n"
              "- Accuracy (answer quality) was never measured, so 'capable' is a parameter-count proxy, not a quality result.\n"
-             "- OnePlus 15 / 8 Pro / Redmi energy and the Galaxy S23 energy come from different instruments (Perfetto battery gauge for OnePlus 15 and S23, sysfs battery current for the Redmi), "
-             "all whole-phone net of idle. The 8 Pro has none.\n"
+             "- OnePlus 15 / 8 Pro / Redmi energy and the Galaxy S23 energy come from different instruments (Perfetto battery gauge for OnePlus 15 and S23, battery-service current for the 8 Pro, sysfs battery current for the Redmi), "
+             "all whole-phone net of idle; the 8 Pro uses the Android battery service `current_now`.\n"
              "- A small number of OnePlus 15 cells are suspected slow-governor runs (for example Qwen3-0.6B llama.cpp 8-bit CPU and Qwen3.5-4B llama.cpp Q4_0 CPU), and the S23 file lists its own cells to treat with caution; "
              "I used every value as reported.\n"
              "- Thresholds are my realistic choices; change them in `REQS` in `make_requirements.py` and rerun.\n")
