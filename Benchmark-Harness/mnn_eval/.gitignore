@@ -2,3 +2,4 @@
 results/**/prompts.jsonl
 !results/**/result.json
 !results/**/manifest.json
+results/*/*_smoke/*.json
