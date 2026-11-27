@@ -2653,6 +2653,8 @@ Limits: peak memory ≤ 5,800 MB · prefill ≥ 2.96 tokens/s · decode ≥ 5 to
 
 **Pick: Qwen3.5-2B Q4, MNN, GPU** (1,259 MB, 102 / 14.2 tokens/s, 12.9 J). Kept 42 of 104 configurations (40%); 37 filtered out; 25 cannot run on this phone. The Factory's most accurate ner_bc5cdr student (0.8301 span F1, Qwen3.5-0.8B Q4_K_M) fits under these limits.
 
+<span style="color:red">**Run end to end (2026-11-04).** The factory searched this requirement's filtered pool (`config/filtered_pools/oneplus8pro_m07.json`, 14 of 27 variants) in run `slm-ner-bc5cdr-m07-op8pro-l40s-42809109`: Qwen3.5-0.8B Q4, built and scored as an MNN model, 0.8111 span F1 (goal 0.80, raise declined), 8.2 h, $3.05. On this phone that is the Qwen3.5-0.8B Q4 MNN CPU row below: 550 MB, 167 / 45.9 tokens/s, 7.04 J, all limits met. Paper §6, "End to end, with the phone in the loop".</span>
+
 ![M07](figures/scenarios/M07.png)
 
 <details><summary>Kept pool (42), most capable first</summary>
