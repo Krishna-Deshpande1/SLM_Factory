@@ -59,7 +59,7 @@ class T:
         self.eval_set = ROOT / "logs/runs" / self.run_dir / "artifacts/eval_set.json"
         self.gguf_local = ROOT / "artifacts/gguf" / self.gguf
         self.model_name = f"ft-{name.replace('_', '-')}-{Path(self.gguf).name}"
-        self.out_dir = ROOT / ("ondevice_full" if FULL else "ondevice") / name
+        self.out_dir = ROOT / (os.environ.get("FULL_DIRNAME", "ondevice_full") if FULL else "ondevice") / name
         self.scorer = __import__(f"eval.scorers.{self.scorer_name}", fromlist=["x"])
 
     def wrap(self, p):
@@ -136,7 +136,7 @@ def run(a):
     t = T(a.task)
     ngl = 0 if a.cell == "cpu" else 99
     bdir = f"{DEV}/{a.ref}/llama_{a.cell}_server"
-    binary = PT5 / "third_party/out" / a.ref / f"llama_{a.cell}_server" / "llama-server"
+    binary = PT5 / "third_party" / (os.environ.get("LLAMA_OUT") or f"out/{a.ref}") / f"llama_{a.cell}_server" / "llama-server"
     model = f"{DEV}/models/{t.model_name}"
     rows = [json.loads(l) for l in open(t.out_dir / PROMPTS)]
     examples = json.loads(t.eval_set.read_text())["examples"]
