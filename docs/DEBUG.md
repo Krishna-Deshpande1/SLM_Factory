@@ -76,7 +76,7 @@ MNN GPU decode on the newer MNN by 6–8%. Both are fixed, and the affected resu
 - `docs/RESULTS_ANALYSIS.md` (since merged into RESULTS.md) said the full-charge GPU test is untested; it was run and refutes the
   battery-level explanation (see section 4). A few quoted ranges are slightly off (paper implied power for Llama-1B
   is 0.9–10.7 W, not 0.9–13.8 W; "GPU wins prefill on every phone" has one exception).
-- `docs/RESULTS.md` shows the Qwen2.5-7B GPU/MNN rows as "not run yet"; the GPU run was attempted and hung the phone.
+- `docs/RESULTS.md` used to show the Qwen2.5-7B GPU/MNN rows as "not run yet" (the GPU run was attempted and hung the phone); all four rows are now filled.
 - README: the example commands omit `--llama-threads 4`; `--min-battery`, `--smallest-first`, `--recover-energy`
   and the folded energy repetitions are not documented.
 - `devices.json` has two OnePlus 15 profile ids (one phone would become two report columns); its S23 note quotes a

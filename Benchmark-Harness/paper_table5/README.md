@@ -30,7 +30,7 @@ to those commits by `local_tools/pin_head.py <script> [args]`, which wraps any s
 | Path | Content |
 |---|---|
 | `slm_pool_<phone>_{pinned,head}/` | per-configuration records: `configs/`, `raw/`, `sessions/`, `energy/`, `memory/` (OnePlus 15), `summary.csv` |
-| `slm_pool_<phone>_energy_{pinned,head}/summary.csv` | energy-only reruns (8 Pro, Redmi); merged into the table by `make_table.py` |
+| `slm_pool_<phone>_energy_{pinned,head}/summary.csv` | energy reruns (8 Pro, Redmi); their throughput and energy replace the earlier throughput-only run in `make_table.py` |
 | `paper_models_oneplus15_pinned/`, `paper_replication_oneplus15.md` | the paper replication and its comparison with the paper |
 | `_memory_repeat_oneplus15/` | repeatability check of the peak-memory measurement |
 | `all_results.md` | **the lookup table**: every model x precision x engine x backend x phone, with size, peak memory, throughput, energy, status |

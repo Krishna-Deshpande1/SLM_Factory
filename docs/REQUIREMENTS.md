@@ -20,7 +20,7 @@ A user asks the SLM Factory for a model that meets a requirement on *their* phon
 
 A requirement's tier is the average over the three flagship-class phones; each phone's own rate and tier is shown too, because the same requirement changes tier from phone to phone. The budget Redmi 9A is graded separately (last section).
 
-**Phones:** Galaxy S23 (Snapdragon 8 Gen 2, 8 GB); OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB); OnePlus 8 Pro (Snapdragon 865, 12 GB); Redmi 9A (Helio G25, 4 GB, CPU only). Same pool (9 models × Q4/Q8/F16 × llama.cpp/MNN × CPU/GPU), same 256-token prompt and 256-token answer. Energy is missing on the OnePlus 8 Pro, so energy requirements are graded on the other phones.
+**Phones:** Galaxy S23 (Snapdragon 8 Gen 2, 8 GB); OnePlus 15 (Snapdragon 8 Elite Gen 5, 16 GB); OnePlus 8 Pro (Snapdragon 865, 12 GB); Redmi 9A (Helio G25, 4 GB, CPU only). Same pool (9 models × Q4/Q8/F16 × llama.cpp/MNN × CPU/GPU), same 256-token prompt and 256-token answer. Energy was missing on the OnePlus 8 Pro when this was written, so energy requirements were graded on the other phones; the energy reruns since cover 74 of its 79 measured configurations (RESULTS.md).
 
 ## Requirements by tier
 

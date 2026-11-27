@@ -13,7 +13,7 @@ In the commands, `S` is the phone's adb serial, e.g. `192.168.86.75:5555`.
 - **Pool:** the 9 models in SLM_Factory's `config/android_pool.py`, exported as `pools/slm_factory_android_pool.py`:
   SmolLM2-135M, SmolLM2-360M, Gemma-3-270M, Qwen3-0.6B, Qwen3-1.7B, Qwen3-4B-Instruct-2507, Qwen3.5-0.8B,
   Qwen3.5-2B, Qwen3.5-4B.
-- **Configurations per model:** 3 quantizations × 2 frameworks × 2 backends = 12, so 108 in total.
+- **Configurations per model:** 3 quantizations × 2 frameworks × 2 backends = 12, so 108 for nine models; 104 in practice, because the 16-bit Qwen3.5-4B was never exported (52 on the Redmi 9A, which is CPU only).
   - llama.cpp GGUF: `Q4_0`, `Q8_0`, `F16`
   - MNN: 4, 8 and 16-bit (`Q4`, `Q8`, `F16`)
   - Backends: CPU and GPU (OpenCL)
@@ -134,7 +134,7 @@ logs to `models\queue.log`. It is gitignored, so copy it from Evan if useful.
 
 ### While it runs
 
-- **Speed:** each configuration takes 15–40 minutes, mostly cooling to 28 °C between runs. 108 configurations
+- **Speed:** each configuration takes 15–40 minutes, mostly cooling to 28 °C between runs. 104 configurations
   took us several days of sessions.
 - **Battery:** a full charge lasts about 6–9 hours of benchmarking. When the session stops at 5%, charge to full,
   unplug and rerun the same command.

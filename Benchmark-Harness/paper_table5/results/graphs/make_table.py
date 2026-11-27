@@ -55,21 +55,24 @@ def fmt(v, sd=None, nd=2):
     return f"{v:.{nd}f}" + (f" ± {sd:.{nd}f}" if sd else "")
 
 
-def energy_overlay(phone, build):
-    """(model, quant, framework, backend) -> (prefill mJ/token, decode mJ/token) from the energy-only reruns
+def rerun_overlay(phone, build):
+    """(model, quant, framework, backend) -> dict(pre, pre_sd, dec, dec_sd, pe, de) from the energy reruns
     results/slm_pool_<phone>_energy_<build>/summary.csv (OnePlus 8 Pro: Android battery service current_now; Redmi 9A: sysfs
-    current_avg). Only values the harness marked valid are returned."""
+    current_avg). Energy is in mJ/token and only where the harness marked it valid. These reruns are the later, better-conditioned
+    runs (OnePlus 8 Pro with the panel off but the system awake, so the CPU is not capped), and throughput and energy come from the
+    same run, so they replace the earlier throughput-only run for the same cell, as in docs/RESULTS.md."""
     path = os.path.join(RES, f"slm_pool_{phone}_energy_{build}", "summary.csv")
     out = {}
     if not os.path.exists(path):
         return out
     for r in csv.DictReader(open(path)):
-        if r.get("status") != "ok":
+        if r.get("status") != "ok" or not r.get("prefill_tps") or not r.get("decode_tps"):
             continue
         pe = float(r["prefill_uj_per_token"]) / 1000 if r.get("prefill_energy_valid") == "True" and r.get("prefill_uj_per_token") else None
         de = float(r["decode_uj_per_token"]) / 1000 if r.get("decode_energy_valid") == "True" and r.get("decode_uj_per_token") else None
-        if pe or de:
-            out[(r["model"], r["quant"], r["framework"], r["backend"])] = (pe, de)
+        out[(r["model"], r["quant"], r["framework"], r["backend"])] = dict(
+            pre=float(r["prefill_tps"]), pre_sd=float(r["prefill_tps_std"] or 0), dec=float(r["decode_tps"]),
+            dec_sd=float(r["decode_tps_std"] or 0), pe=pe, de=de)
     return out
 
 
@@ -90,10 +93,10 @@ def load(stems):
                     row["pe"] = p["uj_per_token"] / 1000
                 if d.get("energy_valid") and d.get("uj_per_token"):
                     row["de"] = d["uj_per_token"] / 1000
-                if row["pe"] is None and row["de"] is None:  # no energy in the throughput run: use the energy-only rerun, if any
-                    ov = energy_overlay(stem.rsplit("_", 1)[0], row["build"]).get((c["model"], c["quant"], c["framework"], c["backend"]))
-                    if ov:
-                        row["pe"], row["de"] = ov
+                ov = rerun_overlay(stem.rsplit("_", 1)[0], row["build"]).get((c["model"], c["quant"], c["framework"], c["backend"]))
+                if ov:  # the energy rerun supersedes the earlier throughput-only run (see rerun_overlay)
+                    row.update(pre=ov["pre"], pre_sd=ov["pre_sd"], dec=ov["dec"], dec_sd=ov["dec_sd"], pe=ov["pe"], de=ov["de"])
+                    p, d = {}, {}
                 if (p.get("uj_per_token") and not p.get("energy_valid")):
                     row["status"] = "ok (energy marked invalid by harness: " + str(p.get("energy_reason")) + ")"
             rows.append(row)
@@ -146,8 +149,9 @@ def main():
                "a repeat of 24 cells otherwise agreed within 10% (median 0.4%). Peak memory can exceed the phone's RAM because PSS also counts memory-mapped weight pages that are copied into GPU memory; "
                "the drop in the phone's free memory is saved in the raw records.\n"
                "- **Energy (mJ/token)** is whole-device battery energy net of idle, measured through Perfetto (OnePlus 15), the Android battery service "
-               "`current_now` (OnePlus 8 Pro) or sysfs battery current (Redmi 9A). On the OnePlus 8 Pro and Redmi 9A most energy values come from separate "
-               "energy-only reruns (`results/slm_pool_<phone>_energy_<build>/summary.csv`), so they are not from the same run as the throughput columns. "
+               "`current_now` (OnePlus 8 Pro) or sysfs battery current (Redmi 9A). On the OnePlus 8 Pro and Redmi 9A, every cell that has an energy rerun "
+               "(`results/slm_pool_<phone>_energy_<build>/summary.csv`) takes throughput and energy from that rerun, the later and better-conditioned run "
+               "(the OnePlus 8 Pro with its panel off but the system awake, so its CPU is not capped), as in docs/RESULTS.md; other cells use the first throughput run. "
                "— means not measured or not valid. The paper's energy is SoC-only, so it is not directly comparable.\n"
                "- **Status**: `ok` = measured. Anything else says why there is no number.\n")
     for key, label, note, stems in PHONES:

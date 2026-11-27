@@ -34,19 +34,19 @@ Candidate set and thresholds: the 104 configurations every GPU phone has (Qwen3.
 | ID | Requirement | Blind success (avg of phones) | Level | Profile transfer |
 |---|---|--:|---|--:|
 | R14 | Fits a 4 GiB phone: weights <= 2 GiB | 71% | **Easy** | 100% |
-| R13 | Just works: finishes and decodes at >= 2 tokens/s | 66% | **Easy** | 78% |
-| R1 | Readable streaming: decode >= 5 tokens/s | 61% | **Easy** | 74% |
-| R15 | Background summarizer: prefill >= 30 t/s (256-token prompt in about 9 s or less) AND decode >= 3 t/s | 54% | **Medium** | 71% |
+| R13 | Just works: finishes and decodes at >= 2 tokens/s | 66% | **Easy** | 79% |
+| R1 | Readable streaming: decode >= 5 tokens/s | 62% | **Easy** | 74% |
+| R15 | Background summarizer: prefill >= 30 t/s (256-token prompt in about 9 s or less) AND decode >= 3 t/s | 55% | **Medium** | 71% |
 | R3 | Light on storage: weights <= 1 GiB | 52% | **Medium** | 100% |
-| R4 | Comfortable chat: decode >= 10 tokens/s | 47% | **Medium** | 64% |
+| R4 | Comfortable chat: decode >= 10 tokens/s | 49% | **Medium** | 66% |
+| R2 | Responsive start: a 256-token prompt starts answering within 2 s (prefill >= 128 t/s) | 40% | **Medium** | 52% |
 | R6 | Frugal: decode energy <= 200 mJ/token | 38% | **Medium** | 71% |
-| R2 | Responsive start: a 256-token prompt starts answering within 2 s (prefill >= 128 t/s) | 38% | **Medium** | 50% |
-| R7 | Smooth streaming: decode >= 20 tokens/s | 34% | **Medium** | 49% |
-| R5 | Interactive assistant: decode >= 10 t/s AND prefill >= 128 t/s | 33% | **Medium** | 46% |
-| R9 | Near-instant start: prefill >= 512 t/s (256 tokens in <= 0.5 s) | 16% | **Hard** | 46% |
-| R8 | Capable model (>= 1.5B parameters) at decode >= 10 tokens/s | 14% | **Hard** | 43% |
+| R7 | Smooth streaming: decode >= 20 tokens/s | 36% | **Medium** | 52% |
+| R5 | Interactive assistant: decode >= 10 t/s AND prefill >= 128 t/s | 35% | **Medium** | 49% |
+| R9 | Near-instant start: prefill >= 512 t/s (256 tokens in <= 0.5 s) | 18% | **Hard** | 50% |
+| R8 | Capable model (>= 1.5B parameters) at decode >= 10 tokens/s | 16% | **Hard** | 47% |
 | R10 | Capable (>= 1.5B) AND interactive: decode >= 10 t/s AND prefill >= 128 t/s | 7% | **Hard** | 18% |
-| R12 | Capable (>= 1.5B) at decode >= 20 t/s AND weights <= 2.5 GiB | 6% | **Hard** | 41% |
+| R12 | Capable (>= 1.5B) at decode >= 20 t/s AND weights <= 2.5 GiB | 6% | **Hard** | 43% |
 | R11 | Capable (>= 1.5B), interactive AND frugal: decode >= 10 t/s, prefill >= 128 t/s, decode energy <= 300 mJ/token | 5% | **Hard** | 13% |
 
 ## Per-phone blind success rates
@@ -55,21 +55,21 @@ The same requirement is a different level on different phones. Cells show the pe
 
 | ID | Requirement | OnePlus 15 | OnePlus 8 Pro | Galaxy S23 | Redmi 9A |
 |---|---|---:|---:|---:|---:|
-| R1 | Readable streaming: decode >= 5 tokens/s | 89% (E) | 65% (E) | 79% (E) | 12% (H) |
-| R2 | Responsive start: a 256-token prompt starts answering within 2 s (prefill >= 128 t/s) | 73% (E) | 28% (H) | 49% (M) | 0% (H) |
+| R1 | Readable streaming: decode >= 5 tokens/s | 89% (E) | 66% (E) | 79% (E) | 12% (H) |
+| R2 | Responsive start: a 256-token prompt starts answering within 2 s (prefill >= 128 t/s) | 73% (E) | 37% (M) | 49% (M) | 0% (H) |
 | R3 | Light on storage: weights <= 1 GiB | 52% (M) | 52% (M) | 52% (M) | 52% (M) |
-| R4 | Comfortable chat: decode >= 10 tokens/s | 88% (E) | 35% (M) | 64% (E) | 2% (H) |
-| R5 | Interactive assistant: decode >= 10 t/s AND prefill >= 128 t/s | 73% (E) | 21% (H) | 39% (M) | 0% (H) |
+| R4 | Comfortable chat: decode >= 10 tokens/s | 88% (E) | 40% (M) | 64% (E) | 2% (H) |
+| R5 | Interactive assistant: decode >= 10 t/s AND prefill >= 128 t/s | 73% (E) | 29% (H) | 39% (M) | 0% (H) |
 | R6 | Frugal: decode energy <= 200 mJ/token | 69% (E) | 32% (M) | 41% (M) | 10% (H) |
-| R7 | Smooth streaming: decode >= 20 tokens/s | 69% (E) | 20% (H) | 47% (M) | 0% (H) |
-| R8 | Capable model (>= 1.5B parameters) at decode >= 10 tokens/s | 35% (M) | 4% (H) | 19% (H) | 0% (H) |
-| R9 | Near-instant start: prefill >= 512 t/s (256 tokens in <= 0.5 s) | 38% (M) | 9% (H) | 19% (H) | 0% (H) |
+| R7 | Smooth streaming: decode >= 20 tokens/s | 69% (E) | 28% (H) | 47% (M) | 0% (H) |
+| R8 | Capable model (>= 1.5B parameters) at decode >= 10 tokens/s | 35% (M) | 9% (H) | 19% (H) | 0% (H) |
+| R9 | Near-instant start: prefill >= 512 t/s (256 tokens in <= 0.5 s) | 38% (M) | 13% (H) | 19% (H) | 0% (H) |
 | R10 | Capable (>= 1.5B) AND interactive: decode >= 10 t/s AND prefill >= 128 t/s | 23% (H) | 0% (H) | 7% (H) | 0% (H) |
 | R11 | Capable (>= 1.5B), interactive AND frugal: decode >= 10 t/s, prefill >= 128 t/s, decode energy <= 300 mJ/token | 18% (H) | 0% (H) | 3% (H) | 0% (H) |
-| R13 | Just works: finishes and decodes at >= 2 tokens/s | 89% (E) | 74% (E) | 79% (E) | 22% (H) |
+| R13 | Just works: finishes and decodes at >= 2 tokens/s | 89% (E) | 74% (E) | 79% (E) | 23% (H) |
 | R14 | Fits a 4 GiB phone: weights <= 2 GiB | 71% (E) | 71% (E) | 71% (E) | 71% (E) |
-| R15 | Background summarizer: prefill >= 30 t/s (256-token prompt in about 9 s or less) AND decode >= 3 t/s | 87% (E) | 59% (M) | 65% (E) | 6% (H) |
-| R12 | Capable (>= 1.5B) at decode >= 20 t/s AND weights <= 2.5 GiB | 16% (H) | 1% (H) | 8% (H) | 0% (H) |
+| R15 | Background summarizer: prefill >= 30 t/s (256-token prompt in about 9 s or less) AND decode >= 3 t/s | 87% (E) | 61% (E) | 65% (E) | 6% (H) |
+| R12 | Capable (>= 1.5B) at decode >= 20 t/s AND weights <= 2.5 GiB | 16% (H) | 2% (H) | 8% (H) | 0% (H) |
 
 **10 of 15 requirements change difficulty level depending on the phone** (R1, R2, R4, R5, R6, R7, R8, R9, R13, R15).
 
@@ -82,7 +82,7 @@ For each requirement: how many of the 104 configurations pass on each phone, bro
 | Phone | Pass | Pass by backend (CPU / GPU) | Pass by engine (llama.cpp / MNN) | Pass by precision (4 / 8 / 16-bit) | Models with a passing config |
 |---|--:|---|---|---|---|
 | OnePlus 15 | 93 | 49 / 44 | 51 / 42 | 36 / 34 / 23 | 9 of 9 |
-| OnePlus 8 Pro | 68 | 43 / 25 | 32 / 36 | 29 / 24 / 15 | 9 of 9 |
+| OnePlus 8 Pro | 69 | 44 / 25 | 32 / 37 | 30 / 24 / 15 | 9 of 9 |
 | Galaxy S23 | 82 | 44 / 38 | 45 / 37 | 36 / 28 / 18 | 9 of 9 |
 | Redmi 9A | 12 | 12 / 0 | 2 / 10 | 6 / 5 / 1 | 5 of 9 |
 
@@ -91,7 +91,7 @@ For each requirement: how many of the 104 configurations pass on each phone, bro
 | Phone | Pass | Pass by backend (CPU / GPU) | Pass by engine (llama.cpp / MNN) | Pass by precision (4 / 8 / 16-bit) | Models with a passing config |
 |---|--:|---|---|---|---|
 | OnePlus 15 | 76 | 34 / 42 | 40 / 36 | 31 / 31 / 14 | 9 of 9 |
-| OnePlus 8 Pro | 29 | 19 / 10 | 10 / 19 | 13 / 12 / 4 | 5 of 9 |
+| OnePlus 8 Pro | 38 | 28 / 10 | 13 / 25 | 15 / 15 / 8 | 5 of 9 |
 | Galaxy S23 | 51 | 30 / 21 | 18 / 33 | 25 / 20 / 6 | 7 of 9 |
 | Redmi 9A | 0 | 0 / 0 | 0 / 0 | 0 / 0 / 0 | 0 of 9 |
 
@@ -109,7 +109,7 @@ For each requirement: how many of the 104 configurations pass on each phone, bro
 | Phone | Pass | Pass by backend (CPU / GPU) | Pass by engine (llama.cpp / MNN) | Pass by precision (4 / 8 / 16-bit) | Models with a passing config |
 |---|--:|---|---|---|---|
 | OnePlus 15 | 91 | 48 / 43 | 49 / 42 | 36 / 34 / 21 | 9 of 9 |
-| OnePlus 8 Pro | 36 | 31 / 5 | 18 / 18 | 16 / 12 / 8 | 7 of 9 |
+| OnePlus 8 Pro | 42 | 38 / 4 | 20 / 22 | 17 / 15 / 10 | 7 of 9 |
 | Galaxy S23 | 67 | 42 / 25 | 41 / 26 | 28 / 23 / 16 | 9 of 9 |
 | Redmi 9A | 2 | 2 / 0 | 0 / 2 | 1 / 1 / 0 | 1 of 9 |
 
@@ -118,7 +118,7 @@ For each requirement: how many of the 104 configurations pass on each phone, bro
 | Phone | Pass | Pass by backend (CPU / GPU) | Pass by engine (llama.cpp / MNN) | Pass by precision (4 / 8 / 16-bit) | Models with a passing config |
 |---|--:|---|---|---|---|
 | OnePlus 15 | 76 | 34 / 42 | 40 / 36 | 31 / 31 / 14 | 9 of 9 |
-| OnePlus 8 Pro | 22 | 19 / 3 | 10 / 12 | 9 / 9 / 4 | 5 of 9 |
+| OnePlus 8 Pro | 30 | 28 / 2 | 13 / 17 | 11 / 11 / 8 | 5 of 9 |
 | Galaxy S23 | 41 | 30 / 11 | 18 / 23 | 20 / 15 / 6 | 7 of 9 |
 | Redmi 9A | 0 | 0 / 0 | 0 / 0 | 0 / 0 / 0 | 0 of 9 |
 
@@ -136,7 +136,7 @@ For each requirement: how many of the 104 configurations pass on each phone, bro
 | Phone | Pass | Pass by backend (CPU / GPU) | Pass by engine (llama.cpp / MNN) | Pass by precision (4 / 8 / 16-bit) | Models with a passing config |
 |---|--:|---|---|---|---|
 | OnePlus 15 | 72 | 38 / 34 | 38 / 34 | 29 / 28 / 15 | 8 of 9 |
-| OnePlus 8 Pro | 21 | 20 / 1 | 11 / 10 | 12 / 6 / 3 | 6 of 9 |
+| OnePlus 8 Pro | 29 | 28 / 1 | 14 / 15 | 13 / 10 / 6 | 7 of 9 |
 | Galaxy S23 | 49 | 35 / 14 | 27 / 22 | 19 / 18 / 12 | 7 of 9 |
 | Redmi 9A | 0 | 0 / 0 | 0 / 0 | 0 / 0 / 0 | 0 of 9 |
 
@@ -145,7 +145,7 @@ For each requirement: how many of the 104 configurations pass on each phone, bro
 | Phone | Pass | Pass by backend (CPU / GPU) | Pass by engine (llama.cpp / MNN) | Pass by precision (4 / 8 / 16-bit) | Models with a passing config |
 |---|--:|---|---|---|---|
 | OnePlus 15 | 36 | 18 / 18 | 19 / 17 | 16 / 14 / 6 | 4 of 9 |
-| OnePlus 8 Pro | 4 | 3 / 1 | 2 / 2 | 4 / 0 / 0 | 2 of 9 |
+| OnePlus 8 Pro | 9 | 8 / 1 | 4 / 5 | 5 / 4 / 0 | 2 of 9 |
 | Galaxy S23 | 20 | 12 / 8 | 11 / 9 | 12 / 7 / 1 | 4 of 9 |
 | Redmi 9A | 0 | 0 / 0 | 0 / 0 | 0 / 0 / 0 | 0 of 9 |
 
@@ -154,7 +154,7 @@ For each requirement: how many of the 104 configurations pass on each phone, bro
 | Phone | Pass | Pass by backend (CPU / GPU) | Pass by engine (llama.cpp / MNN) | Pass by precision (4 / 8 / 16-bit) | Models with a passing config |
 |---|--:|---|---|---|---|
 | OnePlus 15 | 39 | 11 / 28 | 21 / 18 | 17 / 15 / 7 | 7 of 9 |
-| OnePlus 8 Pro | 9 | 5 / 4 | 3 / 6 | 6 / 3 / 0 | 2 of 9 |
+| OnePlus 8 Pro | 14 | 10 / 4 | 4 / 10 | 6 / 6 / 2 | 2 of 9 |
 | Galaxy S23 | 20 | 12 / 8 | 4 / 16 | 9 / 9 / 2 | 4 of 9 |
 | Redmi 9A | 0 | 0 / 0 | 0 / 0 | 0 / 0 / 0 | 0 of 9 |
 
@@ -183,7 +183,7 @@ For each requirement: how many of the 104 configurations pass on each phone, bro
 | OnePlus 15 | 93 | 49 / 44 | 51 / 42 | 36 / 34 / 23 | 9 of 9 |
 | OnePlus 8 Pro | 77 | 45 / 32 | 38 / 39 | 32 / 28 / 17 | 9 of 9 |
 | Galaxy S23 | 82 | 44 / 38 | 45 / 37 | 36 / 28 / 18 | 9 of 9 |
-| Redmi 9A | 23 | 23 / 0 | 8 / 15 | 11 / 9 / 3 | 7 of 9 |
+| Redmi 9A | 24 | 24 / 0 | 8 / 16 | 11 / 10 / 3 | 7 of 9 |
 
 **R14. Fits a 4 GiB phone: weights <= 2 GiB**
 
@@ -199,7 +199,7 @@ For each requirement: how many of the 104 configurations pass on each phone, bro
 | Phone | Pass | Pass by backend (CPU / GPU) | Pass by engine (llama.cpp / MNN) | Pass by precision (4 / 8 / 16-bit) | Models with a passing config |
 |---|--:|---|---|---|---|
 | OnePlus 15 | 90 | 46 / 44 | 48 / 42 | 36 / 34 / 20 | 9 of 9 |
-| OnePlus 8 Pro | 61 | 40 / 21 | 24 / 37 | 29 / 22 / 10 | 9 of 9 |
+| OnePlus 8 Pro | 63 | 42 / 21 | 25 / 38 | 30 / 23 / 10 | 9 of 9 |
 | Galaxy S23 | 68 | 40 / 28 | 31 / 37 | 36 / 23 / 9 | 9 of 9 |
 | Redmi 9A | 6 | 6 / 0 | 0 / 6 | 2 / 2 / 2 | 2 of 9 |
 
@@ -208,21 +208,21 @@ For each requirement: how many of the 104 configurations pass on each phone, bro
 | Phone | Pass | Pass by backend (CPU / GPU) | Pass by engine (llama.cpp / MNN) | Pass by precision (4 / 8 / 16-bit) | Models with a passing config |
 |---|--:|---|---|---|---|
 | OnePlus 15 | 17 | 8 / 9 | 8 / 9 | 9 / 8 / 0 | 3 of 9 |
-| OnePlus 8 Pro | 1 | 1 / 0 | 1 / 0 | 1 / 0 / 0 | 1 of 9 |
+| OnePlus 8 Pro | 2 | 2 / 0 | 1 / 1 | 2 / 0 / 0 | 2 of 9 |
 | Galaxy S23 | 8 | 7 / 1 | 3 / 5 | 5 / 3 / 0 | 2 of 9 |
 | Redmi 9A | 0 | 0 / 0 | 0 / 0 | 0 / 0 / 0 | 0 of 9 |
 
 ## What the numbers say
 
-- **Easy (3):** R1 (61%); R13 (66%); R14 (71%). A blind pick usually works, but only because the thresholds are low.
-- **Medium (7):** R2 (38%); R3 (52%); R4 (47%); R5 (33%); R6 (38%); R7 (34%); R15 (54%). Whether the pick works depends on the phone.
-- **Hard (5):** R8 (14%); R9 (16%); R10 (7%); R11 (5%); R12 (6%). Combined requirements (capable model AND fast AND frugal) leave only a handful of passing configurations per phone, and they are not the same handful on each phone.
+- **Easy (3):** R1 (62%); R13 (66%); R14 (71%). A blind pick usually works, but only because the thresholds are low.
+- **Medium (7):** R2 (40%); R3 (52%); R4 (49%); R5 (35%); R6 (38%); R7 (36%); R15 (55%). Whether the pick works depends on the phone.
+- **Hard (5):** R8 (16%); R9 (18%); R10 (7%); R11 (5%); R12 (6%). Combined requirements (capable model AND fast AND frugal) leave only a handful of passing configurations per phone, and they are not the same handful on each phone.
 
 - The cheap rules of thumb are not enough on their own: the passing set on every phone mixes engines, backends and precisions, so no single 'always use X' policy passes everywhere.
 
 ## Caveats
 
-- The Redmi 9A has no OpenCL, so its 52 GPU configurations count as failures; that makes it look harder than a CPU-only comparison would. Counting only its 52 CPU configurations the blind success rates are: R1 23%, R2 0%, R3 52%, R4 4%, R5 0%, R6 19%, R7 0%, R8 0%, R9 0%, R10 0%, R11 0%, R13 44%, R14 71%, R15 12%, R12 0%.
+- The Redmi 9A has no OpenCL, so its 52 GPU configurations count as failures; that makes it look harder than a CPU-only comparison would. Counting only its 52 CPU configurations the blind success rates are: R1 23%, R2 0%, R3 52%, R4 4%, R5 0%, R6 19%, R7 0%, R8 0%, R9 0%, R10 0%, R11 0%, R13 46%, R14 71%, R15 12%, R12 0%.
 - Accuracy (answer quality) was never measured, so 'capable' is a parameter-count proxy, not a quality result.
 - OnePlus 15 / 8 Pro / Redmi energy and the Galaxy S23 energy come from different instruments (Perfetto battery gauge for OnePlus 15 and S23, battery-service current for the 8 Pro, sysfs battery current for the Redmi), all whole-phone net of idle; the 8 Pro uses the Android battery service `current_now`.
 - A small number of OnePlus 15 cells are suspected slow-governor runs (for example Qwen3-0.6B llama.cpp 8-bit CPU and Qwen3.5-4B llama.cpp Q4_0 CPU), and the S23 file lists its own cells to treat with caution; I used every value as reported.
