@@ -21,6 +21,7 @@ Phase 1 measures how fast and how large; Phase 2 measures how accurate. Phase 2 
 | `Benchmark-Harness/` | `run_autobench.py` (benchmarks a GGUF in SmolChat), `bench_common.py` (shared readiness gate, page-cache eviction, Perfetto energy), `run_model_sweep.sh` (unattended sweep over models × engines × backends × precisions) |
 | `Benchmark-Harness/paper_table5/` | **Phase 1**: the Table 5 replication harness; measures the model pool on each phone (prefill / decode tokens/s, energy, size, peak memory), replicates the paper on the OnePlus 15, and builds the lookup table `results/all_results.md`. Own setup and instructions in its [README](Benchmark-Harness/paper_table5/README.md) |
 | `Benchmark-Harness/ondevice_eval/` | **Phase 2**: on-device **accuracy** of the ten fine-tuned models (llama.cpp `llama-server` on the phone, CPU and GPU, whole eval sets), with the runner, scorers, eval sets and results. Own instructions in its [README](Benchmark-Harness/ondevice_eval/README.md) |
+| `Benchmark-Harness/mnn_eval/` | **Phase 2 (MNN)**: on-device accuracy of the ten MNN fine-tuned models (MNN `Llm` API, CPU and OpenCL GPU, whole eval sets); see its README and [`docs/mnn_ondevice_eval_results.md`](docs/mnn_ondevice_eval_results.md) |
 | `mnn-benchmark-harness/` | `run_mnn_autobench.py` (benchmarks an MNN model in MNN Chat), `compare_engines.py` (result tables and filters) |
 | `docs/` | Write-ups: [`RESULTS.md`](docs/RESULTS.md) (Phase 1: four phones in the paper's Table 5 layout), `HARNESS_VALIDATION.md`, `BASELINE_COMPARISON*.md`, `SCENARIOS.md`, `REQUIREMENTS.md`, `BENCHMARKING_GUIDE.md`, `DEBUG.md` (Phase 1 and the harness); `ondevice_full_eval_results.md` and `ondevice_full_eval_gpu_vs_cpu.md` (Phase 2) |
 | `Power-Monitor/` | Optional Monsoon HVPM power-meter reading, used by both harnesses when a meter is attached |
@@ -151,6 +152,8 @@ python3 -u run_full.py --cell gpu --tasks clinc150     # whole eval set; --cell 
 python3 ondevice_task.py score --task clinc150 --cell gpu --full   # re-score saved outputs, no phone needed
 ```
 
+The head-build tasks were also re-run on llama.cpp `9c2e0e4` (`build_llama_9c2e.py`, `run_9c2e_rerun.sh`, results in `ondevice_full_9c2e0e4/`); the docs show both commits side by side. MNN accuracy is in `Benchmark-Harness/mnn_eval/`.
+
 Results (OnePlus 15, full eval sets, CPU and GPU): [`docs/ondevice_full_eval_results.md`](docs/ondevice_full_eval_results.md) and [`docs/ondevice_full_eval_gpu_vs_cpu.md`](docs/ondevice_full_eval_gpu_vs_cpu.md). Method, required files and caveats are in the folder's README. Run times there are not performance numbers.
 
 ### Environment variables
@@ -167,7 +170,7 @@ Results (OnePlus 15, full eval sets, CPU and GPU): [`docs/ondevice_full_eval_res
 
 - The modified MNN Chat app's source is not in this repository but in my MNN fork (see step 5); building it from a clean clone has not been tested, and the APK used for the existing results predates the fork's last commit.
 - `Benchmark-Harness/paper_table5/` (Phase 1) has its own environment (`.venv_pb`) and setup, described in its README, and is not covered by the setup above. `Benchmark-Harness/run_llamacpp_table5.py` is a separate work in progress.
-- Phase 2 (`ondevice_eval/`) covers llama.cpp only; MNN accuracy has not been run.
+- Phase 2 covers llama.cpp (`ondevice_eval/`) and MNN (`mnn_eval/`). The MNN runs use the head MNN build only, because the paper-pinned MNN cannot load the exported models. Like the llama.cpp runs, they need Hyak, the phone and untracked builds, and `prompts.jsonl` is not committed.
 - Phase 2 cannot be re-run from the repo alone: it needs the fine-tuned GGUFs on Hyak, the untracked `llama-server` binaries (built with `build_llama_server.py` on top of Phase 1's build setup), and a connected phone. The saved outputs can be re-scored offline (`ondevice_eval/scripts/setup_ondevice_envs.sh` builds the ERRANT and `rouge_score` environments).
 - Phase 2's `eval/`, `data/` and `agent/` are copies of the factory's code that match no single upstream commit exactly (65 of 68 files match the 2026-09-29 commit `1af85ff`, three come from the 2026-11-05 state); see `ondevice_eval/PROVENANCE.md`.
 - Phase 2 run times are not performance numbers, and the head llama.cpp build's server log does not print GPU offload, so offload for the three head-build tasks (ner_bc5cdr, sms_spam, calendar_json) rests on a separate probe.
