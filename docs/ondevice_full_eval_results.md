@@ -14,3 +14,13 @@
 | topv2 | 1000 | exact_match | 0.5990 | 0.5990 | ft-topv2-model-q8_0.gguf | pinned | 2048 | 09:28:05 | 14:07:57 |
 
 Notes: clinc150 n_ctx 2048 (spec 1024); xlam_bfcl n_ctx 4096 (spec 2048; 13 prompts > 2048 tokens); ner_bc5cdr and calendar_json on llama.cpp head build (Qwen3.5); calendar_json timings are attempt 2; dialogsum ran in two segments (cache-ram fix after row 202); topv2 re-run from scratch (aborted 29-row attempt kept in out_cpu_partial_29rows_aborted); runs after dialogsum used --cache-ram 0.
+
+## Side by side: head build `e09a78a` vs `9c2e0e4` (CPU)
+
+**Two llama.cpp head builds.** The head-build tasks (Qwen3.5 ner_bc5cdr and calendar_json, plus sms_spam on GPU) were first run on llama.cpp `e09a78a` (the original head build, `third_party/out/head`). They were re-run on `9c2e0e4`, the Phase 1 head pin (`third_party/out_9c2e0e4/head`, built by `build_llama_9c2e.py`, re-run by `run_9c2e_rerun.sh`, results in `ondevice_full_9c2e0e4/`). Both are the same fine-tuned GGUFs, prompts and greedy decoding; only the llama.cpp commit differs. The re-run covered ner_bc5cdr (CPU, GPU), calendar_json (CPU, GPU) and sms_spam (GPU only; sms_spam CPU was not re-run, and the original sms_spam CPU run used the pinned `eadc418` build, so it has no head counterpart). The tables above are the `e09a78a` results and are unchanged. The `e09a78a` commit is taken from the run notes and the re-run script, since the server logs do not record the commit. Differences between the two commits are at most 0.0037 (calendar_json CPU), in both directions, which is consistent with small numerical differences between builds.
+
+| Task | Metric | `e09a78a` | `9c2e0e4` | Δ (9c2e0e4 − e09a78a) | 1,000-row reference | `e09a78a` run (start–end) | `9c2e0e4` run (start–end) |
+|---|---|---|---|---|---|---|---|
+| ner_bc5cdr | span_f1 | 0.8528 | 0.8494 | -0.0033 | 0.8532 | 10:40:51–11:03:37 | 22:11:26–22:33:38 |
+| calendar_json | ast_arg_match | 0.8748 | 0.8785 | +0.0037 | 0.8748 | 11:58:47–12:42:05 | 22:33:53–23:18:53 |
+| sms_spam | minority_f1 | 0.9449 (pinned build) | not re-run | — | 0.9609 | 11:31:41–11:47:51 | — |

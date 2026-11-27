@@ -26,3 +26,13 @@ Caveats:
 - xlam_bfcl n_ctx 4096, clinc150/topv2/multiconer/dialogsum n_ctx 2048 (spec values differ for clinc150 and xlam_bfcl); `--cache-ram 0` on all servers.
 - dialogsum GPU score was rescored from saved outputs with the ROUGE venv (driver Python lacked rouge_score).
 - goemotions GPU was first skipped (Hyak ssh master expired) and re-run separately.
+
+## Side by side: head build `e09a78a` vs `9c2e0e4` (GPU)
+
+**Two llama.cpp head builds.** The head-build tasks (Qwen3.5 ner_bc5cdr and calendar_json, plus sms_spam on GPU) were first run on llama.cpp `e09a78a` (the original head build, `third_party/out/head`). They were re-run on `9c2e0e4`, the Phase 1 head pin (`third_party/out_9c2e0e4/head`, built by `build_llama_9c2e.py`, re-run by `run_9c2e_rerun.sh`, results in `ondevice_full_9c2e0e4/`). Both are the same fine-tuned GGUFs, prompts and greedy decoding; only the llama.cpp commit differs. The re-run covered ner_bc5cdr (CPU, GPU), calendar_json (CPU, GPU) and sms_spam (GPU only; sms_spam CPU was not re-run, and the original sms_spam CPU run used the pinned `eadc418` build, so it has no head counterpart). The tables above are the `e09a78a` results and are unchanged. The `e09a78a` commit is taken from the run notes and the re-run script, since the server logs do not record the commit. Differences between the two commits are at most 0.0037 (calendar_json CPU), in both directions, which is consistent with small numerical differences between builds.
+
+| Task | Metric | `e09a78a` | `9c2e0e4` | Δ (9c2e0e4 − e09a78a) | 1,000-row reference | `e09a78a` run (start–end) | `9c2e0e4` run (start–end) |
+|---|---|---|---|---|---|---|---|
+| ner_bc5cdr | span_f1 | 0.8515 | 0.8498 | -0.0017 | 0.8532 | 18:14:06–00:40:29 | 23:19:10–23:50:23 |
+| calendar_json | ast_arg_match | 0.8729 | 0.8748 | +0.0019 | 0.8748 | 00:45:36–01:19:21 | 23:56:09–00:46:07 |
+| sms_spam | minority_f1 | 0.9490 | 0.9490 | +0.0000 | 0.9609 | 00:40:45–00:45:35 | 23:50:39–23:55:54 |
